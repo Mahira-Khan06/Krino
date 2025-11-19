@@ -1,0 +1,154 @@
+.home-container {
+  width: 100%;
+  background-color: #000;
+  color: white;
+}
+
+/* ---------- HERO SECTION ---------- */
+
+.hero-section {
+  height: 70vh;
+  background-color: #0a0a0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 60px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #ff4d4d;
+}
+
+.hero-tagline {
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+/* ---------- WHY TRUTHTRAIL ---------- */
+
+.why-section {
+  padding: 70px 40px;
+  background-color: #0d0d0d;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.section-text {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 50px;
+  font-size: 18px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.features-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  width: 280px;
+  background-color: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.feature-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #ff4d4d;
+}
+
+.feature-text {
+  opacity: 0.8;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- MURDER MYSTERY SECTION ---------- */
+
+.murder-section {
+  padding: 70px 40px;
+  background-color: #111;
+}
+
+.murder-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.murder-subtitle {
+  text-align: center;
+  font-size: 18px;
+  opacity: 0.8;
+  margin-bottom: 50px;
+}
+
+.levels-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.level-box {
+  width: 310px;
+  background-color: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.level-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.level-title.easy { color: #4dff4d; }
+.level-title.medium { color: #ffd633; }
+.level-title.hard { color: #ff4d4d; }
+
+.level-desc {
+  font-size: 15px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.case-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.case-card {
+  background-color: #111;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.case-title {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.case-snippet {
+  opacity: 0.8;
+  font-size: 14px;
+  line-height: 1.5;
+}
