@@ -1,82 +1,140 @@
 import React from "react";
-import { motion } from "framer-motion";
-import "../styles/Home.css";
+import "./Home.css";
 
 function Home() {
   return (
     <div className="home-container">
 
-      {/* Overlay scratches / vignette */}
-      <div className="vignette"></div>
-
-      {/* Handprint on left side */}
-      <motion.img
-        src="/assets/handprint.jpeg"
-        alt="handprint"
-        className="handprint"
-        initial={{ opacity: 0, x: -40 }}
-        animate={{ opacity: 0.25, x: 0 }}
-        transition={{ duration: 1.5 }}
-      />
-
-      {/* Red detective threads */}
-      <div className="threads">
-        <motion.div
-          className="thread t1"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 1.2 }}
-        />
-        <motion.div
-          className="thread t2"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 1.4 }}
-        />
-        <motion.div
-          className="thread t3"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 1.6 }}
-        />
+      {/* HERO SECTION */}
+      <div className="hero-section">
+        <div className="hero-content">
+          <h1 className="hero-title">TruthTrail</h1>
+          <p className="hero-tagline">
+            Where real cases meet real investigations. Become the detective.
+          </p>
+        </div>
       </div>
 
-      {/* Main content */}
-      <motion.div
-        className="hero-content"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2 }}
-      >
-        <motion.h1
-          className="hero-title"
-          animate={{ 
-            textShadow: [
-              "0 0 20px rgba(255,0,0,0.4)",
-              "0 0 40px rgba(255,0,0,0.7)",
-              "0 0 20px rgba(255,0,0,0.4)"
-            ]
-          }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
-          TRUTH TRIAL
-        </motion.h1>
-
-        <div className="underline"></div>
-
-        <p className="hero-tagline">
-          “Your law classroom just turned into a crime scene.”
+      {/* WHY TRUTHTRAIL SECTION */}
+      <section className="why-section">
+        <h2 className="section-title">Why TruthTrail?</h2>
+        <p className="section-text">
+          Law students rarely get hands-on exposure to real cases. Traditional case files
+          are long, boring, and filled with jargon — making students skip them entirely.
+          TruthTrail gamifies real investigations so you can develop critical thinking,
+          legal reasoning, and detective-level analysis in a fun interactive way.
         </p>
 
-        <motion.button
-          className="start-btn"
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => window.location.href = "/dashboard"}
-        >
-          Start Investigation →
-        </motion.button>
-      </motion.div>
+        <div className="features-container">
+          <div className="feature-card">
+            <h3 className="feature-title">Real World Cases</h3>
+            <p className="feature-text">
+              No fake stories. All mysteries are pulled from real news, court archives,
+              and public datasets.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <h3 className="feature-title">AI Detective Assistant</h3>
+            <p className="feature-text">
+              Ask questions, interrogate suspects, analyze evidence — your AI partner
+              never sleeps.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <h3 className="feature-title">Skill Growth</h3>
+            <p className="feature-text">
+              Every case sharpens logic, reasoning, and investigative ability — with
+              performance analytics coming soon.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* MURDER MYSTERY SECTION */}
+      <section className="murder-section">
+        <h2 className="murder-title">Solve a Murder Mystery</h2>
+        <p className="murder-subtitle">
+          Choose your difficulty level and dive into real investigative cases.
+        </p>
+
+        <div className="levels-container">
+
+          {/* EASY */}
+          <div className="level-box">
+            <h3 className="level-title easy">🟢 Easy</h3>
+            <p className="level-desc">Beginner-friendly cases with clear clues.</p>
+
+            <div className="case-list">
+
+              <div className="case-card">
+                <h4 className="case-title">The Missing Roommate</h4>
+                <p className="case-snippet">
+                  A college student disappears after a hostel festival night...
+                </p>
+              </div>
+
+              <div className="case-card">
+                <h4 className="case-title">Park Bench Incident</h4>
+                <p className="case-snippet">
+                  Early morning joggers discover a lifeless body on a bench...
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          {/* MEDIUM */}
+          <div className="level-box">
+            <h3 className="level-title medium">🟡 Medium</h3>
+            <p className="level-desc">Deeper clues, more suspects, trickier motives.</p>
+
+            <div className="case-list">
+
+              <div className="case-card">
+                <h4 className="case-title">The Art Studio Tragedy</h4>
+                <p className="case-snippet">
+                  A painter is found dead inside a locked studio...
+                </p>
+              </div>
+
+              <div className="case-card">
+                <h4 className="case-title">Highway Motel Case</h4>
+                <p className="case-snippet">
+                  A traveler checks in at 10pm — and never checks out...
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          {/* HARD */}
+          <div className="level-box">
+            <h3 className="level-title hard">🔴 Hard</h3>
+            <p className="level-desc">Complex, multi-layered investigations.</p>
+
+            <div className="case-list">
+
+              <div className="case-card">
+                <h4 className="case-title">Midnight Ferry Murder</h4>
+                <p className="case-snippet">
+                  A body is found aboard a ferry with no passengers recorded...
+                </p>
+              </div>
+
+              <div className="case-card">
+                <h4 className="case-title">The Vanishing Heiress</h4>
+                <p className="case-snippet">
+                  An heiress disappears hours before signing a billion-dollar deal...
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
 
     </div>
   );
