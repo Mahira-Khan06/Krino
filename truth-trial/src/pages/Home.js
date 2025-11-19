@@ -47,23 +47,23 @@ export default function Home() {
 
         <div className="mystery-grid">
 
-          <div className="mystery-box easy">
+          <Link to="/cases/easy" className="mystery-box easy">
             <h3>Easy</h3>
             <p>Beginner-friendly cases with simple clues.</p>
             <button className="mystery-btn">View Cases</button>
-          </div>
+          </Link>
 
-          <div className="mystery-box medium">
+          <Link to="/cases/medium" className="mystery-box medium">
             <h3>Medium</h3>
             <p>Intermediate cases with layered evidence.</p>
             <button className="mystery-btn">View Cases</button>
-          </div>
+          </Link>
 
-          <div className="mystery-box hard">
+          <Link to="/cases/hard" className="mystery-box hard">
             <h3>Hard</h3>
             <p>Complex, multi-suspect crime cases.</p>
             <button className="mystery-btn">View Cases</button>
-          </div>
+          </Link>
 
         </div>
       </section>

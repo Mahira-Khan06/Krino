@@ -1,22 +1,42 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+
+import Easy from "./pages/cases/Easy";
+import Medium from "./pages/cases/Medium";
+import Hard from "./pages/cases/Hard";
+
+import CaseDetails from "./pages/cases/CaseDetails";
+
 import Navbar from "./components/Navbar";
 
 function App() {
   return (
     <Router>
       <Navbar />
+
       <Routes>
+
+        {/* MAIN PAGES */}
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/Signup" element={<Signup />} />
+        <Route path="/signup" element={<Signup />} />
+
+        {/* CATEGORY PAGES */}
+        <Route path="/cases/easy" element={<Easy />} />
+        <Route path="/cases/medium" element={<Medium />} />
+        <Route path="/cases/hard" element={<Hard />} />
+
+        {/* INDIVIDUAL CASE PAGE */}
+        <Route path="/case/:id" element={<CaseDetails />} />
+
       </Routes>
     </Router>
   );
