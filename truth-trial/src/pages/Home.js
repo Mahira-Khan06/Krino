@@ -11,7 +11,7 @@ function Home() {
 
       {/* Handprint on left side */}
       <motion.img
-        src="/assets/handprint.png"
+        src="/assets/handprint.jpeg"
         alt="handprint"
         className="handprint"
         initial={{ opacity: 0, x: -40 }}
