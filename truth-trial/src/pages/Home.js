@@ -82,7 +82,7 @@ export default function Home() {
 
       {/* ================= FOOTER ================= */}
       <footer className="footer">
-        <p>© 2025 CrimeSolver — All Rights Reserved</p>
+        <p>© 2025 CrimeSolver - All Rights Reserved</p>
       </footer>
 
     </div>
