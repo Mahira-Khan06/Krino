@@ -1,90 +1,119 @@
 import React from "react";
-import "./Home.css";
 import { Link } from "react-router-dom";
+import "./Home.css";
 
 export default function Home() {
   return (
-    <div className="home-container">
+    <div className="pt-home">
 
-      {/* ================= HERO SECTION ================= */}
-      <section className="hero">
-        <h1>Become the Detective of the Future</h1>
-        <p>Solve AI-generated crime cases, investigate clues, and sharpen your analytical mind.</p>
+      {/* HERO */}
+      <header className="pt-hero">
+        <div className="pt-hero-inner">
+          <h1 className="pt-title">Truth Trial</h1>
+          <p className="pt-subtitle">
+            An AI-assisted legal training platform — practice IRAC, analyze exhibits, and get rubric-driven feedback.
+          </p>
 
-        <Link to="/dashboard">
-          <button className="hero-btn">Start Solving</button>
-        </Link>
-      </section>
-
-
-      {/* ================= AI TOOL FEATURES ================= */}
-      <section className="features-section">
-        <h2>AI-Powered Investigation Tools</h2>
-
-        <div className="features-grid">
-          <div className="feature-card">
-            <h3>Crime Timeline Generator</h3>
-            <p>Automatically create case timelines using AI reasoning.</p>
+          <div className="pt-hero-actions">
+            <Link to="/cases" className="pt-cta primary">Start Case Analysis</Link>
+            <Link to="/learning-paths" className="pt-cta ghost">View Learning Paths</Link>
           </div>
+        </div>
+      </header>
 
-          <div className="feature-card">
-            <h3>Suspect Analyzer</h3>
-            <p>Analyze suspect patterns, motives, and behaviors.</p>
-          </div>
+      {/* WHY / FEATURES */}
+      <section className="pt-why">
+        <div className="pt-why-inner">
+          <h2 className="section-heading">Why Truth Trial</h2>
+          <p className="lead">
+            We convert dense judgments and filings into concise case briefs, train legal reasoning using IRAC, and provide explainable AI feedback for sustained improvement.
+          </p>
 
-          <div className="feature-card">
-            <h3>Case File Summarizer</h3>
-            <p>Upload evidence and get structured summaries instantly.</p>
+          <div className="pt-features">
+            <article className="pt-card">
+              <div className="card-kicker">AI Tools</div>
+              <h3>Forensic Legal Reasoner</h3>
+              <p>Parse contracts, extract issues, and receive targeted follow-ups to strengthen your analysis.</p>
+            </article>
+
+            <article className="pt-card">
+              <div className="card-kicker">Assessment</div>
+              <h3>Rubric-Based Feedback</h3>
+              <p>Submit an IRAC answer and get a scored breakdown: Issue, Rule, Application, Conclusion.</p>
+            </article>
+
+            <article className="pt-card">
+              <div className="card-kicker">Library</div>
+              <h3>Curated Case Library</h3>
+              <p>Real-world filings, judgments, and public records simplified into study-ready briefs.</p>
+            </article>
           </div>
         </div>
       </section>
 
+      {/* SUBJECT CATEGORIES */}
+      <section className="pt-categories">
+        <div className="pt-categories-inner">
+          <h2 className="section-heading">Case Library — Browse by Domain</h2>
 
-      {/* ================= MURDER MYSTERY CATEGORIES ================= */}
-      <section className="mystery-section">
-        <h2>Solve a Murder Mystery</h2>
-        <p>Select a difficulty and start investigating.</p>
+          <div className="pt-cats-grid">
+            <Link to="/cases/criminal" className="domain-card">
+              <div className="domain-title">Criminal Law</div>
+              <div className="domain-meta">Evidence, Burden of Proof, Mens Rea</div>
+            </Link>
 
-        <div className="mystery-grid">
+            <Link to="/cases/contracts" className="domain-card">
+              <div className="domain-title">Contracts</div>
+              <div className="domain-meta">Breach, Remedies, NDA disputes</div>
+            </Link>
 
-          <Link to="/cases/easy" className="mystery-box easy">
-            <h3>Easy</h3>
-            <p>Beginner-friendly cases with simple clues.</p>
-            <button className="mystery-btn">View Cases</button>
-          </Link>
+            <Link to="/cases/torts" className="domain-card">
+              <div className="domain-title">Torts</div>
+              <div className="domain-meta">Negligence, Liability, Damages</div>
+            </Link>
 
-          <Link to="/cases/medium" className="mystery-box medium">
-            <h3>Medium</h3>
-            <p>Intermediate cases with layered evidence.</p>
-            <button className="mystery-btn">View Cases</button>
-          </Link>
+            <Link to="/cases/cyberlaw" className="domain-card">
+              <div className="domain-title">Cyber & Data</div>
+              <div className="domain-meta">Data breaches, privacy, IP</div>
+            </Link>
 
-          <Link to="/cases/hard" className="mystery-box hard">
-            <h3>Hard</h3>
-            <p>Complex, multi-suspect crime cases.</p>
-            <button className="mystery-btn">View Cases</button>
-          </Link>
+            <Link to="/cases/corporate" className="domain-card">
+              <div className="domain-title">Corporate & Finance</div>
+              <div className="domain-meta">Fraud, fiduciary duty, insider trading</div>
+            </Link>
 
+            <Link to="/cases/ip" className="domain-card">
+              <div className="domain-title">Intellectual Property</div>
+              <div className="domain-meta">Copyright, Patent, Trade Secrets</div>
+            </Link>
+          </div>
         </div>
       </section>
 
-
-      {/* ================= CALL TO ACTION ================= */}
-      <section className="cta">
-        <h2>Ready to prove your detective skills?</h2>
-        <p>Join thousands of solvers cracking AI-generated cases.</p>
-
-        <Link to="/signup">
-          <button className="cta-btn">Join Now</button>
-        </Link>
+      {/* CTA BANNER */}
+      <section className="pt-cta-banner">
+        <div className="pt-cta-inner">
+          <h3>Faculty & Institutions</h3>
+          <p>Use Truth Trial for courses, assessments, and clinics. Request a demo or import your case packs.</p>
+          <div className="banner-actions">
+            <Link to="/contact" className="pt-cta primary small">Request Demo</Link>
+            <Link to="/signup" className="pt-cta ghost small">Create Account</Link>
+          </div>
+        </div>
       </section>
 
-
-      {/* ================= FOOTER ================= */}
-      <footer className="footer">
-        <p>© 2025 CrimeSolver - All Rights Reserved</p>
+      {/* FOOTER (light) */}
+      <footer className="pt-footer">
+        <div className="footer-inner">
+          <div className="brand">Truth Trial</div>
+          <div className="footer-links">
+            <Link to="/about">About</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/privacy">Privacy</Link>
+          </div>
+          <div className="copyright">© {new Date().getFullYear()} Truth Trial</div>
+        </div>
       </footer>
-
     </div>
   );
 }
