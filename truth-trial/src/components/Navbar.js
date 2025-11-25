@@ -10,10 +10,11 @@ function Navbar() {
 
       <div style={styles.right}>
         <Link to="/" style={styles.link}>Home</Link>
-        <li><a href="/analytics">Analytics</a></li>
+        <Link to="/analytics">Analytics</Link>
         <Link to="/dashboard" style={styles.link}>Dashboard</Link>
         <Link to="/profile" style={styles.link}>Profile</Link>
         <Link to="/login" style={styles.link}>Login / Signup</Link>
+        
       </div>
     </nav>
   );
