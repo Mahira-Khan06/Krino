@@ -12,7 +12,7 @@ import Medium from "./pages/cases/Medium";
 import Hard from "./pages/cases/Hard";
 
 import CaseDetails from "./pages/cases/CaseDetails";
-
+import UserAnalytics from "./pages/UserAnalytics";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -36,6 +36,7 @@ function App() {
 
         {/* INDIVIDUAL CASE PAGE */}
         <Route path="/case/:id" element={<CaseDetails />} />
+        <Route path="/analytics" element={<UserAnalytics />} />
 
       </Routes>
     </Router>
