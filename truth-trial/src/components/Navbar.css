@@ -2,7 +2,6 @@
 .navbar {
   width: 100%;
   background: #0b0b0b; /* deep black */
-  padding: 12px 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
