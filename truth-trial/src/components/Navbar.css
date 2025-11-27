@@ -1,74 +1,181 @@
-/* ================= NAVBAR CONTAINER ================= */
-.navbar {
+/* ========== NAVBAR BASE ========== */
+.tt-nav {
   width: 100%;
-  background: #0b0b0b; /* deep black */
+  height: 75px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: #0b0b0b;
+  padding: 0 10px;
+  border-bottom: 1px solid #2b2b2b;
   position: sticky;
   top: 0;
   z-index: 1000;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.15); /* soft gold line */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
-/* ================= LOGO ================= */
-.logo {
-  font-size: 1.6rem;
+/* ========== LOGO SECTION ========== */
+.tt-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tt-logo-img {
+  height: 45px;
+  width: 45px;
+  object-fit: contain;
+
+  /* GOLD GLOW BEHIND BLACK LOGO */
+  filter: drop-shadow(0 0 6px #ffcc00) drop-shadow(0 0 12px #ffcc00);
+}
+
+.tt-logo-text {
+  font-size: 26px;
   font-weight: 700;
+  color: #ffcc00;
+  text-decoration: none;
   letter-spacing: 1px;
-  color: #ffd700; /* gold */
-  text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
-  cursor: pointer;
 }
 
-/* ================= NAV LINKS ================= */
-.nav-links {
+/* ========== NAV LINKS ========== */
+.tt-links {
   display: flex;
   align-items: center;
   gap: 28px;
-  list-style: none;
 }
 
-/* each link */
-.nav-links li a {
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 1rem;
+.tt-links a {
   color: #e6e6e6;
-  padding: 6px 12px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.25s;
+}
+
+.tt-links a:hover {
+  color: #ffcc00;
+}
+
+/* ========== DROPDOWN ========== */
+.dropdown {
+  position: relative;
+}
+
+.drop-btn {
+  color: #e6e6e6;
+  cursor: pointer;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #111;
+  border: 1px solid #333;
   border-radius: 6px;
-  transition: all 0.3s ease;
-  letter-spacing: 0.5px;
+  top: 32px;
+  width: 160px;
 }
 
-/* hover glow */
-.nav-links li a:hover {
-  color: #ffd700;
-  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+.dropdown-content a {
+  display: block;
+  padding: 10px 15px;
+  color: #ddd;
 }
 
-/* ================= ACTIVE LINK (highlight current page) ================= */
-.nav-links li.active a {
-  background: linear-gradient(90deg, #604800, #b59300);
-  color: black;
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ========== AUTH SECTION ========== */
+.tt-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tt-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
   font-weight: 600;
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-  border: 1px solid rgba(255, 215, 0, 0.5);
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 10px 20px;
+.login-btn {
+  border: 1px solid #ffcc00;
+  color: #ffcc00;
+}
+
+.signup-btn {
+  background: #ffcc00;
+  color: black;
+}
+
+.signup-btn:hover,
+.login-btn:hover {
+  transform: scale(1.03);
+}
+
+/* ========== PROFILE ICON ========== */
+.profile-circle {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: #ffcc00;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ========== LOGOUT BUTTON ========== */
+.logout-btn {
+  padding: 6px 12px;
+  border: 1px solid #ebebde;
+  color: #adaa02;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #0d0c01;
+  color: white;
+}
+
+/* ========== MOBILE MENU ========== */
+.tt-menu-icon {
+  display: none;
+  font-size: 28px;
+  color: #ffcc00;
+  cursor: pointer;
+}
+
+/* MOBILE: Collapse menu */
+@media (max-width: 820px) {
+  .tt-links {
+    display: none;
+    flex-direction: column;
+    background: #111;
+    position: absolute;
+    right: 0;
+    top: 75px;
+    width: 70%;
+    padding: 20px;
+    gap: 20px;
+    border-left: 1px solid #222;
+    border-bottom: 1px solid #222;
   }
 
-  .nav-links {
-    gap: 18px;
+  .tt-links.open {
+    display: flex;
   }
 
-  .logo {
-    font-size: 1.4rem;
+  .tt-menu-icon {
+    display: block;
+  }
+
+  .dropdown-content {
+    position: relative;
+    width: 100%;
   }
 }

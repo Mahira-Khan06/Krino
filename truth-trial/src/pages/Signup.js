@@ -1,59 +1,76 @@
 import React, { useState } from "react";
-import "./Signup.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import "./Auth.css";
 
 export default function Signup() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: ""
-  });
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [password, setPassword] = useState("");
+  const [err, setErr] = useState("");
+  const navigate = useNavigate();
 
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  }
-
-  function handleSubmit(e) {
+  const handleSignup = async (e) => {
     e.preventDefault();
-    console.log("Signup Data:", form);
-  }
+    setErr("");
+
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErr(data.message || "Signup failed");
+        return;
+      }
+
+      localStorage.setItem("tt_token", data.data.token);
+      localStorage.setItem("tt_user", JSON.stringify(data.data.user));
+
+      navigate("/profile");
+    } catch {
+      setErr("Network error");
+    }
+  };
 
   return (
     <div className="auth-container">
-      <div className="auth-box">
-        <h2>Create Account</h2>
+      <div className="auth-card">
+        <h2 className="auth-title">Create Account</h2>
 
-        <form className="auth-form" onSubmit={handleSubmit}>
+        <form onSubmit={handleSignup}>
           <input
-            type="text"
+            className="auth-input"
             placeholder="Full Name"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
           />
 
           <input
-            type="email"
+            className="auth-input"
             placeholder="Email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
 
           <input
+            className="auth-input"
             type="password"
-            placeholder="Password"
-            name="password"
-            value={form.password}
-            onChange={handleChange}
+            placeholder="Password (min 8 characters)"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
 
-          <button type="submit" className="auth-btn">Sign Up</button>
+          <button className="auth-btn" type="submit">Sign Up</button>
         </form>
 
-        <p className="auth-text">
+        {err && <div className="auth-error">{err}</div>}
+
+        <div className="auth-switch">
           Already have an account? <Link to="/login">Login</Link>
-        </p>
+        </div>
       </div>
     </div>
   );
