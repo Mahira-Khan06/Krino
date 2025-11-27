@@ -1,0 +1,149 @@
+.profile-page {
+  padding: 40px;
+  color: white;
+  background: #0a0a0a;
+  min-height: 100vh;
+}
+
+.profile-title {
+  font-size: 36px;
+  margin-bottom: 30px;
+  font-weight: 700;
+  text-align: center;
+  color: #d4af37; /* gold */
+}
+
+.profile-wrapper {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ----- LEFT CARD ----- */
+
+.profile-card {
+  background: #111;
+  padding: 30px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+  border: 1px solid #d4af3744;
+  box-shadow: 0 0 10px #d4af3722;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #d4af37;
+}
+
+.profile-name {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 10px 0 5px;
+  color: #d4af37;
+}
+
+.profile-email {
+  font-size: 14px;
+  color: #bbbbbb;
+  margin-bottom: 20px;
+}
+
+.profile-meta p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #cccccc;
+}
+
+.logout-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  width: 100%;
+  font-size: 16px;
+  background: #d4af37;
+  color: black;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  opacity: 0.85;
+}
+
+/* ----- RIGHT ANALYTICS ----- */
+
+.profile-stats {
+  background: #111;
+  padding: 30px;
+  border-radius: 16px;
+  width: 600px;
+  border: 1px solid #d4af3744;
+}
+
+.section-header {
+  font-size: 24px;
+  font-weight: 600;
+  color: #d4af37;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-box {
+  background: #151515;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #d4af3722;
+  text-align: center;
+}
+
+.stat-box h3 {
+  color: #bbbbbb;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #d4af37;
+}
+
+/* ------ ACTIVITY LIST ------ */
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.activity-item {
+  padding: 15px;
+  background: #151515;
+  border-radius: 10px;
+  border: 1px solid #d4af3722;
+}
+
+.activity-item span {
+  color: #d4af37;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.activity-item p {
+  margin-top: 5px;
+  color: #cccccc;
+  font-size: 14px;
+}
