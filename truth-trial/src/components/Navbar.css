@@ -1,0 +1,19 @@
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #eee;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.nav-links li.active a {
+  color: #fff;
+  background: #3a6df0;
+  font-weight: 600;
+}

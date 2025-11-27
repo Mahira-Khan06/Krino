@@ -1,53 +1,35 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import "./Navbar.css";
 
-function Navbar() {
+export default function Navbar() {
+  const location = useLocation();
+
   return (
-    <nav style={styles.navbar}>
-      <div style={styles.left}>
-        <Link to="/" style={styles.logo}>TruthTrail</Link>
-      </div>
+    <nav className="navbar">
+      <h2 className="logo">TruthTrial</h2>
 
-      <div style={styles.right}>
-        <Link to="/" style={styles.link}>Home</Link>
-        <Link to="/analytics">Analytics</Link>
-        <Link to="/dashboard" style={styles.link}>Dashboard</Link>
-        <Link to="/profile" style={styles.link}>Profile</Link>
-        <Link to="/login" style={styles.link}>Login / Signup</Link>
-        
-      </div>
+      <ul className="nav-links">
+        <li className={location.pathname === "/" ? "active" : ""}>
+          <Link to="/">Home</Link>
+        </li>
+
+        <li className={location.pathname === "/dashboard" ? "active" : ""}>
+          <Link to="/dashboard">Dashboard</Link>
+        </li>
+
+        <li className={location.pathname.startsWith("/cases") ? "active" : ""}>
+          <Link to="/cases">Cases</Link>
+        </li>
+
+        <li className={location.pathname === "/analytics" ? "active" : ""}>
+          <Link to="/analytics">Analytics</Link>
+        </li>
+
+        <li className={location.pathname === "/profile" ? "active" : ""}>
+          <Link to="/profile">Profile</Link>
+        </li>
+      </ul>
     </nav>
   );
 }
-
-const styles = {
-  navbar: {
-    width: "100%",
-    padding: "15px 25px",
-    backgroundColor: "#000", 
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center"
-  },
-  left: {
-    display: "flex",
-    alignItems: "center"
-  },
-  right: {
-    display: "flex",
-    gap: "25px"
-  },
-  logo: {
-    textDecoration: "none",
-    color: "white",
-    fontSize: "22px",
-    fontWeight: "bold"
-  },
-  link: {
-    textDecoration: "none",
-    color: "white",
-    fontSize: "16px"
-  }
-};
-
-export default Navbar;
