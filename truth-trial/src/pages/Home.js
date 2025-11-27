@@ -90,6 +90,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* NEW — PLATFORM UTILITIES SECTION */}
+      <section className="pt-utilities">
+        <div className="pt-utilities-inner">
+          <h2 className="section-heading">Tools & Dashboards</h2>
+
+          <div className="pt-utils-grid">
+
+            <Link to="/analytics" className="util-card">
+              <h3>Analytics Dashboard</h3>
+              <p>View your radar chart, progress graphs, heatmaps, and skill trajectory.</p>
+            </Link>
+
+            <Link to="/precedents" className="util-card">
+              <h3>Precedent Finder</h3>
+              <p>Search AI-linked case precedents and strengthen your legal arguments.</p>
+            </Link>
+
+            <Link to="/instructor" className="util-card">
+              <h3>Instructor Mode</h3>
+              <p>Manage classrooms, student performance, and assignment packs.</p>
+            </Link>
+
+          </div>
+        </div>
+      </section>
+
       {/* CTA BANNER */}
       <section className="pt-cta-banner">
         <div className="pt-cta-inner">
@@ -114,6 +140,7 @@ export default function Home() {
           <div className="copyright">© {new Date().getFullYear()} Truth Trial</div>
         </div>
       </footer>
+
     </div>
   );
 }

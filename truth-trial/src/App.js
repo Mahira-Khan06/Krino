@@ -6,11 +6,10 @@ import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-
 import Easy from "./pages/cases/Easy";
 import Medium from "./pages/cases/Medium";
 import Hard from "./pages/cases/Hard";
-
+import DomainCases from "./pages/cases/DomainCases";
 import CaseDetails from "./pages/cases/CaseDetails";
 import UserAnalytics from "./pages/UserAnalytics";
 import Navbar from "./components/Navbar";
@@ -37,6 +36,7 @@ function App() {
         {/* INDIVIDUAL CASE PAGE */}
         <Route path="/case/:id" element={<CaseDetails />} />
         <Route path="/analytics" element={<UserAnalytics />} />
+        <Route path="/cases/:domain" element={<DomainCases />} />
 
       </Routes>
     </Router>

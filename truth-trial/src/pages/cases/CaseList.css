@@ -1,0 +1,41 @@
+.case-list-page {
+  padding: 40px;
+  color: #f4f4f4;
+}
+
+.case-list-title {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #fdd66c;
+}
+
+.case-list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.case-card {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  padding: 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  transition: 0.2s;
+}
+
+.case-card:hover {
+  border-color: #fdd66c;
+  transform: translateY(-3px);
+}
+
+.case-card-title {
+  font-size: 20px;
+  color: #fdd66c;
+}
+
+.empty-text {
+  color: #aaa;
+  margin-top: 20px;
+}

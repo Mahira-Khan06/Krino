@@ -1,63 +1,114 @@
 import React, { useState } from "react";
+import { useParams } from "react-router-dom";
 import "./CaseDetail.css";
 
 export default function CaseDetail() {
+  const { id } = useParams();
 
-  // TEMP FAKE CASE
-  const caseData = {
-    id: 1,
-    title: "State vs. John Doe",
-    description:
-      "A dispute arises regarding breach of contract between a software vendor and a client. The question is whether the breach was intentional and whether damages apply.",
-    chargeType: "Civil - Contract Law",
-    difficulty: "Intermediate",
-    evidence: [
-      { id: 1, type: "Contract Document", summary: "Signed agreement between parties." },
-      { id: 2, type: "Email Thread", summary: "Communication showing disputes over deadlines." },
-      { id: 3, type: "Payment Ledger", summary: "Transaction history and missing payment entries." },
-    ],
+  // =========================
+  // 🔥 TEMP FAKE CASE DATABASE
+  // =========================
+  const CASES = {
+    1: {
+      id: 1,
+      title: "State vs. John Doe",
+      description:
+        "A dispute arises regarding breach of contract between a software vendor and a client.",
+      chargeType: "Civil - Contract Law",
+      difficulty: "Intermediate",
+      evidence: [
+        { id: 1, type: "Contract Document", summary: "Signed agreement between parties." },
+        { id: 2, type: "Email Thread", summary: "Communication showing disputes over deadlines." },
+        { id: 3, type: "Payment Ledger", summary: "Transaction history issues." },
+      ],
+    },
+
+    2: {
+      id: 2,
+      title: "The Broken Window Case",
+      description: "A shop window shattered at 4AM — intentional or negligence?",
+      chargeType: "Civil Damage Claim",
+      difficulty: "Easy",
+      evidence: [
+        { id: 1, type: "CCTV Clip", summary: "Blurry silhouette near shop." },
+        { id: 2, type: "Brick Fragment", summary: "Brick piece found inside store." },
+      ],
+    },
+
+    3: {
+      id: 3,
+      title: "Library Restricted Book Case",
+      description: "A rare book vanished from the restricted library section.",
+      chargeType: "Property / Theft Inquiry",
+      difficulty: "Easy",
+      evidence: [
+        { id: 1, type: "Access Log", summary: "Only 3 people accessed room." },
+        { id: 2, type: "Shelf Photo", summary: "Empty spot where book was kept." },
+        { id: 3, type: "Key Register", summary: "Shows who signed out the key." },
+      ],
+    },
   };
 
+  // 🎯 Load case FIRST (but no return yet)
+  const caseData = CASES[id];
+
+  // =========================
+  // 🔥 HOOKS MUST BE HERE BEFORE ANY RETURN
+  // =========================
   const modes = ["Witness Mode", "Socratic Mode", "Legal Reasoning Mode"];
   const [selectedMode, setSelectedMode] = useState(modes[0]);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
 
-  // TEMP FAKE AI RESPONSE LOGIC
-  const generateFakeReply = (message) => {
+  // Fake AI
+  const generateFakeReply = () => {
     if (selectedMode === "Witness Mode") {
-      return "👤 Witness: 'I don’t clearly remember that... maybe it wasn’t my responsibility.'";
+      return "👤 Witness: 'I don't clearly remember that... maybe it wasn’t my responsibility.'";
     }
     if (selectedMode === "Socratic Mode") {
-      return "🧠 AI: 'Why do you believe that clause is legally binding? What evidence supports it?'";
+      return "🧠 AI: 'Why do you believe that clause is binding? What evidence supports it?'";
     }
-    return "⚖️ AI Legal Analysis: 'Your reasoning implies breach but lacks causation proof. Check timeline and communication intent.'";
+    return "⚖️ AI: 'Your reasoning shows breach but lacks causation proof. Examine intent and timeline.'";
   };
 
   const handleSend = () => {
     if (!input.trim()) return;
 
-    const userMessage = { sender: "user", text: input };
-    const reply = { sender: "ai", text: generateFakeReply(input) };
+    setMessages((prev) => [
+      ...prev,
+      { sender: "user", text: input },
+      { sender: "ai", text: generateFakeReply() },
+    ]);
 
-    setMessages((prev) => [...prev, userMessage, reply]);
     setInput("");
   };
 
+  // =========================
+  // NOW YOU CAN SAFELY RETURN
+  // =========================
+  if (!caseData) {
+    return (
+      <div style={{ padding: "40px" }}>
+        <h1>Case Not Found</h1>
+        <p>No case exists with ID {id}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="case-detail-container">
-
       {/* HEADER */}
       <div className="case-header">
         <h1>{caseData.title}</h1>
         <p>{caseData.description}</p>
-        <span className="badge">Difficulty: {caseData.difficulty}</span>
-        <span className="badge">{caseData.chargeType}</span>
+        <div className="badge-row">
+          <span className="badge">{caseData.chargeType}</span>
+          <span className="badge">Difficulty: {caseData.difficulty}</span>
+        </div>
       </div>
 
       <div className="case-layout">
-
-        {/* LEFT SIDEBAR — EVIDENCE */}
+        {/* EVIDENCE SIDEBAR */}
         <div className="evidence-panel">
           <h3>Evidence</h3>
           {caseData.evidence.map((item) => (
@@ -68,7 +119,7 @@ export default function CaseDetail() {
           ))}
         </div>
 
-        {/* RIGHT PANEL — AI CHAT */}
+        {/* AI CHAT */}
         <div className="ai-section">
 
           <div className="mode-switch">
@@ -84,11 +135,8 @@ export default function CaseDetail() {
           </div>
 
           <div className="chat-box">
-            {messages.map((msg, index) => (
-              <div
-                key={index}
-                className={`chat-message ${msg.sender === "user" ? "user" : "ai"}`}
-              >
+            {messages.map((msg, i) => (
+              <div key={i} className={`chat-message ${msg.sender}`}>
                 {msg.text}
               </div>
             ))}
