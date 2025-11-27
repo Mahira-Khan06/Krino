@@ -13,6 +13,8 @@ import DomainCases from "./pages/cases/DomainCases";
 import CaseDetails from "./pages/cases/CaseDetails";
 import UserAnalytics from "./pages/UserAnalytics";
 import Navbar from "./components/Navbar";
+import Precedents from "./pages/Precedents";
+import Instructor from "./pages/Instructor";
 
 function App() {
   return (
@@ -37,6 +39,8 @@ function App() {
         <Route path="/case/:id" element={<CaseDetails />} />
         <Route path="/analytics" element={<UserAnalytics />} />
         <Route path="/cases/:domain" element={<DomainCases />} />
+        <Route path="/precedents" element={<Precedents />} />
+        <Route path="/instructor" element={<Instructor />} />
 
       </Routes>
     </Router>
