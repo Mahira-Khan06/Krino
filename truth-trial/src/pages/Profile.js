@@ -1,35 +1,66 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Profile.css";
 
 export default function Profile() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("tt_user");
+    if (stored) {
+      setUser(JSON.parse(stored));
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("tt_token");
+    localStorage.removeItem("tt_user");
+    window.dispatchEvent(new Event("authChanged"));
+    window.location.href = "/login";
+  };
+
+  if (!user) {
+    return (
+      <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
+        Loading your profile...
+      </h2>
+    );
+  }
+
+  const initials = user.name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase();
+
+  const joinDate = new Date(user.createdAt || Date.now()).toLocaleDateString(
+    "en-US",
+    { month: "short", year: "numeric" }
+  );
+
   return (
     <div className="profile-page">
-
-      {/* HEADER */}
       <h1 className="profile-title">Your Profile</h1>
 
       <div className="profile-wrapper">
-
-        {/* LEFT — PROFILE CARD */}
+        
+        {/* LEFT PROFILE CARD */}
         <div className="profile-card">
-          <img
-            src="https://api.dicebear.com/7.x/initials/svg?seed=User"
-            alt="avatar"
-            className="profile-avatar"
-          />
+          <div className="profile-avatar">{initials}</div>
 
-          <h2 className="profile-name">Mahira Khan</h2>
-          <p className="profile-email">mahira@example.com</p>
+          <h2 className="profile-name">{user.name}</h2>
+          <p className="profile-email">{user.email}</p>
 
           <div className="profile-meta">
-            <p><strong>Role:</strong> Student</p>
-            <p><strong>Joined:</strong> Jan 2025</p>
+            <p><strong>Role:</strong> {user.role || "Student"}</p>
+            <p><strong>Joined:</strong> {joinDate}</p>
           </div>
 
-          <button className="logout-btn">Logout</button>
+          <button className="logout-btn" onClick={handleLogout}>
+            Logout
+          </button>
         </div>
 
-        {/* RIGHT — ANALYTICS SUMMARY */}
+        {/* RIGHT STATS (Fake for now) */}
         <div className="profile-stats">
           <h2 className="section-header">Summary</h2>
 
@@ -73,6 +104,7 @@ export default function Profile() {
               <p>Civil Litigation — Evidence Handling</p>
             </div>
           </div>
+
         </div>
       </div>
     </div>

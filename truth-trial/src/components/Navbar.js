@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
-import logo from "../assets/logo.png"; // make sure logo.png is inside src/assets/
+import logo from "../assets/logo.png";
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -9,35 +9,52 @@ export default function Navbar() {
   const [user, setUser] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // 🔥 Re-run on login/logout
   useEffect(() => {
-    const token = localStorage.getItem("tt_token");
-    const userData = localStorage.getItem("tt_user");
+    const refreshAuth = () => {
+      const token = localStorage.getItem("tt_token");
+      const storedUser = localStorage.getItem("tt_user");
 
-    if (token && userData) {
-      setLoggedIn(true);
-      setUser(JSON.parse(userData));
-    } else {
-      setLoggedIn(false);
-      setUser(null);
-    }
+      if (token && storedUser) {
+        setLoggedIn(true);
+        setUser(JSON.parse(storedUser));
+      } else {
+        setLoggedIn(false);
+        setUser(null);
+      }
+    };
+
+    refreshAuth(); // load once
+
+    window.addEventListener("authChanged", refreshAuth);
+    return () => window.removeEventListener("authChanged", refreshAuth);
   }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("tt_token");
     localStorage.removeItem("tt_user");
-    setLoggedIn(false);
+
+    window.dispatchEvent(new Event("authChanged")); // update navbar
     navigate("/login");
+  };
+
+  // Generate initials (first letter of first + last name)
+  const getInitials = () => {
+    if (!user?.name) return "U";
+    const parts = user.name.split(" ");
+    if (parts.length === 1) return parts[0][0].toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
   };
 
   return (
     <nav className="tt-nav">
-      {/* LOGO + TITLE */}
+      {/* LEFT SIDE — LOGO */}
       <div className="tt-left">
         <img src={logo} alt="Krino Logo" className="tt-logo-img" />
         <Link to="/" className="tt-logo-text">KRINO</Link>
       </div>
 
-      {/* MOBILE MENU ICON */}
+      {/* MOBILE MENU */}
       <div className="tt-menu-icon" onClick={() => setMenuOpen(!menuOpen)}>
         ☰
       </div>
@@ -59,7 +76,7 @@ export default function Navbar() {
         <Link to="/analytics" onClick={() => setMenuOpen(false)}>Analytics</Link>
       </div>
 
-      {/* AUTH AREA */}
+      {/* AUTH BUTTONS */}
       <div className="tt-auth">
         {!loggedIn && (
           <>
@@ -71,12 +88,10 @@ export default function Navbar() {
         {loggedIn && (
           <div className="profile-area">
             <Link to="/profile">
-              <div className="profile-circle">
-                {user?.name?.charAt(0).toUpperCase()}
-              </div>
+              <div className="profile-circle">{getInitials()}</div>
             </Link>
 
-            <button onClick={handleLogout} className="logout-btn">
+            <button className="logout-btn" onClick={handleLogout}>
               Logout
             </button>
           </div>
