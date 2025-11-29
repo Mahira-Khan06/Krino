@@ -9,57 +9,41 @@ export default function Navbar() {
   const [user, setUser] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // 🔥 Re-run on login/logout
   useEffect(() => {
-    const refreshAuth = () => {
-      const token = localStorage.getItem("tt_token");
-      const storedUser = localStorage.getItem("tt_user");
+    const token = localStorage.getItem("tt_token");
+    const userData = localStorage.getItem("tt_user");
 
-      if (token && storedUser) {
-        setLoggedIn(true);
-        setUser(JSON.parse(storedUser));
-      } else {
-        setLoggedIn(false);
-        setUser(null);
-      }
-    };
-
-    refreshAuth(); // load once
-
-    window.addEventListener("authChanged", refreshAuth);
-    return () => window.removeEventListener("authChanged", refreshAuth);
+    if (token && userData) {
+      setLoggedIn(true);
+      setUser(JSON.parse(userData));
+    } else {
+      setLoggedIn(false);
+      setUser(null);
+    }
   }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("tt_token");
     localStorage.removeItem("tt_user");
-
-    window.dispatchEvent(new Event("authChanged")); // update navbar
+    setLoggedIn(false);
     navigate("/login");
-  };
-
-  // Generate initials (first letter of first + last name)
-  const getInitials = () => {
-    if (!user?.name) return "U";
-    const parts = user.name.split(" ");
-    if (parts.length === 1) return parts[0][0].toUpperCase();
-    return (parts[0][0] + parts[1][0]).toUpperCase();
   };
 
   return (
     <nav className="tt-nav">
-      {/* LEFT SIDE — LOGO */}
+
+      {/* LEFT — LOGO */}
       <div className="tt-left">
-        <img src={logo} alt="Krino Logo" className="tt-logo-img" />
+        <img src={logo} className="tt-logo-img" alt="logo" />
         <Link to="/" className="tt-logo-text">KRINO</Link>
       </div>
 
-      {/* MOBILE MENU */}
+      {/* MOBILE MENU BUTTON */}
       <div className="tt-menu-icon" onClick={() => setMenuOpen(!menuOpen)}>
         ☰
       </div>
 
-      {/* MAIN LINKS */}
+      {/* CENTER — NAV LINKS */}
       <div className={`tt-links ${menuOpen ? "open" : ""}`}>
         <Link to="/dashboard" onClick={() => setMenuOpen(false)}>Dashboard</Link>
 
@@ -73,11 +57,14 @@ export default function Navbar() {
           </div>
         </div>
 
-        <Link to="/analytics" onClick={() => setMenuOpen(false)}>Analytics</Link>
+        <Link to="/analytics" onClick={() => setMenuOpen(false)}>
+          Analytics
+        </Link>
       </div>
 
-      {/* AUTH BUTTONS */}
-      <div className="tt-auth">
+      {/* RIGHT — AUTH AREA */}
+      <div className="tt-auth-area">
+
         {!loggedIn && (
           <>
             <Link to="/login" className="tt-btn login-btn">Login</Link>
@@ -86,17 +73,21 @@ export default function Navbar() {
         )}
 
         {loggedIn && (
-          <div className="profile-area">
+          <div className="profile-right">
             <Link to="/profile">
-              <div className="profile-circle">{getInitials()}</div>
+              <div className="profile-circle">
+                {user?.name?.charAt(0).toUpperCase()}
+                {user?.name?.split(" ")[1]?.charAt(0).toUpperCase()}
+              </div>
             </Link>
 
-            <button className="logout-btn" onClick={handleLogout}>
+            <button onClick={handleLogout} className="small-logout">
               Logout
             </button>
           </div>
         )}
       </div>
+
     </nav>
   );
 }

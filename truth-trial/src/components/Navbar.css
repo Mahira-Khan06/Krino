@@ -1,12 +1,12 @@
-/* ================= NAVBAR BASE ================= */
+/* NAVBAR CONTAINER */
 .tt-nav {
   width: 100%;
   background: #0b0b0b;
-  padding: 12px 40px;
+  padding: 15px 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.12);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -20,31 +20,30 @@
 }
 
 .tt-logo-img {
-  width: 42px;
-  height: 42px;
+  width: 45px;
+  height: 45px;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px #e9c845);
+  filter: drop-shadow(0 0 10px #f6d75b);
 }
 
 .tt-logo-text {
   color: #f6d75b;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: 1px;
   text-decoration: none;
 }
 
-/* NAV LINKS */
+/* CENTER LINKS */
 .tt-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 35px;
 }
 
 .tt-links a {
-  color: #ffffffc8;
-  text-decoration: none;
+  color: #ddd;
   font-size: 18px;
+  text-decoration: none;
   transition: 0.3s;
 }
 
@@ -55,28 +54,20 @@
 /* DROPDOWN */
 .dropdown {
   position: relative;
-  cursor: pointer;
 }
 
 .drop-btn {
-  color: #ffffffc8;
+  color: #ddd;
   font-size: 18px;
-  transition: 0.3s;
-}
-
-.dropdown:hover .drop-btn {
-  color: #f6d75b;
 }
 
 .dropdown-content {
   display: none;
   position: absolute;
+  top: 30px;
   background: #111;
-  padding: 10px 0;
-  border: 1px solid rgba(255, 215, 0, 0.25);
   border-radius: 6px;
-  min-width: 150px;
-  top: 28px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
 }
 
 .dropdown:hover .dropdown-content {
@@ -85,8 +76,8 @@
 
 .dropdown-content a {
   display: block;
-  padding: 10px 15px;
-  color: #ddd;
+  padding: 10px 18px;
+  color: #ccc;
 }
 
 .dropdown-content a:hover {
@@ -94,91 +85,98 @@
   color: #f6d75b;
 }
 
-/* AUTH BUTTONS */
-.tt-auth {
+/* RIGHT — AUTH / PROFILE */
+.tt-auth-area {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
+/* BUTTONS */
 .tt-btn {
   padding: 7px 15px;
-  font-size: 15px;
   border-radius: 5px;
   text-decoration: none;
   border: 1px solid #f6d75b;
+  font-size: 15px;
 }
 
 .login-btn {
   color: #f6d75b;
+  background: transparent;
 }
 
 .signup-btn {
-  background: #f6d75b;
   color: black;
+  background: #f6d75b;
 }
 
-/* PROFILE CIRCLE */
+/* LOGGED IN AREA */
+.profile-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .profile-circle {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   background: #f6d75b;
   color: black;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
 }
 
-/* LOGOUT BUTTON */
-.logout-btn {
+.small-logout {
   background: transparent;
   border: none;
-  color: #f44336;
+  color: #ff4a4a;
   font-weight: 600;
   cursor: pointer;
-  font-size: 15px;
 }
 
-/* MOBILE MENU ICON */
+/* MOBILE MENU */
 .tt-menu-icon {
   display: none;
-  font-size: 30px;
-  cursor: pointer;
+  font-size: 32px;
   color: #f6d75b;
+  cursor: pointer;
 }
 
-/* ============= MOBILE RESPONSIVE ============= */
+/* MOBILE STYLES */
 @media (max-width: 900px) {
+  .tt-menu-icon {
+    display: block;
+  }
+
   .tt-links {
     display: none;
-    flex-direction: column;
     position: absolute;
-    top: 65px;
+    top: 70px;
     left: 0;
     width: 100%;
     background: #0b0b0b;
-    padding: 20px;
-    border-top: 1px solid rgba(255, 215, 0, 0.2);
+    padding: 25px;
+    flex-direction: column;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 215, 0, 0.12);
   }
 
   .tt-links.open {
     display: flex;
   }
 
-  .tt-menu-icon {
-    display: block;
-  }
-
-  .tt-auth {
-    display: none;
+  .tt-auth-area {
+    display: none; /* hides login/signup on mobile, placed inside menu if needed */
   }
 
   .dropdown-content {
     position: relative;
-    border: none;
     background: transparent;
+    border: none;
   }
 }
