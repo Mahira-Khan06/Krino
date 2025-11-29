@@ -38,14 +38,19 @@ export default function Navbar() {
         <Link to="/" className="tt-logo-text">KRINO</Link>
       </div>
 
-      {/* MOBILE MENU BUTTON */}
+      {/* MOBILE MENU ICON */}
       <div className="tt-menu-icon" onClick={() => setMenuOpen(!menuOpen)}>
         ☰
       </div>
 
-      {/* CENTER — NAV LINKS */}
+      {/* CENTER LINKS */}
       <div className={`tt-links ${menuOpen ? "open" : ""}`}>
-        <Link to="/dashboard" onClick={() => setMenuOpen(false)}>Dashboard</Link>
+
+        <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
+
+        <Link to="/dashboard" onClick={() => setMenuOpen(false)}>
+          Dashboard
+        </Link>
 
         <div className="dropdown">
           <span className="drop-btn">Cases ▾</span>
@@ -60,9 +65,15 @@ export default function Navbar() {
         <Link to="/analytics" onClick={() => setMenuOpen(false)}>
           Analytics
         </Link>
+
+        {/* NEW ITEM */}
+        <Link to="/learning-paths" onClick={() => setMenuOpen(false)}>
+          Learning Paths
+        </Link>
+
       </div>
 
-      {/* RIGHT — AUTH AREA */}
+      {/* RIGHT — AUTH SECTION */}
       <div className="tt-auth-area">
 
         {!loggedIn && (
@@ -86,6 +97,7 @@ export default function Navbar() {
             </button>
           </div>
         )}
+
       </div>
 
     </nav>
