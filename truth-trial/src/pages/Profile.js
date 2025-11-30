@@ -7,9 +7,6 @@ export default function Profile() {
   const [authChecked, setAuthChecked] = useState(false);
   const [user, setUser] = useState(null);
 
-  // ==========================
-  // 🔐 PROTECT THIS PAGE
-  // ==========================
   useEffect(() => {
     const token = localStorage.getItem("tt_token");
     const userData = localStorage.getItem("tt_user");
@@ -22,7 +19,6 @@ export default function Profile() {
     }
   }, [navigate]);
 
-  // Prevent flashing on redirect
   if (!authChecked) {
     return (
       <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
@@ -31,7 +27,6 @@ export default function Profile() {
     );
   }
 
-  // If user somehow missing after authChecked (edge case)
   if (!user) {
     return (
       <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
@@ -39,10 +34,6 @@ export default function Profile() {
       </h2>
     );
   }
-
-  // ==========================
-  // PROFILE CONTENT
-  // ==========================
 
   const initials = user.name
     ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase()
