@@ -1,8 +1,37 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Dashboard.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
+  const navigate = useNavigate();
+  const [authChecked, setAuthChecked] = useState(false);
+
+  // ==========================
+  // 🔐 PROTECT THIS PAGE
+  // ==========================
+  useEffect(() => {
+    const token = localStorage.getItem("tt_token");
+
+    if (!token) {
+      navigate("/login");
+    } else {
+      setAuthChecked(true);
+    }
+  }, [navigate]);
+
+  // Prevent flashing UI before redirect check
+  if (!authChecked) {
+    return (
+      <div style={{ color: "white", padding: "40px", textAlign: "center" }}>
+        Checking authentication...
+      </div>
+    );
+  }
+
+  // ==========================
+  // DASHBOARD CONTENT
+  // ==========================
+
   const recentCases = [
     { title: "The Missing Heirloom", difficulty: "Easy", status: "Completed" },
     { title: "Cyber Vault Breach", difficulty: "Medium", status: "In Progress" },

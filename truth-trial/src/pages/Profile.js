@@ -1,48 +1,73 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Profile.css";
 
 export default function Profile() {
+  const navigate = useNavigate();
+  const [authChecked, setAuthChecked] = useState(false);
   const [user, setUser] = useState(null);
 
+  // ==========================
+  // 🔐 PROTECT THIS PAGE
+  // ==========================
   useEffect(() => {
-    const stored = localStorage.getItem("tt_user");
-    if (stored) {
-      setUser(JSON.parse(stored));
+    const token = localStorage.getItem("tt_token");
+    const userData = localStorage.getItem("tt_user");
+
+    if (!token || !userData) {
+      navigate("/login");
+    } else {
+      setUser(JSON.parse(userData));
+      setAuthChecked(true);
     }
-  }, []);
+  }, [navigate]);
+
+  // Prevent flashing on redirect
+  if (!authChecked) {
+    return (
+      <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
+        Checking authentication...
+      </h2>
+    );
+  }
+
+  // If user somehow missing after authChecked (edge case)
+  if (!user) {
+    return (
+      <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
+        Loading profile...
+      </h2>
+    );
+  }
+
+  // ==========================
+  // PROFILE CONTENT
+  // ==========================
+
+  const initials = user.name
+    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase()
+    : "U";
+
+  const joinDate = new Date(
+    user.createdAt || Date.now()
+  ).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric"
+  });
 
   const handleLogout = () => {
     localStorage.removeItem("tt_token");
     localStorage.removeItem("tt_user");
     window.dispatchEvent(new Event("authChanged"));
-    window.location.href = "/login";
+    navigate("/login");
   };
-
-  if (!user) {
-    return (
-      <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
-        Loading your profile...
-      </h2>
-    );
-  }
-
-  const initials = user.name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase();
-
-  const joinDate = new Date(user.createdAt || Date.now()).toLocaleDateString(
-    "en-US",
-    { month: "short", year: "numeric" }
-  );
 
   return (
     <div className="profile-page">
       <h1 className="profile-title">Your Profile</h1>
 
       <div className="profile-wrapper">
-        
+
         {/* LEFT PROFILE CARD */}
         <div className="profile-card">
           <div className="profile-avatar">{initials}</div>
