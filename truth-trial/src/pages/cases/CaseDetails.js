@@ -4,48 +4,105 @@ import "./CaseDetail.css";
 
 export default function CaseDetail() {
   const { id } = useParams();
-  const [caseData, setCaseData] = useState(null);
 
+  const [caseData, setCaseData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // =============================
   // Load REAL case from backend
+  // =============================
   useEffect(() => {
     fetch(`http://localhost:5000/api/cases/${id}`)
       .then((res) => res.json())
-      .then((data) => setCaseData(data))
-      .catch((err) => console.error(err));
+      .then((data) => {
+        setCaseData(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error(err);
+        setLoading(false);
+      });
   }, [id]);
 
-  // AI Chat Stuff
+  // =============================
+  // Chat State
+  // =============================
   const modes = ["Witness Mode", "Socratic Mode", "Legal Reasoning Mode"];
   const [selectedMode, setSelectedMode] = useState(modes[0]);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
+  const [sending, setSending] = useState(false);
 
-  const fakeReply = () => {
-    if (selectedMode === "Witness Mode")
-      return "👤 Witness: I might have seen someone suspicious...";
-    if (selectedMode === "Socratic Mode")
-      return "🧠 AI: Why do you think that fact is important?";
-    return "⚖️ AI: Your reasoning needs more focus on causation.";
-  };
-
-  const handleSend = () => {
+  // =============================
+  // Send message → Fetch AI reply
+  // =============================
+  const handleSend = async () => {
     if (!input.trim()) return;
-    setMessages((p) => [
-      ...p,
-      { sender: "user", text: input },
-      { sender: "ai", text: fakeReply() },
-    ]);
+
+    // Add user message
+    setMessages((prev) => [...prev, { sender: "user", text: input }]);
+
+    let endpoint = "";
+    if (selectedMode === "Witness Mode") endpoint = "/api/ai/witness";
+    if (selectedMode === "Socratic Mode") endpoint = "/api/ai/socratic";
+    if (selectedMode === "Legal Reasoning Mode") endpoint = "/api/ai/legal";
+
+    setSending(true);
+
+    try {
+      const res = await fetch(`http://localhost:5000${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: input,
+          userStatement: input,
+          text: input,
+          caseData: caseData,
+        }),
+      });
+
+      const data = await res.json();
+
+      setMessages((prev) => [
+        ...prev,
+        { sender: "ai", text: data.reply || "⚠️ No response from AI" },
+      ]);
+    } catch (err) {
+      console.error(err);
+      setMessages((prev) => [
+        ...prev,
+        { sender: "ai", text: "⚠️ Server error — AI unavailable" },
+      ]);
+    }
+
+    setSending(false);
     setInput("");
   };
 
-  if (!caseData) return <h2 style={{ padding: 40 }}>Loading case...</h2>;
+  // =============================
+  // Loading State
+  // =============================
+  if (loading)
+    return <h2 style={{ padding: 40, color: "white" }}>Loading case...</h2>;
 
+  if (!caseData)
+    return (
+      <h2 style={{ padding: 40, color: "white" }}>
+        ❌ Case not found (ID: {id})
+      </h2>
+    );
+
+  // =============================
+  // MAIN RENDER
+  // =============================
   return (
     <div className="case-detail-container">
-
+      
+      {/* Header */}
       <div className="case-header">
         <h1>{caseData.title}</h1>
         <p>{caseData.description}</p>
+
         <div className="badge-row">
           <span className="badge">{caseData.domain}</span>
           <span className="badge">Difficulty: {caseData.difficulty}</span>
@@ -54,7 +111,7 @@ export default function CaseDetail() {
 
       <div className="case-layout">
 
-        {/* Evidence */}
+        {/* Evidence Panel */}
         <div className="evidence-panel">
           <h3>Evidence</h3>
           {caseData.evidence.map((e, i) => (
@@ -65,8 +122,9 @@ export default function CaseDetail() {
           ))}
         </div>
 
-        {/* Chat */}
+        {/* Chat Section */}
         <div className="ai-section">
+
           <div className="mode-switch">
             {modes.map((m) => (
               <button
@@ -85,6 +143,10 @@ export default function CaseDetail() {
                 {msg.text}
               </div>
             ))}
+
+            {sending && (
+              <div className="chat-message ai">⌛ AI thinking...</div>
+            )}
           </div>
 
           <div className="chat-input">
@@ -93,7 +155,9 @@ export default function CaseDetail() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question..."
             />
-            <button onClick={handleSend}>Send</button>
+            <button onClick={handleSend} disabled={sending}>
+              {sending ? "…" : "Send"}
+            </button>
           </div>
         </div>
       </div>
