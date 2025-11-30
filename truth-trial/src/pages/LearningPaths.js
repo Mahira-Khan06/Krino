@@ -1,8 +1,18 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./LearningPaths.css";
 
 export default function LearningPaths() {
+  const navigate = useNavigate();
+
+  // 🔐 PROTECT THIS PAGE
+  useEffect(() => {
+    const token = localStorage.getItem("tt_token");
+    if (!token) {
+      navigate("/login");
+    }
+  }, [navigate]);
+
   return (
     <div className="lp-container">
 
@@ -11,7 +21,6 @@ export default function LearningPaths() {
         Master legal reasoning, build your fundamentals, and practice real-world case skills.
       </p>
 
-      {/* GRID SECTION */}
       <div className="lp-grid">
 
         {/* AI TOOLS */}
@@ -61,7 +70,6 @@ export default function LearningPaths() {
 
       </div>
 
-      {/* CTA */}
       <div className="lp-footer">
         <h3>New modules coming soon:</h3>
         <p>Instructor Track • Courtroom Simulations • Legal Writing Drills</p>
