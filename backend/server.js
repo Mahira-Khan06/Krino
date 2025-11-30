@@ -6,6 +6,7 @@ import analyticsRoutes from "./routes/analyticsRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import caseRoutes from "./routes/caseRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
+import aiEvidenceRoutes from "./routes/aiEvidenceRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/cases", caseRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/ai", aiEvidenceRoutes);
 
 // MONGODB CONNECTION
 mongoose

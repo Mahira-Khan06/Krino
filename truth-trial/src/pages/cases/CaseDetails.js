@@ -24,9 +24,7 @@ export default function CaseDetail() {
       });
   }, [id]);
 
-  // =============================
-  // Chat State
-  // =============================
+  
   const modes = ["Witness Mode", "Socratic Mode", "Legal Reasoning Mode"];
   const [selectedMode, setSelectedMode] = useState(modes[0]);
   const [messages, setMessages] = useState([]);
