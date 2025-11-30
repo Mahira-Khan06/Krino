@@ -6,9 +6,6 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
 
-  // ==========================
-  // 🔐 PROTECT THIS PAGE
-  // ==========================
   useEffect(() => {
     const token = localStorage.getItem("tt_token");
 
@@ -27,10 +24,6 @@ export default function Dashboard() {
       </div>
     );
   }
-
-  // ==========================
-  // DASHBOARD CONTENT
-  // ==========================
 
   const recentCases = [
     { title: "The Missing Heirloom", difficulty: "Easy", status: "Completed" },

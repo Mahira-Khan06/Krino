@@ -1,10 +1,28 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import "./CaseCategory.css"; // create this file for styling
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import "./CaseCategory.css";
 
 export default function Easy() {
+  const navigate = useNavigate();
+  const [allowed, setAllowed] = useState(false);
 
-  // ================== TEMP FAKE CASE DATA ==================
+  useEffect(() => {
+    const token = localStorage.getItem("tt_token");
+    if (!token) {
+      navigate("/login");
+    } else {
+      setAllowed(true);
+    }
+  }, [navigate]);
+
+  if (!allowed) {
+    return (
+      <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
+        Checking authentication...
+      </h2>
+    );
+  }
+
   const cases = [
     {
       id: 1,
@@ -41,13 +59,8 @@ export default function Easy() {
       <p className="category-subtitle">Beginner-friendly cases to warm up your detective skills.</p>
 
       <div className="case-grid">
-
         {cases.map((caseItem) => (
-          <Link 
-            to={`/case/${caseItem.id}`}
-            className="case-card"
-            key={caseItem.id}
-          >
+          <Link key={caseItem.id} to={`/case/${caseItem.id}`} className="case-card">
             <h2>{caseItem.title}</h2>
             <p className="summary">{caseItem.summary}</p>
 
@@ -62,10 +75,8 @@ export default function Easy() {
                 <span key={index} className="tag">{tag}</span>
               ))}
             </div>
-
           </Link>
         ))}
-
       </div>
     </div>
   );
