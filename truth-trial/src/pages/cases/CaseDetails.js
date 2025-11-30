@@ -1,26 +1,57 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import "./CaseDetail.css";
 
 export default function CaseDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  // =========================
-  // 🔥 TEMP FAKE CASE DATABASE
-  // =========================
+  // ============================
+  // 🔒 AUTH STATE (HOOK MUST BE FIRST)
+  // ============================
+  const [isAuthChecked, setIsAuthChecked] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  // ============================
+  // 🎯 CASE MODES (HOOKS)
+  // ============================
+  const modes = ["Witness Mode", "Socratic Mode", "Legal Reasoning Mode"];
+  const [selectedMode, setSelectedMode] = useState(modes[0]);
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+
+  // ============================
+  // 🔥 AUTH CHECK (NO RETURN HERE)
+  // ============================
+  useEffect(() => {
+    const token = localStorage.getItem("tt_token");
+
+    if (token) {
+      setIsAuthenticated(true);
+      setIsAuthChecked(true);
+    } else {
+      setIsAuthenticated(false);
+      setIsAuthChecked(true);
+      navigate("/login"); // redirect AFTER hook runs
+    }
+  }, [navigate]);
+
+  // ============================
+  // 🔥 CASE DATABASE
+  // ============================
   const CASES = {
     1: {
       id: 1,
       title: "State vs. John Doe",
       description:
-        "A dispute arises regarding breach of contract between a software vendor and a client.",
+        "A dispute arises regarding a breach of contract between a software vendor and a client.",
       chargeType: "Civil - Contract Law",
       difficulty: "Intermediate",
       evidence: [
         { id: 1, type: "Contract Document", summary: "Signed agreement between parties." },
-        { id: 2, type: "Email Thread", summary: "Communication showing disputes over deadlines." },
-        { id: 3, type: "Payment Ledger", summary: "Transaction history issues." },
-      ],
+        { id: 2, type: "Email Thread", summary: "Disputes over deadlines." },
+        { id: 3, type: "Payment Ledger", summary: "Missing payment entries." }
+      ]
     },
 
     2: {
@@ -31,8 +62,8 @@ export default function CaseDetail() {
       difficulty: "Easy",
       evidence: [
         { id: 1, type: "CCTV Clip", summary: "Blurry silhouette near shop." },
-        { id: 2, type: "Brick Fragment", summary: "Brick piece found inside store." },
-      ],
+        { id: 2, type: "Brick Fragment", summary: "Brick piece found inside." }
+      ]
     },
 
     3: {
@@ -44,31 +75,24 @@ export default function CaseDetail() {
       evidence: [
         { id: 1, type: "Access Log", summary: "Only 3 people accessed room." },
         { id: 2, type: "Shelf Photo", summary: "Empty spot where book was kept." },
-        { id: 3, type: "Key Register", summary: "Shows who signed out the key." },
-      ],
-    },
+        { id: 3, type: "Key Register", summary: "Shows who signed out the key." }
+      ]
+    }
   };
 
-  // 🎯 Load case FIRST (but no return yet)
   const caseData = CASES[id];
 
-  // =========================
-  // 🔥 HOOKS MUST BE HERE BEFORE ANY RETURN
-  // =========================
-  const modes = ["Witness Mode", "Socratic Mode", "Legal Reasoning Mode"];
-  const [selectedMode, setSelectedMode] = useState(modes[0]);
-  const [messages, setMessages] = useState([]);
-  const [input, setInput] = useState("");
-
-  // Fake AI
+  // ============================
+  // 🔥 AI FAKE RESPONSE
+  // ============================
   const generateFakeReply = () => {
     if (selectedMode === "Witness Mode") {
-      return "👤 Witness: 'I don't clearly remember that... maybe it wasn’t my responsibility.'";
+      return "👤 Witness: 'I’m not totally sure… maybe it wasn’t my responsibility.'";
     }
     if (selectedMode === "Socratic Mode") {
-      return "🧠 AI: 'Why do you believe that clause is binding? What evidence supports it?'";
+      return "🧠 AI: 'Why do you assume this clause is binding? What evidence supports that?'";
     }
-    return "⚖️ AI: 'Your reasoning shows breach but lacks causation proof. Examine intent and timeline.'";
+    return "⚖️ AI: 'Reasoning shows breach but lacks causation. Examine intent and timeline.'";
   };
 
   const handleSend = () => {
@@ -77,18 +101,30 @@ export default function CaseDetail() {
     setMessages((prev) => [
       ...prev,
       { sender: "user", text: input },
-      { sender: "ai", text: generateFakeReply() },
+      { sender: "ai", text: generateFakeReply() }
     ]);
 
     setInput("");
   };
 
-  // =========================
-  // NOW YOU CAN SAFELY RETURN
-  // =========================
+  // ============================
+  // ONLY NOW WE CAN RETURN UI
+  // ============================
+  if (!isAuthChecked) {
+    return (
+      <div style={{ color: "white", padding: "40px", textAlign: "center" }}>
+        Checking access…
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null; // redirect already handled
+  }
+
   if (!caseData) {
     return (
-      <div style={{ padding: "40px" }}>
+      <div style={{ padding: "40px", color: "white" }}>
         <h1>Case Not Found</h1>
         <p>No case exists with ID {id}</p>
       </div>
@@ -97,10 +133,10 @@ export default function CaseDetail() {
 
   return (
     <div className="case-detail-container">
-      {/* HEADER */}
       <div className="case-header">
         <h1>{caseData.title}</h1>
         <p>{caseData.description}</p>
+
         <div className="badge-row">
           <span className="badge">{caseData.chargeType}</span>
           <span className="badge">Difficulty: {caseData.difficulty}</span>
@@ -108,18 +144,19 @@ export default function CaseDetail() {
       </div>
 
       <div className="case-layout">
-        {/* EVIDENCE SIDEBAR */}
+
+        {/* LEFT — EVIDENCE */}
         <div className="evidence-panel">
           <h3>Evidence</h3>
-          {caseData.evidence.map((item) => (
-            <div key={item.id} className="evidence-item">
-              <strong>{item.type}</strong>
-              <p>{item.summary}</p>
+          {caseData.evidence.map((ev) => (
+            <div key={ev.id} className="evidence-item">
+              <strong>{ev.type}</strong>
+              <p>{ev.summary}</p>
             </div>
           ))}
         </div>
 
-        {/* AI CHAT */}
+        {/* RIGHT — CHAT */}
         <div className="ai-section">
 
           <div className="mode-switch">

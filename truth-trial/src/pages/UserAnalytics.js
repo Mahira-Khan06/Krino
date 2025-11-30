@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Radar,
   Line,
@@ -32,7 +32,34 @@ ChartJS.register(
 
 export default function UserAnalytics() {
 
-  // ====================== 💼 PROFESSIONAL SKILL MODEL ======================
+  const [authChecked, setAuthChecked] = useState(false);
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("tt_token");
+
+    if (token) {
+      setAllowed(true);
+      setAuthChecked(true);
+    } else {
+      setAllowed(false);
+      setAuthChecked(true);
+      window.location.href = "/login";
+    }
+  }, []);
+
+
+  if (!authChecked) {
+    return (
+      <div style={{ color: "white", padding: "40px", textAlign: "center" }}>
+        Checking access…
+      </div>
+    );
+  }
+
+  if (!allowed) return null;
+
+
   const skillLabels = [
     "Legal Reasoning",
     "Evidence Evaluation",
@@ -53,7 +80,7 @@ export default function UserAnalytics() {
     ]
   };
 
-  // ====================== 📈 PROGRESS OVER WEEKS ======================
+
   const lineData = {
     labels: ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5"],
     datasets: [
@@ -66,7 +93,6 @@ export default function UserAnalytics() {
     ]
   };
 
-  // ====================== 🧩 CASE COMPLETION HEATMAP (FAKE) ======================
   const heatmapData = {
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     datasets: [
@@ -85,7 +111,7 @@ export default function UserAnalytics() {
     ]
   };
 
-  // ====================== 🧠 AI Scoring Placeholder ======================
+
   const predictedScore = Math.floor(
     (62 + 70 + 54 + 66 + 49 + 88) / 6 + 10
   );
@@ -93,42 +119,40 @@ export default function UserAnalytics() {
   const skillTier = predictedScore > 85
     ? "Pro Level"
     : predictedScore > 65
-    ? "Intermediate Practitioner"
-    : "Beginner Analyst";
+      ? "Intermediate Practitioner"
+      : "Beginner Analyst";
 
   return (
     <div className="analytics-container">
       <h1 className="page-title">📊 Personal Progress Dashboard</h1>
-      <p className="subtitle">
-        Professional assessment model powered by (future) ML legal-AI engine.
-      </p>
+      <p className="subtitle">AI-driven learning analytics & progress tracking.</p>
 
-      {/* ====================== SCORE CARD ====================== */}
+      {/* SCORE CARD */}
       <div className="score-box">
         <h2>AI Predicted Competency Score: <span className="highlight">{predictedScore}%</span></h2>
         <p className="tier">{skillTier}</p>
       </div>
 
-      {/* ====================== RADAR CHART ====================== */}
+      {/* RADAR */}
       <section className="chart-box">
-        <h2>🧭 Skill Breakdown (Professional Legal Framework)</h2>
+        <h2>🧭 Skill Breakdown</h2>
         <Radar data={radarData} />
       </section>
 
-      {/* ====================== LINE CHART ====================== */}
+      {/* LINE */}
       <section className="chart-box">
-        <h2>📈 Growth Over Time (Learning Progress)</h2>
+        <h2>📈 Growth Over Time</h2>
         <Line data={lineData} />
       </section>
 
-      {/* ====================== HEATMAP ====================== */}
+      {/* HEATMAP */}
       <section className="chart-box">
         <h2>🔥 Case Activity Heatmap</h2>
         <Bar data={heatmapData} />
       </section>
 
       <section className="ai-info">
-        ⚠️ AI Scoring, MongoDB tracking and real case performance metrics will activate after backend integration.
+        ⚠️ Backend metrics, real-case insights & ML scoring will activate after integration.
       </section>
     </div>
   );
