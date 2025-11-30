@@ -5,32 +5,25 @@ import "./CaseDetail.css";
 export default function CaseDetail() {
   const { id } = useParams();
 
-  // =============================
-  // STATE — CASE DATA
-  // =============================
+  // CASE DATA FROM BACKEND
   const [caseData, setCaseData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // =============================
-  // STATE — CHAT
-  // =============================
+  // CHAT STATES
   const modes = ["Witness Mode", "Socratic Mode", "Legal Reasoning Mode"];
   const [selectedMode, setSelectedMode] = useState(modes[0]);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
 
-  // =============================
-  // STATE — EVIDENCE ANALYZER
-  // =============================
-  const [showAnalysis, setShowAnalysis] = useState(false);
-  const [analysisData, setAnalysisData] = useState(null);
-  const [analyzing, setAnalyzing] = useState(false);
-  const [selectedEvidenceText, setSelectedEvidenceText] = useState("");
+  // CASE BRIEF STATES
+  const [briefLoading, setBriefLoading] = useState(false);
+  const [showBrief, setShowBrief] = useState(false);
+  const [briefData, setBriefData] = useState(null);
 
-  // =============================
-  // LOAD REAL CASE
-  // =============================
+  // ==========================================================
+  // 1. LOAD CASE FROM BACKEND
+  // ==========================================================
   useEffect(() => {
     fetch(`http://localhost:5000/api/cases/${id}`)
       .then((res) => res.json())
@@ -39,24 +32,26 @@ export default function CaseDetail() {
         setLoading(false);
       })
       .catch((err) => {
-        console.error(err);
+        console.error("CASE LOAD ERROR:", err);
         setLoading(false);
       });
   }, [id]);
 
-  // =============================
-  // CHAT: SEND MESSAGE TO AI
-  // =============================
+
+  // ==========================================================
+  // 2. SEND MESSAGE → AI ENDPOINT BASED ON MODE
+  // ==========================================================
   const handleSend = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() || !caseData) return;
 
     setMessages((prev) => [...prev, { sender: "user", text: input }]);
-    setSending(true);
 
     let endpoint = "";
     if (selectedMode === "Witness Mode") endpoint = "/api/ai/witness";
     if (selectedMode === "Socratic Mode") endpoint = "/api/ai/socratic";
     if (selectedMode === "Legal Reasoning Mode") endpoint = "/api/ai/legal";
+
+    setSending(true);
 
     try {
       const res = await fetch(`http://localhost:5000${endpoint}`, {
@@ -64,9 +59,9 @@ export default function CaseDetail() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question: input,
-          text: input,
           userStatement: input,
-          caseData: caseData,
+          text: input,
+          caseData,
         }),
       });
 
@@ -74,12 +69,13 @@ export default function CaseDetail() {
 
       setMessages((prev) => [
         ...prev,
-        { sender: "ai", text: data.reply || "⚠️ No AI reply" },
+        { sender: "ai", text: data.reply || "⚠️ No response from AI" },
       ]);
     } catch (err) {
+      console.error(err);
       setMessages((prev) => [
         ...prev,
-        { sender: "ai", text: "⚠️ AI unavailable" },
+        { sender: "ai", text: "⚠️ AI Server Error" },
       ]);
     }
 
@@ -87,38 +83,46 @@ export default function CaseDetail() {
     setInput("");
   };
 
-  // =============================
-  // AI EVIDENCE ANALYZER
-  // =============================
-  const analyzeEvidence = async (ev) => {
-    setSelectedEvidenceText(ev.summary);
-    setShowAnalysis(true);
-    setAnalyzing(true);
+
+  // ==========================================================
+  // 3. GENERATE CASE BRIEF (IRAC + BULLETS)
+  // ==========================================================
+  const generateBrief = async () => {
+    if (!caseData) return;
+
+    setBriefLoading(true);
+    setShowBrief(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/ai/analyze-evidence", {
+      const res = await fetch("http://localhost:5000/api/ai/case-brief", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          evidenceText: ev.summary,
-          caseContext: caseData,
-        }),
+        body: JSON.stringify({ caseData }),
       });
 
       const data = await res.json();
-      setAnalysisData(data);
+      setBriefData(data);
     } catch (err) {
-      setAnalysisData({
-        summary: "AI failed to analyze this evidence.",
+      console.error(err);
+      setBriefData({
+        bullets: ["AI unavailable"],
+        irac: {
+          issue: "",
+          rule: "",
+          application: "",
+          conclusion: "",
+        },
+        legalPrinciples: ["None"],
       });
     }
 
-    setAnalyzing(false);
+    setBriefLoading(false);
   };
 
-  // =============================
-  // LOADING STATES
-  // =============================
+
+  // ==========================================================
+  // 4. PAGE LOADING STATES
+  // ==========================================================
   if (loading)
     return <h2 style={{ padding: 40, color: "white" }}>Loading case...</h2>;
 
@@ -129,11 +133,13 @@ export default function CaseDetail() {
       </h2>
     );
 
-  // =============================
-  // MAIN RENDER
-  // =============================
+
+  // ==========================================================
+  // 5. MAIN PAGE RENDER
+  // ==========================================================
   return (
     <div className="case-detail-container">
+
       {/* HEADER */}
       <div className="case-header">
         <h1>{caseData.title}</h1>
@@ -143,9 +149,14 @@ export default function CaseDetail() {
           <span className="badge">{caseData.domain}</span>
           <span className="badge">Difficulty: {caseData.difficulty}</span>
         </div>
+
+        <button className="brief-btn" onClick={generateBrief}>
+          ⚖️ Generate Case Brief (IRAC)
+        </button>
       </div>
 
       <div className="case-layout">
+
         {/* LEFT — EVIDENCE */}
         <div className="evidence-panel">
           <h3>Evidence</h3>
@@ -153,17 +164,14 @@ export default function CaseDetail() {
             <div key={i} className="evidence-item">
               <strong>{e.type}</strong>
               <p>{e.summary}</p>
-
-              {/* AI ANALYZE BUTTON */}
-              <button className="analyze-btn" onClick={() => analyzeEvidence(e)}>
-                Analyze with AI
-              </button>
             </div>
           ))}
         </div>
 
         {/* RIGHT — AI CHAT */}
         <div className="ai-section">
+
+          {/* MODE SWITCH */}
           <div className="mode-switch">
             {modes.map((m) => (
               <button
@@ -176,6 +184,7 @@ export default function CaseDetail() {
             ))}
           </div>
 
+          {/* CHAT BOX */}
           <div className="chat-box">
             {messages.map((msg, i) => (
               <div key={i} className={`chat-message ${msg.sender}`}>
@@ -188,6 +197,7 @@ export default function CaseDetail() {
             )}
           </div>
 
+          {/* INPUT BAR */}
           <div className="chat-input">
             <input
               value={input}
@@ -201,49 +211,39 @@ export default function CaseDetail() {
         </div>
       </div>
 
-      {/* =============================
-          AI EVIDENCE ANALYSIS MODAL
-      ============================= */}
-      {showAnalysis && (
+      {/* ==========================================================
+          CASE BRIEF MODAL (IRAC, bullets, principles)
+      ========================================================== */}
+      {showBrief && (
         <div className="analysis-modal">
           <div className="analysis-box">
-            <button
-              className="close-modal"
-              onClick={() => setShowAnalysis(false)}
-            >
+            <button className="close-modal" onClick={() => setShowBrief(false)}>
               ✖
             </button>
 
-            <h2>AI Evidence Analysis</h2>
+            <h2>⚖️ AI Case Brief</h2>
 
-            {analyzing && <p className="loading-text">🔍 Analyzing...</p>}
+            {briefLoading && <p className="loading-text">⏳ Generating brief...</p>}
 
-            {!analyzing && analysisData && (
+            {!briefLoading && briefData && (
               <>
-                <h3>Summary</h3>
-                <p>{analysisData.summary}</p>
-
-                <h3>Key Facts</h3>
+                <h3>🔹 Key Bullet Summary</h3>
                 <ul>
-                  {analysisData.keyFacts?.map((f, i) => (
-                    <li key={i}>{f}</li>
+                  {briefData.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
                   ))}
                 </ul>
 
-                <h3>Contradictions</h3>
-                <ul>
-                  {analysisData.contradictions?.map((c, i) => (
-                    <li key={i}>{c}</li>
-                  ))}
-                </ul>
+                <h3>🧠 IRAC Breakdown</h3>
+                <p><strong>Issue:</strong> {briefData.irac.issue}</p>
+                <p><strong>Rule:</strong> {briefData.irac.rule}</p>
+                <p><strong>Application:</strong> {briefData.irac.application}</p>
+                <p><strong>Conclusion:</strong> {briefData.irac.conclusion}</p>
 
-                <h3>Legal Weight</h3>
-                <p className="weight-score">{analysisData.legalWeight}/10</p>
-
-                <h3>Suggested Follow-Ups</h3>
+                <h3>📜 Legal Principles</h3>
                 <ul>
-                  {analysisData.followUps?.map((q, i) => (
-                    <li key={i}>{q}</li>
+                  {briefData.legalPrinciples.map((p, i) => (
+                    <li key={i}>{p}</li>
                   ))}
                 </ul>
               </>
@@ -251,6 +251,7 @@ export default function CaseDetail() {
           </div>
         </div>
       )}
+
     </div>
   );
 }

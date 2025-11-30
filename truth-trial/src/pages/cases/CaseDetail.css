@@ -155,3 +155,23 @@
   color: gold;
   font-weight: bold;
 }
+
+.brief-btn {
+  background: #b8913e;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  color: black;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.brief-btn:hover {
+  background: #d4aa47;
+}
+
+.loading-text {
+  color: #ccc;
+  font-size: 1.2rem;
+}
