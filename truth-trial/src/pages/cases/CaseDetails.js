@@ -5,7 +5,7 @@ import "./CaseDetail.css";
 export default function CaseDetail() {
   const { id } = useParams();
 
-  // CASE DATA FROM BACKEND
+  // CASE DATA
   const [caseData, setCaseData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -16,13 +16,17 @@ export default function CaseDetail() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
 
+  // EVIDENCE TRACKING
+  const [openedEvidence, setOpenedEvidence] = useState([]);
+  
+
   // CASE BRIEF STATES
   const [briefLoading, setBriefLoading] = useState(false);
   const [showBrief, setShowBrief] = useState(false);
   const [briefData, setBriefData] = useState(null);
 
   // ==========================================================
-  // 1. LOAD CASE FROM BACKEND
+  // LOAD CASE FROM BACKEND
   // ==========================================================
   useEffect(() => {
     fetch(`http://localhost:5000/api/cases/${id}`)
@@ -37,14 +41,39 @@ export default function CaseDetail() {
       });
   }, [id]);
 
+  // ==========================================================
+  // SAVE PROGRESS TO BACKEND
+  // ==========================================================
+  const saveProgress = async (extra = {}) => {
+    const token = localStorage.getItem("tt_token");
+    if (!token) return;
 
-  // ==========================================================
-  // 2. SEND MESSAGE → AI ENDPOINT BASED ON MODE
-  // ==========================================================
+    try {
+      await fetch("http://localhost:5000/api/progress/save", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          caseId: id,
+          evidenceOpened: openedEvidence,
+          chat: messages,
+          ...extra,
+        }),
+      });
+    } catch (err) {
+      console.error("Save progress error:", err);
+    }
+  };
+
   const handleSend = async () => {
     if (!input.trim() || !caseData) return;
 
-    setMessages((prev) => [...prev, { sender: "user", text: input }]);
+    const updated = [...messages, { sender: "user", text: input }];
+    setMessages(updated);
+
+    await saveProgress({ chat: updated });
 
     let endpoint = "";
     if (selectedMode === "Witness Mode") endpoint = "/api/ai/witness";
@@ -83,9 +112,8 @@ export default function CaseDetail() {
     setInput("");
   };
 
-
   // ==========================================================
-  // 3. GENERATE CASE BRIEF (IRAC + BULLETS)
+  // GENERATE CASE BRIEF (IRAC + BULLETS)
   // ==========================================================
   const generateBrief = async () => {
     if (!caseData) return;
@@ -119,9 +147,8 @@ export default function CaseDetail() {
     setBriefLoading(false);
   };
 
-
   // ==========================================================
-  // 4. PAGE LOADING STATES
+  // LOADING UI
   // ==========================================================
   if (loading)
     return <h2 style={{ padding: 40, color: "white" }}>Loading case...</h2>;
@@ -133,13 +160,11 @@ export default function CaseDetail() {
       </h2>
     );
 
-
   // ==========================================================
-  // 5. MAIN PAGE RENDER
+  // MAIN UI
   // ==========================================================
   return (
     <div className="case-detail-container">
-
       {/* HEADER */}
       <div className="case-header">
         <h1>{caseData.title}</h1>
@@ -156,21 +181,30 @@ export default function CaseDetail() {
       </div>
 
       <div className="case-layout">
-
-        {/* LEFT — EVIDENCE */}
+        {/* EVIDENCE PANEL */}
         <div className="evidence-panel">
           <h3>Evidence</h3>
+
           {caseData.evidence.map((e, i) => (
-            <div key={i} className="evidence-item">
+            <div
+              key={i}
+              className="evidence-item"
+              onClick={() => {
+                if (!openedEvidence.includes(e.type)) {
+                  const updated = [...openedEvidence, e.type];
+                  setOpenedEvidence(updated);
+                  saveProgress({ evidenceOpened: updated });
+                }
+              }}
+            >
               <strong>{e.type}</strong>
               <p>{e.summary}</p>
             </div>
           ))}
         </div>
 
-        {/* RIGHT — AI CHAT */}
+        {/* AI CHAT PANEL */}
         <div className="ai-section">
-
           {/* MODE SWITCH */}
           <div className="mode-switch">
             {modes.map((m) => (
@@ -192,12 +226,10 @@ export default function CaseDetail() {
               </div>
             ))}
 
-            {sending && (
-              <div className="chat-message ai">⌛ AI thinking...</div>
-            )}
+            {sending && <div className="chat-message ai">⌛ AI thinking...</div>}
           </div>
 
-          {/* INPUT BAR */}
+          {/* INPUT */}
           <div className="chat-input">
             <input
               value={input}
@@ -208,11 +240,23 @@ export default function CaseDetail() {
               {sending ? "…" : "Send"}
             </button>
           </div>
+
+          {/* FINAL ANSWER BOX */}
+          <div className="final-answer-container">
+            <h3>Your Final Conclusion</h3>
+            <textarea
+              className="final-answer-box"
+              placeholder="Write your conclusion…"
+              onBlur={(e) =>
+                saveProgress({ finalAnswer: e.target.value || "" })
+              }
+            />
+          </div>
         </div>
       </div>
 
       {/* ==========================================================
-          CASE BRIEF MODAL (IRAC, bullets, principles)
+          CASE BRIEF MODAL
       ========================================================== */}
       {showBrief && (
         <div className="analysis-modal">
@@ -223,7 +267,9 @@ export default function CaseDetail() {
 
             <h2>⚖️ AI Case Brief</h2>
 
-            {briefLoading && <p className="loading-text">⏳ Generating brief...</p>}
+            {briefLoading && (
+              <p className="loading-text">⏳ Generating brief...</p>
+            )}
 
             {!briefLoading && briefData && (
               <>
@@ -235,10 +281,18 @@ export default function CaseDetail() {
                 </ul>
 
                 <h3>🧠 IRAC Breakdown</h3>
-                <p><strong>Issue:</strong> {briefData.irac.issue}</p>
-                <p><strong>Rule:</strong> {briefData.irac.rule}</p>
-                <p><strong>Application:</strong> {briefData.irac.application}</p>
-                <p><strong>Conclusion:</strong> {briefData.irac.conclusion}</p>
+                <p>
+                  <strong>Issue:</strong> {briefData.irac.issue}
+                </p>
+                <p>
+                  <strong>Rule:</strong> {briefData.irac.rule}
+                </p>
+                <p>
+                  <strong>Application:</strong> {briefData.irac.application}
+                </p>
+                <p>
+                  <strong>Conclusion:</strong> {briefData.irac.conclusion}
+                </p>
 
                 <h3>📜 Legal Principles</h3>
                 <ul>
@@ -251,7 +305,6 @@ export default function CaseDetail() {
           </div>
         </div>
       )}
-
     </div>
   );
 }
