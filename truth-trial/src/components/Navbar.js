@@ -52,6 +52,7 @@ export default function Navbar() {
           Dashboard
         </Link>
 
+        {/* CASES DROPDOWN */}
         <div className="dropdown">
           <span className="drop-btn">Cases ▾</span>
           <div className="dropdown-content">
@@ -66,10 +67,22 @@ export default function Navbar() {
           Analytics
         </Link>
 
-        {/* NEW ITEM */}
+        {/* LEARNING PATHS */}
         <Link to="/learning-paths" onClick={() => setMenuOpen(false)}>
           Learning Paths
         </Link>
+
+        {/* ⭐ TOOLS DROPDOWN (NEW) */}
+        <div className="dropdown">
+          <span className="drop-btn">Tools ▾</span>
+          <div className="dropdown-content">
+            <Link to="/ai" onClick={() => setMenuOpen(false)}>AI Hub</Link>
+            <Link to="/ai/forensic" onClick={() => setMenuOpen(false)}>Forensic Reasoner</Link>
+            <Link to="/ai/counterfactual" onClick={() => setMenuOpen(false)}>Counterfactual</Link>
+            <Link to="/ai/summarizer" onClick={() => setMenuOpen(false)}>Summarizer</Link>
+            <Link to="/ai/timeline" onClick={() => setMenuOpen(false)}>Timeline</Link>
+          </div>
+        </div>
 
       </div>
 

@@ -1,3 +1,4 @@
+// src/App.js
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -10,17 +11,22 @@ import Signup from "./pages/Signup";
 import Easy from "./pages/cases/Easy";
 import Medium from "./pages/cases/Medium";
 import Hard from "./pages/cases/Hard";
-
 import DomainCases from "./pages/cases/DomainCases";
 import CaseDetails from "./pages/cases/CaseDetails";
 
 import UserAnalytics from "./pages/UserAnalytics";
-import Navbar from "./components/Navbar";
-
 import Precedents from "./pages/Precedents";
 import Instructor from "./pages/Instructor";
+import LearningPaths from "./pages/LearningPaths";
 
-import LearningPaths from "./pages/LearningPaths";  // <-- NEW
+import Navbar from "./components/Navbar";
+
+// ⭐ AI Features
+import AIHub from "./features/ai/AIHub";
+import Forensic from "./features/ai/Forensic";
+import Counterfactual from "./features/ai/Counterfactual";
+import Summarizer from "./features/ai/Summarizer";
+import Timeline from "./features/ai/Timeline";
 
 function App() {
   return (
@@ -28,35 +34,38 @@ function App() {
       <Navbar />
 
       <Routes>
-
         {/* MAIN PAGES */}
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-
-        {/* LEARNING PATHS */}
         <Route path="/learning-paths" element={<LearningPaths />} />
 
-        {/* CATEGORY PAGES */}
+        {/* CASE LEVELS */}
         <Route path="/cases/easy" element={<Easy />} />
         <Route path="/cases/medium" element={<Medium />} />
         <Route path="/cases/hard" element={<Hard />} />
 
-        {/* INDIVIDUAL CASE PAGE */}
-        <Route path="/case/:id" element={<CaseDetails />} />
-
-        {/* DOMAIN CASE LIST */}
+        {/* DOMAINS */}
         <Route path="/cases/:domain" element={<DomainCases />} />
 
-        {/* ANALYTICS */}
+        {/* SINGLE CASE */}
+        <Route path="/case/:id" element={<CaseDetails />} />
+
+        {/* ADVANCED ANALYTICS */}
         <Route path="/analytics" element={<UserAnalytics />} />
 
-        {/* PRECEDENTS + INSTRUCTOR */}
+        {/* LEGAL RESOURCES */}
         <Route path="/precedents" element={<Precedents />} />
         <Route path="/instructor" element={<Instructor />} />
 
+        {/* ⭐ AI TOOL SUITE */}
+        <Route path="/ai" element={<AIHub />} />
+        <Route path="/ai/forensic" element={<Forensic />} />
+        <Route path="/ai/counterfactual" element={<Counterfactual />} />
+        <Route path="/ai/summarizer" element={<Summarizer />} />
+        <Route path="/ai/timeline" element={<Timeline />} />
       </Routes>
     </Router>
   );
