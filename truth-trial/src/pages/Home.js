@@ -194,9 +194,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===========================
-          FOOTER
-      ============================ */}
       <footer className="kr-footer">
         <img src={border1} className="footer-corner tl" />
         <img src={border2} className="footer-corner br" />
