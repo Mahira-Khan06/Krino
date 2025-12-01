@@ -7,7 +7,7 @@ import "./Home.css";
 import lady from "../assets/lady.png";
 import dragon from "../assets/moon_dragon.png";
 import city from "../assets/city1.jpeg";
-import tape from "../assets/tape.png";
+import tape from "../assets/tape2.jpeg";
 import rose from "../assets/rose.png";
 import border1 from "../assets/border1.png";
 import border2 from "../assets/border2.png";

@@ -5,10 +5,6 @@
   font-family: "Cinzel", serif;
 }
 
-/* ===========================
-   HERO
-=========================== */
-
 .kr-hero {
   position: relative;
   height: 95vh;
@@ -73,16 +69,12 @@
 
 .crime-tape {
   position: absolute;
-  left: 5%;
-  top: 5%;
-  width: 320px;
+  left: 0%;
+  top: 0%;
+  width: 465px;
   transform: rotate(-22deg);
   opacity: 0.9;
 }
-
-/* ===========================
-   WHY KRINO
-=========================== */
 
 .why-section {
   position: relative;
