@@ -1,185 +1,220 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useViewportScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import "./Home.css";
 
-
+// IMAGES
 import lady from "../assets/lady.png";
-import dragon from "../assets/dragonHead.png";
-import dragonHead from "../assets/dragonHead1.png";
-import city from "../assets/city.png";
-import floral from "../assets/floral.png";
-import feather from "../assets/feather.png";
-import magnify from "../assets/magnify.png";
-
+import dragon from "../assets/moon_dragon.png";
+import city from "../assets/city1.jpeg";
+import tape from "../assets/tape.png";
+import rose from "../assets/rose.png";
+import border1 from "../assets/border1.png";
+import border2 from "../assets/border2.png";
+import magnify from "../assets/p11.png";
+import feather from "../assets/p9.png";
 
 export default function Home() {
-  // small parallax transforms using viewport scroll
-  const { scrollY } = useViewportScroll();
-  const yDragon = useTransform(scrollY, [0, 500], [0, -40]);
-  const yLady = useTransform(scrollY, [0, 500], [0, 16]);
-  const opacityHero = useTransform(scrollY, [0, 300], [1, 0.75]);
-
   return (
-    <div className="krino-home">
+    <div className="kr-home">
 
-      {/* HERO */}
+      {/* ===========================
+          HERO SECTION
+      ============================ */}
       <header className="kr-hero">
-        <div className="kr-hero-inner">
-          <motion.div style={{ opacity: opacityHero }}>
-            <h1 className="kr-title">KRINO</h1>
-            <p className="kr-sub">
-              An AI-assisted legal training platform — practice IRAC, analyze exhibits, and receive rubric-driven feedback.
-            </p>
 
-            <div className="kr-cta-row">
-              <Link to="/cases" className="kr-cta primary">Start Case Analysis</Link>
-              <Link to="/learning-paths" className="kr-cta ghost">View Learning Paths</Link>
-            </div>
-          </motion.div>
-        </div>
+        {/* DECORATIVE CRIME TAPE */}
+        <motion.img
+          src={tape}
+          alt="crime"
+          className="crime-tape"
+          initial={{ opacity: 0, y: -40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2 }}
+        />
 
-        {/* Decorative floating images (parallax) */}
-        <motion.img src={dragon} alt="dragon" className="kr-dragon" style={{ y: yDragon }} />
-        <motion.img src={lady} alt="lady justice" className="kr-lady" style={{ y: yLady }} />
-        <img src={city} alt="city" className="kr-city" />
-        <img src={dragonHead} alt="dragon head" className="kr-dragonhead" />
-      </header>
+        {/* LADY LEFT */}
+        <motion.img
+          src={lady}
+          alt="lady"
+          className="hero-lady"
+          initial={{ opacity: 0, x: -60 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1.5 }}
+        />
 
-      {/* FEATURES / WHY */}
-      <section className="kr-why">
-        <div className="container">
-          <h2 className="section-heading">Why Krino</h2>
-          <p className="lead">
-            We turn dense judgments and filings into concise case briefs, train legal reasoning using IRAC, and deliver explainable AI feedback for sustained improvement.
+        {/* DRAGON RIGHT */}
+        <motion.img
+          src={dragon}
+          alt="dragon"
+          className="hero-dragon"
+          initial={{ opacity: 0, x: 80 }}
+          animate={{ opacity: 0.85, x: 0 }}
+          transition={{ duration: 1.8 }}
+        />
+
+        {/* TITLE */}
+        <div className="hero-center">
+          <motion.h1
+            className="kr-title"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2 }}
+          >
+            KRINO
+          </motion.h1>
+
+          <p className="kr-sub">
+            An AI-assisted legal training platform — practice IRAC, analyze
+            exhibits, and receive rubric-driven feedback.
           </p>
 
-          <div className="feature-grid">
-            <article className="feature-card">
-              <div className="icon-box"><img src={feather} alt="feather" /></div>
+          <div className="kr-cta-row">
+            <Link to="/cases" className="kr-btn primary">
+              Start Case Analysis
+            </Link>
+            <Link to="/learning-paths" className="kr-btn ghost">
+              View Learning Paths
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* ===========================
+          WHY KRINO SECTION
+      ============================ */}
+      <section className="why-section">
+
+        {/* BACKGROUND CITY */}
+        <img src={city} alt="city" className="city-bg" />
+
+        <h2 className="section-title">Why Krino</h2>
+        <p className="why-sub">
+          We turn dense judgments and filings into concise case briefs, train
+          legal reasoning using IRAC, and deliver explainable AI feedback for
+          continuous improvement.
+        </p>
+
+        {/* FEATURE CARDS */}
+        <div className="why-grid">
+
+          <div className="why-card">
+            <img src={feather} alt="icon" className="why-icon" />
+            <div>
               <h3>Forensic Legal Reasoner</h3>
-              <p>Parse contracts, extract issues, and receive targeted follow-ups to strengthen your analysis.</p>
-            </article>
+              <p>
+                Parse contracts, extract issues, and receive targeted follow-ups
+                to strengthen your legal analysis.
+              </p>
+            </div>
+          </div>
 
-            <article className="feature-card">
-              <div className="icon-box"><img src={magnify} alt="magnify" /></div>
+          <div className="why-card">
+            <img src={magnify} alt="icon" className="why-icon" />
+            <div>
               <h3>Rubric-Based Feedback</h3>
-              <p>Submit an IRAC answer and get a scored breakdown: Issue, Rule, Application, Conclusion.</p>
-            </article>
+              <p>
+                Submit an IRAC answer and get a scored breakdown: Issue, Rule,
+                Application, Conclusion.
+              </p>
+            </div>
+          </div>
 
-            <article className="feature-card">
-              <div className="icon-box"><img src={floral} alt="library" /></div>
+          <div className="why-card">
+            <img src={rose} alt="icon" className="why-icon" />
+            <div>
               <h3>Curated Case Library</h3>
-              <p>Real-world filings, judgments and public records simplified into study-ready briefs.</p>
-            </article>
+              <p>
+                Real-world filings, judgments, and public records simplified into
+                study-ready legal briefs.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ===========================
+          CASE LIBRARY (BORDERED)
+      ============================ */}
+      <section className="case-library">
+        <h2 className="section-title">Case Library — Browse by Domain</h2>
+
+        <div className="case-grid">
+
+          {[
+            ["Criminal Law", "Evidence, Burden of Proof, Mens Rea"],
+            ["Contracts", "Breach, Remedies, NDA disputes"],
+            ["Torts", "Negligence, Liability, Damages"],
+            ["Cyber & Data", "Data breaches, privacy, IP"],
+            ["Corporate & Finance", "Fraud, fiduciary duty, insider trading"],
+            ["Intellectual Property", "Copyright, Patent, Trade Secrets"],
+          ].map(([title, desc], i) => (
+            <div className="case-card" key={i}>
+              <img src={border1} className="case-border tl" />
+              <img src={border2} className="case-border br" />
+              <h3>{title}</h3>
+              <p>{desc}</p>
+              <Link className="case-explore">Explore</Link>
+            </div>
+          ))}
+
+        </div>
+      </section>
+
+      {/* ===========================
+          TOOLS SECTION
+      ============================ */}
+      <section className="tools-section">
+        <h2 className="section-title">Tools & Dashboards</h2>
+
+        <div className="tools-grid">
+          <div className="tool-card">
+            <h3>Analytics Dashboard</h3>
+            <p>
+              Radar charts, progress graphs, heatmaps and your overall legal
+              reasoning trajectory.
+            </p>
+          </div>
+
+          <div className="tool-card">
+            <h3>Precedent Finder</h3>
+            <p>
+              Search AI-linked case precedents and instantly strengthen your
+              arguments.
+            </p>
+          </div>
+
+          <div className="tool-card">
+            <h3>Instructor Mode</h3>
+            <p>
+              Manage classrooms, assignments, scoring packs and student progress.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* CATEGORIES */}
-      <section className="kr-cats">
-        <div className="container">
-          <h2 className="section-heading">Case Library — Browse by Domain</h2>
-
-          <div className="cats-grid">
-            <Link to="/cases/criminal" className="domain-card">
-              <div className="domain-left">
-                <div className="domain-title">Criminal Law</div>
-                <div className="domain-meta">Evidence, Burden of Proof, Mens Rea</div>
-              </div>
-              <div className="domain-badge">🔎</div>
-            </Link>
-
-            <Link to="/cases/contracts" className="domain-card">
-              <div className="domain-left">
-                <div className="domain-title">Contracts</div>
-                <div className="domain-meta">Breach, Remedies, NDA disputes</div>
-              </div>
-              <div className="domain-badge">✒️</div>
-            </Link>
-
-            <Link to="/cases/torts" className="domain-card">
-              <div className="domain-left">
-                <div className="domain-title">Torts</div>
-                <div className="domain-meta">Negligence, Liability, Damages</div>
-              </div>
-              <div className="domain-badge">⚖️</div>
-            </Link>
-
-            <Link to="/cases/cyberlaw" className="domain-card">
-              <div className="domain-left">
-                <div className="domain-title">Cyber & Data</div>
-                <div className="domain-meta">Data breaches, privacy, IP</div>
-              </div>
-              <div className="domain-badge">💾</div>
-            </Link>
-
-            <Link to="/cases/corporate" className="domain-card">
-              <div className="domain-left">
-                <div className="domain-title">Corporate & Finance</div>
-                <div className="domain-meta">Fraud, fiduciary duty, insider trading</div>
-              </div>
-              <div className="domain-badge">🏛️</div>
-            </Link>
-
-            <Link to="/cases/ip" className="domain-card">
-              <div className="domain-left">
-                <div className="domain-title">Intellectual Property</div>
-                <div className="domain-meta">Copyright, Patent, Trade Secrets</div>
-              </div>
-              <div className="domain-badge">©️</div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* UTILITIES */}
-      <section className="kr-tools">
-        <div className="container">
-          <h2 className="section-heading">Tools & Dashboards</h2>
-
-          <div className="tools-grid">
-            <Link to="/analytics" className="tool-card">
-              <h3>Analytics Dashboard</h3>
-              <p>Radar charts, progress graphs, heatmaps and skill trajectory.</p>
-            </Link>
-
-            <Link to="/precedents" className="tool-card">
-              <h3>Precedent Finder</h3>
-              <p>Search AI-linked precedents and strengthen your legal arguments.</p>
-            </Link>
-
-            <Link to="/instructor" className="tool-card">
-              <h3>Instructor Mode</h3>
-              <p>Manage classrooms, assignments and performance analytics.</p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="kr-cta-banner">
-        <div className="container ctai">
-          <h3>Faculty & Institutions</h3>
-          <p>Use Krino for courses, assessments, and clinics. Request a demo or import your case packs.</p>
-          <div className="banner-actions">
-            <Link to="/contact" className="kr-cta primary small">Request Demo</Link>
-            <Link to="/signup" className="kr-cta ghost small">Create Account</Link>
-          </div>
-        </div>
-      </section>
-
+      {/* ===========================
+          FOOTER
+      ============================ */}
       <footer className="kr-footer">
-        <div className="container">
-          <div className="brand">KRINO</div>
-          <div className="links">
+        <img src={border1} className="footer-corner tl" />
+        <img src={border2} className="footer-corner br" />
+
+        <div className="footer-inner">
+          <div className="f-brand">KRINO</div>
+
+          <div className="f-links">
             <Link to="/about">About</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/privacy">Privacy</Link>
+            <Link to="/contact">Contact</Link>
           </div>
-          <div className="copyright">© {new Date().getFullYear()} Krino</div>
+
+          <div className="f-copy">© 2025 Krino — AI Legal Training</div>
         </div>
       </footer>
+
     </div>
   );
 }

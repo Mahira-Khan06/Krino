@@ -9,7 +9,6 @@
   "version": "1.0.0",
   "description": "Truth-Trial\r A gamified law and investigation platform where players solve weekly legal mysteries, gather evidence, question AI-powered witnesses, and submit verdicts. Compete on leaderboards and learn real-world case outcomes while sharpening legal reasoning skills.",
   "main": "index.js",
-  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
