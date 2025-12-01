@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react"; 
 import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import logo from "../assets/logo.png";
@@ -52,7 +52,16 @@ export default function Navbar() {
           Dashboard
         </Link>
 
-        {/* CASES DROPDOWN */}
+        {/* LEARNING PATHS (SWAPPED) */}
+        <Link to="/learning-paths" onClick={() => setMenuOpen(false)}>
+          Learning Paths
+        </Link>
+
+        <Link to="/analytics" onClick={() => setMenuOpen(false)}>
+          Analytics
+        </Link>
+
+        {/* CASES DROPDOWN (MOVED RIGHT) */}
         <div className="dropdown">
           <span className="drop-btn">Cases ▾</span>
           <div className="dropdown-content">
@@ -63,30 +72,21 @@ export default function Navbar() {
           </div>
         </div>
 
-        <Link to="/analytics" onClick={() => setMenuOpen(false)}>
-          Analytics
-        </Link>
-
-        {/* LEARNING PATHS */}
-        <Link to="/learning-paths" onClick={() => setMenuOpen(false)}>
-          Learning Paths
-        </Link>
-
-        {/* ⭐ TOOLS DROPDOWN (NEW) */}
+        {/* TOOLS DROPDOWN (ALREADY RIGHT SIDE) */}
         <div className="dropdown">
           <span className="drop-btn">Tools ▾</span>
           <div className="dropdown-content">
-            <Link to="/ai" onClick={() => setMenuOpen(false)}>AI Hub</Link>
-            <Link to="/ai/forensic" onClick={() => setMenuOpen(false)}>Forensic Reasoner</Link>
-            <Link to="/ai/counterfactual" onClick={() => setMenuOpen(false)}>Counterfactual</Link>
-            <Link to="/ai/summarizer" onClick={() => setMenuOpen(false)}>Summarizer</Link>
-            <Link to="/ai/timeline" onClick={() => setMenuOpen(false)}>Timeline</Link>
+            <Link to="/ai">AI Hub</Link>
+            <Link to="/ai/forensic">Forensic Reasoner</Link>
+            <Link to="/ai/counterfactual">Counterfactual</Link>
+            <Link to="/ai/summarizer">Summarizer</Link>
+            <Link to="/ai/timeline">Timeline</Link>
           </div>
         </div>
 
       </div>
 
-      {/* RIGHT — AUTH SECTION */}
+      {/* RIGHT — AUTH */}
       <div className="tt-auth-area">
 
         {!loggedIn && (
