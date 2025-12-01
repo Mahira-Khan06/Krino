@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import "./Home.css";
 
-// IMAGES
+// IMAGES (ALL IN src/assets)
 import lady from "../assets/lady.png";
 import dragon from "../assets/moon_dragon.png";
 import city from "../assets/city1.jpeg";
@@ -18,43 +18,44 @@ export default function Home() {
   return (
     <div className="kr-home">
 
-      {/* ===========================
-          HERO SECTION
-      ============================ */}
-      <header className="kr-hero">
+      {/* DECORATIVE WRAPPER (prevents click blocking) */}
+      <div className="kr-decor-wrapper">
 
-        {/* DECORATIVE CRIME TAPE */}
+        {/* CRIME TAPE */}
         <motion.img
           src={tape}
           alt="crime"
-          className="crime-tape"
+          className="crime-tape deco-no-click"
           initial={{ opacity: 0, y: -40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2 }}
         />
 
-        {/* LADY LEFT */}
+        {/* LADY */}
         <motion.img
           src={lady}
           alt="lady"
-          className="hero-lady"
+          className="hero-lady deco-no-click"
           initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.5 }}
         />
 
-        {/* DRAGON RIGHT */}
+        {/* DRAGON */}
         <motion.img
           src={dragon}
           alt="dragon"
-          className="hero-dragon"
+          className="hero-dragon deco-no-click"
           initial={{ opacity: 0, x: 80 }}
           animate={{ opacity: 0.85, x: 0 }}
           transition={{ duration: 1.8 }}
         />
+      </div>
 
-        {/* TITLE */}
+      {/* HERO */}
+      <header className="kr-hero">
         <div className="hero-center">
+
           <motion.h1
             className="kr-title"
             initial={{ opacity: 0, y: 20 }}
@@ -77,16 +78,15 @@ export default function Home() {
               View Learning Paths
             </Link>
           </div>
+
         </div>
       </header>
 
-      {/* ===========================
-          WHY KRINO SECTION
-      ============================ */}
+      {/* WHY SECTION */}
       <section className="why-section">
 
-        {/* BACKGROUND CITY */}
-        <img src={city} alt="city" className="city-bg" />
+        {/* CITY BACKGROUND */}
+        <img src={city} alt="city" className="city-bg deco-no-click" />
 
         <h2 className="section-title">Why Krino</h2>
         <p className="why-sub">
@@ -95,48 +95,36 @@ export default function Home() {
           continuous improvement.
         </p>
 
-        {/* FEATURE CARDS */}
         <div className="why-grid">
 
           <div className="why-card">
-            <img src={feather} alt="icon" className="why-icon" />
+            <img src={feather} alt="i" className="why-icon" />
             <div>
               <h3>Forensic Legal Reasoner</h3>
-              <p>
-                Parse contracts, extract issues, and receive targeted follow-ups
-                to strengthen your legal analysis.
-              </p>
+              <p>Extract issues, analyze facts, and get guided corrections.</p>
             </div>
           </div>
 
           <div className="why-card">
-            <img src={magnify} alt="icon" className="why-icon" />
+            <img src={magnify} alt="i" className="why-icon" />
             <div>
               <h3>Rubric-Based Feedback</h3>
-              <p>
-                Submit an IRAC answer and get a scored breakdown: Issue, Rule,
-                Application, Conclusion.
-              </p>
+              <p>Receive IRAC scoring with transparent reasoning.</p>
             </div>
           </div>
 
           <div className="why-card">
-            <img src={rose} alt="icon" className="why-icon" />
+            <img src={rose} alt="i" className="why-icon" />
             <div>
               <h3>Curated Case Library</h3>
-              <p>
-                Real-world filings, judgments, and public records simplified into
-                study-ready legal briefs.
-              </p>
+              <p>Simplified judgments & filings for quick learning.</p>
             </div>
           </div>
 
         </div>
       </section>
 
-      {/* ===========================
-          CASE LIBRARY (BORDERED)
-      ============================ */}
+      {/* CASE LIBRARY */}
       <section className="case-library">
         <h2 className="section-title">Case Library — Browse by Domain</h2>
 
@@ -151,52 +139,52 @@ export default function Home() {
             ["Intellectual Property", "Copyright, Patent, Trade Secrets"],
           ].map(([title, desc], i) => (
             <div className="case-card" key={i}>
-              <img src={border1} className="case-border tl" />
-              <img src={border2} className="case-border br" />
+              <img src={border1} className="case-border tl deco-no-click" />
+              <img src={border2} className="case-border br deco-no-click" />
               <h3>{title}</h3>
               <p>{desc}</p>
-              <Link className="case-explore">Explore</Link>
+              <Link to="/cases" className="case-explore">Explore</Link>
             </div>
           ))}
 
         </div>
       </section>
 
-      {/* ===========================
-          TOOLS SECTION
-      ============================ */}
+     {/* TOOLS */}
       <section className="tools-section">
         <h2 className="section-title">Tools & Dashboards</h2>
 
         <div className="tools-grid">
-          <div className="tool-card">
-            <h3>Analytics Dashboard</h3>
-            <p>
-              Radar charts, progress graphs, heatmaps and your overall legal
-              reasoning trajectory.
-            </p>
-          </div>
 
-          <div className="tool-card">
-            <h3>Precedent Finder</h3>
-            <p>
-              Search AI-linked case precedents and instantly strengthen your
-              arguments.
-            </p>
-          </div>
+        <Link to="/analytics" className="tool-card tool-link">
+          <h3>Analytics Dashboard</h3>
+          <p>
+           Radar charts, progress graphs, heatmaps, all in one place.
+          </p>
+        </Link>
 
-          <div className="tool-card">
-            <h3>Instructor Mode</h3>
-            <p>
-              Manage classrooms, assignments, scoring packs and student progress.
-            </p>
-          </div>
+        <Link to="/precedents" className="tool-card tool-link">
+          <h3>Precedent Finder</h3>
+          <p>
+            Search real-world cases aligned with your facts.
+          </p>
+        </Link>
+
+        <Link to="/instructor" className="tool-card tool-link">
+          <h3>Instructor Mode</h3>
+          <p>
+           Classroom controls, assignments, grading, analytics.
+          </p>
+        </Link>
+
         </div>
       </section>
 
+
+      {/* FOOTER */}
       <footer className="kr-footer">
-        <img src={border1} className="footer-corner tl" />
-        <img src={border2} className="footer-corner br" />
+        <img src={border1} className="footer-corner tl deco-no-click" />
+        <img src={border2} className="footer-corner br deco-no-click" />
 
         <div className="footer-inner">
           <div className="f-brand">KRINO</div>
