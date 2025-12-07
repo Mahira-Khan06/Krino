@@ -1,4 +1,3 @@
-// src/App.js
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -21,7 +20,6 @@ import LearningPaths from "./pages/LearningPaths";
 
 import Navbar from "./components/Navbar";
 
-// ⭐ AI Features
 import AIHub from "./features/ai/AIHub";
 import Forensic from "./features/ai/Forensic";
 import Counterfactual from "./features/ai/Counterfactual";
@@ -42,7 +40,7 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/learning-paths" element={<LearningPaths />} />
 
-        {/* CASE LEVELS */}
+        {/* LEVELS */}
         <Route path="/cases/easy" element={<Easy />} />
         <Route path="/cases/medium" element={<Medium />} />
         <Route path="/cases/hard" element={<Hard />} />
@@ -60,7 +58,7 @@ function App() {
         <Route path="/precedents" element={<Precedents />} />
         <Route path="/instructor" element={<Instructor />} />
 
-        {/* ⭐ AI TOOL SUITE */}
+        {/* AI TOOL SUITE */}
         <Route path="/ai" element={<AIHub />} />
         <Route path="/ai/forensic" element={<Forensic />} />
         <Route path="/ai/counterfactual" element={<Counterfactual />} />
