@@ -16,7 +16,6 @@
   margin-bottom: 30px;
 }
 
-/* Quick Actions */
 .quick-actions {
   display: flex;
   gap: 20px;
@@ -40,7 +39,6 @@
   transform: translateY(-3px);
 }
 
-/* Stats */
 .section-title {
   margin: 25px 0 15px;
   font-size: 24px;
@@ -67,7 +65,6 @@
   margin-bottom: 8px;
 }
 
-/* Recent Cases */
 .recent-cases {
   display: flex;
   flex-wrap: wrap;
