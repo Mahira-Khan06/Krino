@@ -129,10 +129,6 @@
   width: 45px;
 }
 
-/* ===========================
-   CASE LIBRARY
-=========================== */
-
 .case-library {
   padding: 120px 6%;
   text-align: center;
@@ -184,10 +180,6 @@
   right: -10px;
 }
 
-/* ===========================
-   TOOLS
-=========================== */
-
 .tools-section {
   padding: 130px 6%;
   text-align: center;
@@ -207,10 +199,6 @@
   max-width: 350px;
   border: 1px solid #d4af37;
 }
-
-/* ===========================
-   FOOTER
-=========================== */
 
 .kr-footer {
   margin-top: 100px;
