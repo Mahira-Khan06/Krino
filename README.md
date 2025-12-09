@@ -1,20 +1,69 @@
-KRINO – AI-Driven Case-Based Reasoning & Investigation Simulator
+Krino – AI Case Solving & Investigation Platform
 
-Krino is an interactive, AI-powered, reasoning platform where users investigate cases, analyze evidence, question suspects, evaluate timelines, and receive scored feedback based on logic, legal understanding, and detective ability.
+Krino is an interactive platform where users solve cases, analyze evidence, question suspects, build timelines, and get AI-based feedback.
+It is designed to help people think logically, critically, and like real-world investigators or analysts.
 
-It brings together critical thinking, legal reasoning, and structured analysis—designed for students, investigators, analysts, and classrooms.
+🚀 What Krino Does?
 
-🧠 Core Philosophy
+With Krino, users can:
 
-“Truth is not a fact—it is something earned by evidence, tested through contradiction, and proven with clarity.”
+✔ Upload or read case evidence
+✔ Chat with AI that behaves like witnesses or suspects
+✔ Build a timeline of events
+✔ Get AI-generated summaries of documents
+✔ Review how correct and detailed their reasoning was
+✔ Improve skills like reasoning, attention to detail, and legal understanding
 
-Krino trains people not to guess—but to reason.
+Teachers and teams can:
 
-Users learn to:
-✓ Break down claims
-✓ Evaluate evidence
-✓ Analyze contradictions
-✓ Construct coherent hypotheses
-✓ Identify weaknesses in logic
+✔ Create classrooms
+✔ Assign cases
+✔ Track student progress
+✔ See analytics like skill graphs and heatmaps
 
-All while interacting with AI in real-time.
+🔥 Key Features
+
+AI Detective Modes
+Questioning mode (AI can lie or hide information)
+Socratic asking mode (AI questions the user)
+Evidence analyzer (highlights contradictions)
+“What-if” alternate scenario generation
+
+Case Tools
+Drag–drop timeline creator
+Auto summarize reports/articles into short briefs
+Precedent finder (similar cases and principles)
+Scoring & Analytics
+Rubric-based scoring
+Radar skill graphs
+Evidence usage heatmap
+Accuracy vs difficulty graph
+Learning Tools
+Flashcards from case concepts
+Micro-lessons
+
+🛠️ Tech Stack
+Frontend
+
+React
+Context API / Zustand
+Tailwind CSS
+chart.js (radar, line graphs)
+Socket.io-client (real-time events)
+
+Backend
+
+Node.js
+Express
+MongoDB + Mongoose
+JWT Authentication
+Socket.io (for WebSockets)
+AI Services Layer (OpenAI or compatible models)
+
+WebSockets Usage
+
+WebSockets are used for:
+Live questioning/chat with AI
+Real-time classroom updates
+Team-collaboration events
+Live scoring updates
