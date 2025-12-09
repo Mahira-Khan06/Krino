@@ -105,11 +105,15 @@ git clone https://github.com/username/krino
 2. Setup backend:
    
 .cd server
+
 .npm install
+
 .npm run dev
 
 4. Setup frontend :
 .cd client
+
 .npm install
+
 .npm start
 
