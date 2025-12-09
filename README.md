@@ -95,3 +95,20 @@ Real-time classroom updates
 Team-collaboration events
 
 Live scoring updates
+
+
+
+📦 Installation
+1. Clone the project
+git clone https://github.com/username/krino
+
+2. Setup backend
+cd server
+npm install
+npm run dev
+
+3. Setup frontend
+cd client
+npm install
+npm start
+
