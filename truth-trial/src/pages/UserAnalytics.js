@@ -124,7 +124,7 @@ export default function UserAnalytics() {
 
   return (
     <div className="analytics-container">
-      <h1 className="page-title">📊 Personal Progress Dashboard</h1>
+      <h1 className="page-title"> Personal Progress Dashboard</h1>
       <p className="subtitle">AI-driven learning analytics & progress tracking.</p>
 
       {/* SCORE CARD */}
@@ -135,19 +135,19 @@ export default function UserAnalytics() {
 
       {/* RADAR */}
       <section className="chart-box">
-        <h2>🧭 Skill Breakdown</h2>
+        <h2> Skill Breakdown</h2>
         <Radar data={radarData} />
       </section>
 
       {/* LINE */}
       <section className="chart-box">
-        <h2>📈 Growth Over Time</h2>
+        <h2> Growth Over Time</h2>
         <Line data={lineData} />
       </section>
 
       {/* HEATMAP */}
       <section className="chart-box">
-        <h2>🔥 Case Activity Heatmap</h2>
+        <h2> Case Activity Heatmap</h2>
         <Bar data={heatmapData} />
       </section>
 
