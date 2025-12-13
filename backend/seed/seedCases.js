@@ -32,7 +32,7 @@ const seedData = [
       { type: "Bank Statement", summary: "Large transfer before disappearance." }
     ],
     witnesses: [
-      { name: "CEO", role: "Partner", personality: "assertive", statement: "We argued the night before..." }
+      { name: "CEO", role: "Partner", personality: "assertive", statement: "We argued that night before the..." }
     ]
   },
 
