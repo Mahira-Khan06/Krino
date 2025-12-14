@@ -15,7 +15,7 @@ export default function Easy() {
   return (
     <div className="case-category-container">
       <h1 className="category-title">Easy Cases</h1>
-      <p className="category-subtitle">Beginner-friendly cases to warm up your detective skills.</p>
+      <p className="category-subtitle">Beginner-friendly cases to get you started.</p>
 
       <div className="case-grid">
         {cases.map((c) => (
