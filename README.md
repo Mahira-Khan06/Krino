@@ -1,9 +1,9 @@
-Krino – AI Case Solving & Investigation Platform
+Krino – AI Case Solving & Learning about articles.
 
 Krino is an interactive platform where users solve cases, analyze evidence, question suspects, build timelines, and get AI-based feedback.
 It is designed to help people think logically, critically, and like real-world investigators or analysts.
 
-🚀 What Krino Does
+🚀 What Krino Does?
 
 With Krino, users can:
 
@@ -14,7 +14,7 @@ With Krino, users can:
 ✔ Review how correct and detailed their reasoning was
 ✔ Improve skills like reasoning, attention to detail, and legal understanding
 
-Teachers and teams can:
+Teachers and teams can: 
 
 ✔ Create classrooms
 ✔ Assign cases
