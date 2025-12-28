@@ -5,29 +5,23 @@ import "./CaseDetail.css";
 export default function CaseDetail() {
   const { id } = useParams();
 
-  // CASE DATA
   const [caseData, setCaseData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // CHAT STATES
   const modes = ["Witness Mode", "Socratic Mode", "Legal Reasoning Mode"];
   const [selectedMode, setSelectedMode] = useState(modes[0]);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
 
-  // EVIDENCE TRACKING
   const [openedEvidence, setOpenedEvidence] = useState([]);
   
 
-  // CASE BRIEF STATES
   const [briefLoading, setBriefLoading] = useState(false);
   const [showBrief, setShowBrief] = useState(false);
   const [briefData, setBriefData] = useState(null);
 
-  // ==========================================================
-  // LOAD CASE FROM BACKEND
-  // ==========================================================
+
   useEffect(() => {
     fetch(`http://localhost:5000/api/cases/${id}`)
       .then((res) => res.json())
@@ -41,9 +35,7 @@ export default function CaseDetail() {
       });
   }, [id]);
 
-  // ==========================================================
-  // SAVE PROGRESS TO BACKEND
-  // ==========================================================
+
   const saveProgress = async (extra = {}) => {
     const token = localStorage.getItem("tt_token");
     if (!token) return;
@@ -147,9 +139,7 @@ export default function CaseDetail() {
     setBriefLoading(false);
   };
 
-  // ==========================================================
-  // LOADING UI
-  // ==========================================================
+
   if (loading)
     return <h2 style={{ padding: 40, color: "white" }}>Loading case...</h2>;
 
@@ -160,9 +150,6 @@ export default function CaseDetail() {
       </h2>
     );
 
-  // ==========================================================
-  // MAIN UI
-  // ==========================================================
   return (
     <div className="case-detail-container">
       {/* HEADER */}
@@ -280,7 +267,7 @@ export default function CaseDetail() {
                   ))}
                 </ul>
 
-                <h3>🧠 IRAC Breakdown</h3>
+                <h3> IRAC Breakdown</h3>
                 <p>
                   <strong>Issue:</strong> {briefData.irac.issue}
                 </p>
@@ -294,7 +281,7 @@ export default function CaseDetail() {
                   <strong>Conclusion:</strong> {briefData.irac.conclusion}
                 </p>
 
-                <h3>📜 Legal Principles</h3>
+                <h3> Legal Principles</h3>
                 <ul>
                   {briefData.legalPrinciples.map((p, i) => (
                     <li key={i}>{p}</li>
