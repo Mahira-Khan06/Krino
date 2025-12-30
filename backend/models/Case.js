@@ -26,6 +26,21 @@ const CaseSchema = new mongoose.Schema({
 
   tags: [String],
 
+  judgeEvaluation: {
+    keyPoints: {
+      type: [String], 
+      default: []
+    },
+    redFlags: {
+      type: [String],
+      default: []
+    },
+    modelAnswer: {
+      type: String 
+    }
+  },
+
+
   createdAt: { type: Date, default: Date.now },
 });
 
