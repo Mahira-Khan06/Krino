@@ -61,17 +61,6 @@ export default function Navbar() {
           Analytics
         </Link>
 
-        {/* CASES DROPDOWN (MOVED RIGHT) */}
-        <div className="dropdown">
-          <span className="drop-btn">Cases ▾</span>
-          <div className="dropdown-content">
-            <Link to="/cases/easy">Easy</Link>
-            <Link to="/cases/medium">Medium</Link>
-            <Link to="/cases/hard">Hard</Link>
-            <Link to="/cases">All Domains</Link>
-          </div>
-        </div>
-
         {/* TOOLS DROPDOWN (ALREADY RIGHT SIDE) */}
         <div className="dropdown">
           <span className="drop-btn">Tools ▾</span>

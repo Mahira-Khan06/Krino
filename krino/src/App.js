@@ -12,6 +12,7 @@ import Medium from "./pages/cases/Medium";
 import Hard from "./pages/cases/Hard";
 import DomainCases from "./pages/cases/DomainCases";
 import CaseDetails from "./pages/cases/CaseDetails";
+import CaseViewer from "./pages/CaseViewer";
 
 import UserAnalytics from "./pages/UserAnalytics";
 import Precedents from "./pages/Precedents";
@@ -50,6 +51,7 @@ function App() {
 
         {/* SINGLE CASE */}
         <Route path="/case/:id" element={<CaseDetails />} />
+        <Route path="/cases/view/:id" element={<CaseViewer />} />
 
         {/* ADVANCED ANALYTICS */}
         <Route path="/analytics" element={<UserAnalytics />} />

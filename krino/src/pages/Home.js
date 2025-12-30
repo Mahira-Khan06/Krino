@@ -84,8 +84,6 @@ export default function Home() {
 
       {/* WHY SECTION */}
       <section className="why-section">
-
-        {/* CITY BACKGROUND */}
         <img src={city} alt="city" className="city-bg deco-no-click" />
 
         <h2 className="section-title">Why Krino</h2>
@@ -131,55 +129,53 @@ export default function Home() {
         <div className="case-grid">
 
           {[
-            ["Criminal Law", "Evidence, Burden of Proof, Mens Rea"],
-            ["Contracts", "Breach, Remedies, NDA disputes"],
-            ["Torts", "Negligence, Liability, Damages"],
-            ["Cyber & Data", "Data breaches, privacy, IP"],
-            ["Corporate & Finance", "Fraud, fiduciary duty, insider trading"],
-            ["Intellectual Property", "Copyright, Patent, Trade Secrets"],
-          ].map(([title, desc], i) => (
+            ["Criminal Law", "criminal", "Evidence, Burden of Proof, Mens Rea"],
+            ["Contracts", "contracts", "Breach, Remedies, NDA disputes"],
+            ["Torts", "torts", "Negligence, Liability, Damages"],
+            ["Cyber & Data", "cyber", "Data breaches, privacy, IP"],
+            ["Corporate & Finance", "corporate", "Fraud, fiduciary duty, insider trading"],
+            ["Intellectual Property", "ip", "Copyright, Patent, Trade Secrets"],
+          ].map(([title, slug, desc], i) => (
             <div className="case-card" key={i}>
               <img src={border1} className="case-border tl deco-no-click" />
               <img src={border2} className="case-border br deco-no-click" />
+
               <h3>{title}</h3>
               <p>{desc}</p>
-              <Link to="/cases" className="case-explore">Explore</Link>
+
+              {/* ✅ ONLY CHANGE IS HERE */}
+              <Link to={`/cases/${slug}`} className="case-explore">
+                Explore
+              </Link>
             </div>
           ))}
 
         </div>
       </section>
 
-     {/* TOOLS */}
+      {/* TOOLS */}
       <section className="tools-section">
         <h2 className="section-title">Tools & Dashboards</h2>
 
         <div className="tools-grid">
 
-        <Link to="/analytics" className="tool-card tool-link">
-          <h3>Analytics Dashboard</h3>
-          <p>
-           Radar charts, progress graphs, heatmaps, all in one place.
-          </p>
-        </Link>
+          <Link to="/analytics" className="tool-card tool-link">
+            <h3>Analytics Dashboard</h3>
+            <p>Radar charts, progress graphs, heatmaps and your legal trajectory.</p>
+          </Link>
 
-        <Link to="/precedents" className="tool-card tool-link">
-          <h3>Precedent Finder</h3>
-          <p>
-            Search real-world cases aligned with your facts.
-          </p>
-        </Link>
+          <Link to="/precedents" className="tool-card tool-link">
+            <h3>Precedent Finder</h3>
+            <p>Search AI-linked case precedents.</p>
+          </Link>
 
-        <Link to="/instructor" className="tool-card tool-link">
-          <h3>Instructor Mode</h3>
-          <p>
-           Classroom controls, assignments, grading, analytics.
-          </p>
-        </Link>
+          <Link to="/instructor" className="tool-card tool-link">
+            <h3>Instructor Mode</h3>
+            <p>Manage classrooms, assignments, and analytics.</p>
+          </Link>
 
         </div>
       </section>
-
 
       {/* FOOTER */}
       <footer className="kr-footer">

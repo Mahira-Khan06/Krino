@@ -1,29 +1,72 @@
-import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
 import "./CaseList.css";
+
+const API_BASE = "http://localhost:5000/api/cases";
 
 export default function DomainCases() {
   const { domain } = useParams();
+
   const [cases, setCases] = useState([]);
+  const [difficulty, setDifficulty] = useState("easy");
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/cases/domain/${domain}`)
-      .then((res) => res.json())
-      .then((data) => setCases(data));
+    async function fetchCases() {
+      const res = await fetch(`${API_BASE}/domain/${domain}`);
+      const data = await res.json();
+      setCases(data);
+    }
+
+    fetchCases();
   }, [domain]);
 
+  const filteredCases = cases.filter(
+    c => c.difficulty === difficulty
+  );
+
   return (
-    <div className="case-list-page">
-      <h1 className="case-list-title">
-        {domain.toUpperCase()} Law Cases
+    <div className="case-category-container">
+      <h1 className="category-title">
+        {domain.toUpperCase()} CASES
       </h1>
 
-      <div className="case-list-container">
-        {cases.map((c) => (
-          <Link key={c._id} to={`/case/${c._id}`} className="case-card">
-            <h2 className="case-card-title">{c.title}</h2>
-            <p className="case-card-meta">Difficulty: {c.difficulty}</p>
-            <p className="case-card-facts">{c.description}</p>
+      {/* DIFFICULTY FILTER */}
+      <div className="difficulty-filter">
+        {["easy", "medium", "hard"].map(level => (
+          <button
+            key={level}
+            className={`filter-btn ${
+              difficulty === level ? "active" : ""
+            }`}
+            onClick={() => setDifficulty(level)}
+          >
+            {level.toUpperCase()}
+          </button>
+        ))}
+      </div>
+
+      {/* CASE LIST */}
+      <div className="case-grid">
+        {filteredCases.map(c => (
+          <Link
+            to={`/cases/view/${c._id}`}
+            key={c._id}
+            className="case-card"
+          >
+            <h2>{c.title}</h2>
+            <p className="summary">{c.description}</p>
+
+            <div className="case-info">
+              <span>⚖ {c.domain}</span>
+              <span>🟢 {c.difficulty}</span>
+              <span>📁 {c.evidence.length} evidence</span>
+            </div>
+
+            <div className="tags">
+              {c.tags?.map((tag, i) => (
+                <span key={i} className="tag">{tag}</span>
+              ))}
+            </div>
           </Link>
         ))}
       </div>

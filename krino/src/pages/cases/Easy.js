@@ -15,11 +15,17 @@ export default function Easy() {
   return (
     <div className="case-category-container">
       <h1 className="category-title">Easy Cases</h1>
-      <p className="category-subtitle">Beginner-friendly cases to get you started.</p>
+      <p className="category-subtitle">
+        Beginner-friendly cases to get you started.
+      </p>
 
       <div className="case-grid">
         {cases.map((c) => (
-          <Link to={`/case/${c._id}`} className="case-card" key={c._id}>
+          <Link
+            to={`/cases/view/${c._id}`}   // ✅ FIXED ROUTE
+            className="case-card"
+            key={c._id}
+          >
             <h2>{c.title}</h2>
             <p className="summary">{c.description}</p>
 
