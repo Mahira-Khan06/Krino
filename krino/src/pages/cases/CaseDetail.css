@@ -1,177 +1,45 @@
-.case-detail-container {
-  padding: 30px;
-  background: #0f0f0f;
-  color: #fff;
-  min-height: 100vh;
-}
-
-.case-header h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.badge {
-  background: #252525;
-  padding: 6px 12px;
-  border-radius: 8px;
-  margin-right: 10px;
-  display: inline-block;
-  font-size: 12px;
-}
-
-.case-layout {
-  display: flex;
-  margin-top: 25px;
-  gap: 20px;
-}
-
-.evidence-panel {
-  width: 30%;
-  background: #181818;
-  padding: 15px;
-  border-radius: 8px;
-}
-
-.evidence-item {
-  background: #232323;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 6px;
-}
-
-.ai-section {
-  width: 70%;
-  display: flex;
-  flex-direction: column;
-}
-
-.mode-switch button {
-  margin-right: 10px;
-  padding: 8px 12px;
-  background: #2d2d2d;
-  border: none;
-  cursor: pointer;
-  border-radius: 6px;
-  color: #fff;
-}
-
-.active-mode {
-  background: #8e0000;
-}
-
-.chat-box {
-  height: 350px;
-  overflow-y: auto;
-  background: #1a1a1a;
-  margin-top: 15px;
-  padding: 10px;
-  border-radius: 6px;
-}
-
-.chat-message {
-  margin: 8px 0;
-  padding: 10px;
-  border-radius: 6px;
-  max-width: 70%;
-}
-
-.user { background: #0066cc; align-self: flex-end; }
-.ai { background: #242424; }
-
-.chat-input {
-  display: flex;
-  margin-top: 12px;
-}
-
-.chat-input input {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  background: #2b2b2b;
-  color: white;
-  border-radius: 6px 0 0 6px;
-}
-
-.chat-input button {
-  padding: 10px;
-  background: #5e0505;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  border-radius: 0 6px 6px 0;
-}
-
-.analysis-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.75);
+/* ===============================
+   DIFFICULTY TABS (FIXED)
+================================ */
+/*
+.case-category-container .difficulty-tabs {
   display: flex;
   justify-content: center;
-  align-items: center;
-  z-index: 999;
+  gap: 36px;
+  margin: 40px 0 80px;
 }
 
-.analysis-box {
-  width: 60%;
-  background: #111;
-  border: 1px solid gold;
-  padding: 25px;
-  border-radius: 12px;
-  color: white;
-  max-height: 80vh;
-  overflow-y: auto;
-}
+.case-category-container .diff-btn {
+  position: relative;
+  padding: 12px 42px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 
-.close-modal {
-  float: right;
-  background: none;
-  border: none;
-  font-size: 20px;
-  color: gold;
+  background: linear-gradient(135deg, #1c1405, #000);
+  color: #e8c872;
+
+  border: 1px solid #b08a3c;
   cursor: pointer;
+  transition: all 0.35s ease;
 }
 
-.analyze-btn {
-  margin-top: 10px;
-  padding: 6px 12px;
-  background: black;
-  border: 1px solid gold;
-  color: gold;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: 0.2s;
+.case-category-container .diff-btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(214, 183, 108, 0.35);
 }
 
-.analyze-btn:hover {
-  background: gold;
-  color: black;
+.case-category-container .diff-btn:hover {
+  box-shadow: 0 0 18px rgba(214, 183, 108, 0.5);
 }
 
-.weight-score {
-  font-size: 20px;
-  color: gold;
-  font-weight: bold;
+.case-category-container .diff-btn.active {
+  background: linear-gradient(135deg, #e5c978, #8b6b2e);
+  color: #000;
+  box-shadow:
+    0 0 28px rgba(214, 183, 108, 0.7),
+    inset 0 0 18px rgba(255, 255, 255, 0.25);
 }
-
-.brief-btn {
-  background: #b8913e;
-  padding: 10px 16px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  color: black;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.brief-btn:hover {
-  background: #d4aa47;
-}
-
-.loading-text {
-  color: #ccc;
-  font-size: 1.2rem;
-}
+*/

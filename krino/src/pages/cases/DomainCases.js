@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import "./CaseList.css";
+import "./CaseCategory.css"; // ✅ IMPORTANT
 
 const API_BASE = "http://localhost:5000/api/cases";
 
@@ -30,14 +30,12 @@ export default function DomainCases() {
         {domain.toUpperCase()} CASES
       </h1>
 
-      {/* DIFFICULTY FILTER */}
-      <div className="difficulty-filter">
+      {/* ✅ DIFFICULTY TABS */}
+      <div className="difficulty-tabs">
         {["easy", "medium", "hard"].map(level => (
           <button
             key={level}
-            className={`filter-btn ${
-              difficulty === level ? "active" : ""
-            }`}
+            className={`diff-btn ${difficulty === level ? "active" : ""}`}
             onClick={() => setDifficulty(level)}
           >
             {level.toUpperCase()}
@@ -45,7 +43,7 @@ export default function DomainCases() {
         ))}
       </div>
 
-      {/* CASE LIST */}
+      {/* CASE GRID */}
       <div className="case-grid">
         {filteredCases.map(c => (
           <Link
@@ -54,19 +52,6 @@ export default function DomainCases() {
             className="case-card"
           >
             <h2>{c.title}</h2>
-            <p className="summary">{c.description}</p>
-
-            <div className="case-info">
-              <span>⚖ {c.domain}</span>
-              <span>🟢 {c.difficulty}</span>
-              <span>📁 {c.evidence.length} evidence</span>
-            </div>
-
-            <div className="tags">
-              {c.tags?.map((tag, i) => (
-                <span key={i} className="tag">{tag}</span>
-              ))}
-            </div>
           </Link>
         ))}
       </div>
