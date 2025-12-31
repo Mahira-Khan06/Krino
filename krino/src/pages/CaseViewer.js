@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import "./CaseViewer.css";
 
 import lawyerImg from "../assets/characters/lawyer.png";
 import judgeImg from "../assets/characters/judge.png";
-import bgImg from "../assets/characters/courtroom.png";
+import bgImg from "../assets/courtroom_bg.jpg";
 
 const API_BASE = "http://localhost:5000/api/cases";
 
@@ -16,9 +17,6 @@ export default function CaseViewer() {
   const [submitting, setSubmitting] = useState(false);
   const [judgeResponse, setJudgeResponse] = useState(null);
 
-  // ----------------------------
-  // FETCH CASE
-  // ----------------------------
   useEffect(() => {
     async function fetchCase() {
       try {
@@ -35,11 +33,8 @@ export default function CaseViewer() {
     fetchCase();
   }, [id]);
 
-  // ----------------------------
-  // SUBMIT ANSWER
-  // ----------------------------
   const submitAnswer = async () => {
-    if (!answer.trim()) return;
+    if (!answer.trim() || !caseData) return;
 
     setSubmitting(true);
 
@@ -49,8 +44,8 @@ export default function CaseViewer() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           caseId: caseData._id,
-          userAnswer: answer
-        })
+          userAnswer: answer,
+        }),
       });
 
       const data = await res.json();
@@ -62,9 +57,6 @@ export default function CaseViewer() {
     }
   };
 
-  // ----------------------------
-  // LOADING
-  // ----------------------------
   if (loading) {
     return (
       <div className="case-loading">
@@ -74,96 +66,92 @@ export default function CaseViewer() {
   }
 
   if (!caseData) {
-    return <p>Case not found.</p>;
+    return <p style={{ color: "white" }}>Case not found.</p>;
   }
 
-  // ----------------------------
-  // UI
-  // ----------------------------
   return (
-    <div
-      className="case-viewer"
-      style={{
-        backgroundImage: `url(${bgImg})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center"
-      }}
-    >
-      {/* CASE INFO */}
-      <div className="case-info">
-        <h2>{caseData.title}</h2>
-        <p className="case-description">{caseData.description}</p>
-        <p className="case-facts">
-          <strong>Facts:</strong> {caseData.facts}
-        </p>
-      </div>
+    <div className="courtroom-wrapper">
 
-      {/* EVIDENCE */}
-      <div className="evidence-panel">
-        <h3>Evidence</h3>
-        {caseData.evidence.map((ev, i) => (
-          <div key={i} className="evidence-card">
-            <strong>{ev.type}</strong>
-            <p>{ev.summary}</p>
-          </div>
-        ))}
-      </div>
+      <div
+        className="courtroom-scene"
+        style={{
+          backgroundImage: `url(${bgImg})`,
+        }}
+      >
+        {/* CASE INFO */}
+        <div className="case-overlay">
+          <h2>{caseData.title}</h2>
+          <p>{caseData.description}</p>
+          <p className="case-facts">
+            <strong>Facts:</strong> {caseData.facts}
+          </p>
+        </div>
 
-      {/* CHARACTERS */}
-      <div className="characters">
+        {/* LAWYER */}
         <div className="character lawyer">
           <img src={lawyerImg} alt="Lawyer" />
-          <div className="chat-bubble">
+          <div className="speech-bubble">
             {judgeResponse
-              ? "Your honour, my argument stands as presented."
-              : "Your honour, the defence is ready to present its case."}
+              ? "My argument stands as presented, Your Honour."
+              : "Your Honour, the defence is ready to present its case."}
           </div>
         </div>
 
+        {/* JUDGE */}
         <div className="character judge">
           <img src={judgeImg} alt="Judge" />
+
           {judgeResponse && (
-            <div className="chat-bubble judge-bubble">
-              <p>
-                <strong>Verdict:</strong> {judgeResponse.verdict}
-              </p>
-              <p>{judgeResponse.judgeComment}</p>
-
-              {judgeResponse.missedPoints?.length > 0 && (
-                <div className="judge-feedback">
-                  <strong>Missed Points:</strong>
-                  <ul>
-                    {judgeResponse.missedPoints.map((p, i) => (
-                      <li key={i}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {judgeResponse.modelAnswer && (
-                <div className="model-answer">
-                  <strong>Ideal Reasoning:</strong>
-                  <p>{judgeResponse.modelAnswer}</p>
-                </div>
-              )}
+            <div className="speech-bubble judge">
+              <strong>{judgeResponse.verdict}</strong>
             </div>
           )}
         </div>
       </div>
 
-      {/* INPUT */}
-      {!judgeResponse && (
-        <div className="answer-box">
-          <textarea
-            placeholder="Type your argument here..."
-            value={answer}
-            onChange={e => setAnswer(e.target.value)}
-          />
-          <button onClick={submitAnswer} disabled={submitting}>
-            {submitting ? "Submitting..." : "Present Argument"}
-          </button>
-        </div>
-      )}
+      <div className="player-panel">
+        <div className="player-header">You</div>
+
+        {/* JUDGE RESPONSE */}
+        {judgeResponse && (
+          <div className="judge-response">
+            <p><strong>Verdict:</strong> {judgeResponse.verdict}</p>
+            <p>{judgeResponse.judgeComment}</p>
+
+            {judgeResponse.missedPoints?.length > 0 && (
+              <>
+                <strong>Missed Points:</strong>
+                <ul>
+                  {judgeResponse.missedPoints.map((p, i) => (
+                    <li key={i}>{p}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            {judgeResponse.modelAnswer && (
+              <>
+                <strong>Ideal Reasoning:</strong>
+                <p>{judgeResponse.modelAnswer}</p>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* INPUT */}
+        {!judgeResponse && (
+          <div className="player-chat">
+            <textarea
+              placeholder="Type your argument here..."
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
+            />
+            <button onClick={submitAnswer} disabled={submitting}>
+              {submitting ? "Submitting..." : "Present Argument"}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

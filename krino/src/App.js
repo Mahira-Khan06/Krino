@@ -7,7 +7,6 @@ import Profile from "./pages/Profile";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
-import Easy from "./pages/cases/Easy";
 import Medium from "./pages/cases/Medium";
 import Hard from "./pages/cases/Hard";
 import DomainCases from "./pages/cases/DomainCases";
@@ -42,7 +41,6 @@ function App() {
         <Route path="/learning-paths" element={<LearningPaths />} />
 
         {/* LEVELS */}
-        <Route path="/cases/easy" element={<Easy />} />
         <Route path="/cases/medium" element={<Medium />} />
         <Route path="/cases/hard" element={<Hard />} />
 

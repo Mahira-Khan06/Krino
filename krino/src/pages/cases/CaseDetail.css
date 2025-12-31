@@ -1,45 +1,188 @@
-/* ===============================
-   DIFFICULTY TABS (FIXED)
-================================ */
-/*
-.case-category-container .difficulty-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 36px;
-  margin: 40px 0 80px;
-}
+/* =========================================
+   CASE DETAIL – COURTROOM VIEW
+   (SCOPED, SAFE)
+========================================= */
 
-.case-category-container .diff-btn {
+.case-detail-container {
   position: relative;
-  padding: 12px 42px;
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-
-  background: linear-gradient(135deg, #1c1405, #000);
-  color: #e8c872;
-
-  border: 1px solid #b08a3c;
-  cursor: pointer;
-  transition: all 0.35s ease;
+  min-height: 100vh;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+  font-family: "Playfair Display", serif;
 }
 
-.case-category-container .diff-btn::before {
-  content: "";
+/* -----------------------------
+   COURTROOM BACKGROUND
+----------------------------- */
+
+.case-courtroom-bg {
   position: absolute;
-  inset: -4px;
-  border: 1px solid rgba(214, 183, 108, 0.35);
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.75);
+  z-index: 1;
 }
 
-.case-category-container .diff-btn:hover {
-  box-shadow: 0 0 18px rgba(214, 183, 108, 0.5);
+/* -----------------------------
+   MAIN STAGE
+----------------------------- */
+
+.case-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr 360px;
+  height: 100vh;
+  padding: 100px 40px 40px;
+  gap: 20px;
 }
 
-.case-category-container .diff-btn.active {
-  background: linear-gradient(135deg, #e5c978, #8b6b2e);
-  color: #000;
-  box-shadow:
-    0 0 28px rgba(214, 183, 108, 0.7),
-    inset 0 0 18px rgba(255, 255, 255, 0.25);
+/* -----------------------------
+   JUDGE (LEFT)
+----------------------------- */
+
+.judge-zone {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
-*/
+
+.judge-avatar {
+  width: 200px;
+}
+
+.judge-bubble {
+  position: absolute;
+  bottom: 260px;
+  background: #000;
+  border: 1px solid gold;
+  padding: 12px 22px;
+  border-radius: 20px;
+  color: gold;
+  font-style: italic;
+}
+
+/* -----------------------------
+   SUSPECT (CENTER)
+----------------------------- */
+
+.suspect-zone {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.suspect-avatar {
+  width: 180px;
+}
+
+/* -----------------------------
+   PLAYER / LAWYER (RIGHT)
+----------------------------- */
+
+.player-zone {
+  background: linear-gradient(180deg, #0b0b0b, #000);
+  border-left: 1px solid #222;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-avatar {
+  width: 140px;
+  margin: 0 auto 20px;
+}
+
+/* -----------------------------
+   CHAT
+----------------------------- */
+
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.chat-message {
+  background: #111;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.chat-message.user {
+  background: #1f1f1f;
+  border-left: 3px solid gold;
+}
+
+.chat-message.ai {
+  background: #141414;
+  opacity: 0.85;
+}
+
+/* -----------------------------
+   INPUT
+----------------------------- */
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  background: #000;
+  border: 1px solid #444;
+  padding: 10px;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.chat-input button {
+  background: gold;
+  border: none;
+  padding: 10px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+/* -----------------------------
+   EVIDENCE ICON BAR
+----------------------------- */
+
+.evidence-bar {
+  position: absolute;
+  top: 110px;
+  right: 420px;
+  display: flex;
+  gap: 14px;
+  z-index: 3;
+}
+
+.evidence-icon {
+  width: 46px;
+  height: 46px;
+  background: #000;
+  border: 1px solid gold;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* -----------------------------
+   CASE TITLE
+----------------------------- */
+
+.case-title {
+  position: absolute;
+  top: 80px;
+  left: 40px;
+  z-index: 3;
+  font-size: 24px;
+  color: gold;
+}
