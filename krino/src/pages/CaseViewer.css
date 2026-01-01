@@ -1,149 +1,131 @@
-/* WRAPPER */
-.courtroom-wrapper {
-  display: flex;
-  height: 100vh;
-  background: #000;
-  overflow: hidden;
+.case-viewer {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding-top: 80px;
   font-family: "Playfair Display", serif;
 }
 
-/* COURTROOM */
-.courtroom-scene {
-  flex: 0.7;
-  position: relative;
-  background-size: cover;
-  background-position: center;
-}
-
-/* CASE INFO */
-.case-overlay {
+/* INFO BOX */
+.case-info-box {
   position: absolute;
   top: 90px;
   left: 40px;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0,0,0,0.75);
   border: 1px solid gold;
-  padding: 18px 22px;
-  max-width: 380px;
-  color: gold;
-  z-index: 2;
-}
-
-/* EVIDENCE ICONS */
-.evidence-icons {
-  position: absolute;
-  top: 90px;
-  right: 60px;
-  display: flex;
-  gap: 14px;
-  z-index: 3;
-}
-
-.evidence-icons img {
-  width: 46px;
-  height: 46px;
-  background: #000;
-  border: 1px solid gold;
-  padding: 6px;
-  border-radius: 8px;
-}
-
-/* CHARACTERS */
-.character {
-  position: absolute;
-  bottom: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.character img {
-  height: 280px; /* BIGGER */
-}
-
-/* LAWYER */
-.character.lawyer {
-  left: 100px;
-}
-
-/* SUSPECT */
-.character.suspect {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.suspect-label {
-  margin-top: 6px;
-  background: #000;
-  border: 1px solid gold;
-  padding: 4px 12px;
-  color: gold;
-  font-size: 13px;
-}
-
-/* JUDGE */
-.character.judge {
-  right: 120px;
-}
-
-/* SPEECH */
-.speech-bubble {
-  position: absolute;
-  bottom: 300px;
-  background: #000;
-  color: gold;
-  border: 1px solid gold;
-  padding: 10px 16px;
-  border-radius: 18px;
-  font-size: 13px;
-  max-width: 220px;
-  text-align: center;
-}
-
-.speech-bubble.judge {
-  font-weight: bold;
-}
-
-/* PLAYER PANEL */
-.player-panel {
-  flex: 0.3;
-  background: #000;
-  border-left: 1px solid #222;
   padding: 20px;
+  width: 360px;
+  color: gold;
+}
+
+/* ICON BAR */
+.icon-bar {
+  position: absolute;
+  top: 100px;
+  right: 40px;
   display: flex;
-  flex-direction: column;
-  color: white;
+  gap: 12px;
 }
 
-.player-header {
-  font-size: 18px;
-  margin-bottom: 14px;
-}
-
-.player-chat textarea {
-  width: 100%;
-  height: 140px;
-  background: #0e0e0e;
+.icon-bar button {
+  background: black;
   border: 1px solid gold;
-  color: white;
-  padding: 12px;
-  resize: none;
-}
-
-.player-chat button {
-  margin-top: 10px;
-  background: gold;
-  border: none;
-  padding: 10px;
-  font-weight: bold;
+  color: gold;
+  font-size: 18px;
+  width: 44px;
+  height: 44px;
   cursor: pointer;
 }
 
-/* LOADING */
-.case-loading {
-  height: 100vh;
-  background: #000;
+/* CHARACTERS */
+.court-characters {
+  position: absolute;
+  bottom: 160px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.character img {
+  height: 260px;
+}
+
+.speech {
+  background: black;
+  border: 1px solid gold;
   color: gold;
+  padding: 8px 14px;
+  border-radius: 12px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ANSWER BOX */
+.answer-box {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  background: rgba(0,0,0,0.85);
+  border: 1px solid gold;
+  padding: 14px;
+}
+
+.answer-box textarea {
+  width: 100%;
+  height: 90px;
+  background: black;
+  border: 1px solid #444;
+  color: white;
+  padding: 10px;
+}
+
+.answer-box button {
+  margin-top: 10px;
+  background: gold;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 999;
+}
+
+.modal-box {
+  width: 420px;
+  background: black;
+  border: 1px solid gold;
+  padding: 24px;
+  color: gold;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: gold;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-item {
+  background: #111;
+  border: 1px solid #333;
+  padding: 10px;
+  margin-bottom: 10px;
 }

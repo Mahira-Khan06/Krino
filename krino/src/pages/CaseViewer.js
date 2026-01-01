@@ -5,14 +5,7 @@ import "./CaseViewer.css";
 import lawyerImg from "../assets/characters/lawyer.png";
 import judgeImg from "../assets/characters/judge.png";
 import suspectImg from "../assets/characters/suspect.png";
-
 import bgImg from "../assets/courtroom_bg.jpg";
-
-// Evidence icons
-import docIcon from "../assets/characters/file.png";
-import camIcon from "../assets/characters/witness.png";
-import fileIcon from "../assets/characters/evidence.png";
-import clueIcon from "../assets/characters/clue.png";
 
 const API_BASE = "http://localhost:5000/api/cases";
 
@@ -24,18 +17,14 @@ export default function CaseViewer() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [judgeResponse, setJudgeResponse] = useState(null);
+  const [activeModal, setActiveModal] = useState(null);
 
   useEffect(() => {
     async function fetchCase() {
-      try {
-        const res = await fetch(`${API_BASE}/${id}`);
-        const data = await res.json();
-        setCaseData(data);
-      } catch (err) {
-        console.error("Failed to load case", err);
-      } finally {
-        setLoading(false);
-      }
+      const res = await fetch(`${API_BASE}/${id}`);
+      const data = await res.json();
+      setCaseData(data);
+      setLoading(false);
     }
     fetchCase();
   }, [id]);
@@ -44,98 +33,135 @@ export default function CaseViewer() {
     if (!answer.trim()) return;
     setSubmitting(true);
 
-    try {
-      const res = await fetch(`${API_BASE}/evaluate`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          caseId: caseData._id,
-          userAnswer: answer,
-        }),
-      });
+    const res = await fetch(`${API_BASE}/evaluate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ caseId: id, userAnswer: answer })
+    });
 
-      const data = await res.json();
-      setJudgeResponse(data);
-    } catch (err) {
-      console.error("Submission failed", err);
-    } finally {
-      setSubmitting(false);
-    }
+    const data = await res.json();
+    setJudgeResponse(data);
+    setSubmitting(false);
   };
 
-  if (loading) return <div className="case-loading">Loading case...</div>;
-  if (!caseData) return <p>Case not found.</p>;
+  if (loading) return <div className="case-loading">Loading...</div>;
+  if (!caseData) return <div>Case not found</div>;
 
   return (
-    <div className="courtroom-wrapper">
-      {/* LEFT COURTROOM */}
-      <div
-        className="courtroom-scene"
-        style={{ backgroundImage: `url(${bgImg})` }}
-      >
-        {/* CASE INFO */}
-        <div className="case-overlay">
-          <h2>{caseData.title}</h2>
-          <p>{caseData.description}</p>
-          <p className="case-facts">
-            <strong>Facts:</strong> {caseData.facts}
-          </p>
-        </div>
+    <div
+      className="case-viewer"
+      style={{ backgroundImage: `url(${bgImg})` }}
+    >
+      {/* CASE INFO */}
+      <div className="case-info-box">
+        <h2>{caseData.title}</h2>
+        <p>{caseData.description}</p>
+        <p><strong>Facts:</strong> {caseData.facts}</p>
+      </div>
 
-        {/* EVIDENCE ICONS */}
-        <div className="evidence-icons">
-          {[docIcon, camIcon, fileIcon, clueIcon].map((icon, i) => (
-            <img key={i} src={icon} alt="evidence" />
-          ))}
-        </div>
+      {/* ICON BAR */}
+      <div className="icon-bar">
+        <button onClick={() => setActiveModal("evidence")}>📄</button>
+        <button onClick={() => setActiveModal("suspects")}>👥</button>
+        <button onClick={() => setActiveModal("judge")}>⚖️</button>
+        <button onClick={() => setActiveModal("hint")}>💬</button>
+        <button onClick={() => setActiveModal("summary")}>📘</button>
+      </div>
 
-        {/* CHARACTERS */}
+      {/* CHARACTERS */}
+      <div className="court-characters">
         <div className="character lawyer">
           <img src={lawyerImg} alt="Lawyer" />
-          <div className="speech-bubble">
-            Your honour, the defence is ready to present its case.
+          <div className="speech">
+            Your honour, the defence is ready.
           </div>
         </div>
 
         <div className="character suspect">
           <img src={suspectImg} alt="Suspect" />
-          <div className="suspect-label">Suspect</div>
+          <span>Suspect</span>
         </div>
 
         <div className="character judge">
           <img src={judgeImg} alt="Judge" />
           {judgeResponse && (
-            <div className="speech-bubble judge">
-              {judgeResponse.verdict}
+            <div className="speech verdict">
+              <strong>{judgeResponse.verdict}</strong>
             </div>
           )}
         </div>
       </div>
 
-      {/* RIGHT PANEL */}
-      <div className="player-panel">
-        <div className="player-header">You</div>
+      {/* ANSWER BOX */}
+      {!judgeResponse && (
+        <div className="answer-box">
+          <textarea
+            placeholder="Type your argument here..."
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+          />
+          <button onClick={submitAnswer} disabled={submitting}>
+            {submitting ? "Submitting..." : "Present Argument"}
+          </button>
+        </div>
+      )}
 
-        {!judgeResponse && (
-          <div className="player-chat">
-            <textarea
-              placeholder="Type your argument here..."
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-            />
-            <button onClick={submitAnswer} disabled={submitting}>
-              {submitting ? "Submitting..." : "Present Argument"}
+      {/* MODAL */}
+      {activeModal && (
+        <div className="modal-overlay">
+          <div className="modal-box">
+            <button className="close-btn" onClick={() => setActiveModal(null)}>
+              ✖
             </button>
-          </div>
-        )}
 
-        {judgeResponse && (
-          <div className="judge-response">
-            <strong>Verdict:</strong> {judgeResponse.verdict}
-            <p>{judgeResponse.judgeComment}</p>
+            {activeModal === "evidence" && (
+              <>
+                <h3>Evidence</h3>
+                {caseData.evidence.map((e, i) => (
+                  <div key={i} className="modal-item">
+                    <strong>{e.type}</strong>
+                    <p>{e.summary}</p>
+                  </div>
+                ))}
+              </>
+            )}
+
+            {activeModal === "suspects" && (
+              <>
+                <h3>Suspects</h3>
+                {[1, 2, 3, 4].map(n => (
+                  <p key={n}>Suspect {n}: Under Investigation</p>
+                ))}
+              </>
+            )}
+
+            {activeModal === "judge" && (
+              <>
+                <h3>Judge Reasoning</h3>
+                {judgeResponse ? (
+                  <p>{judgeResponse.judgeComment}</p>
+                ) : (
+                  <p>No verdict yet.</p>
+                )}
+              </>
+            )}
+
+            {activeModal === "hint" && (
+              <>
+                <h3>AI Hint</h3>
+                <p>Focus on reasonable doubt and intent.</p>
+              </>
+            )}
+
+            {activeModal === "summary" && (
+              <>
+                <h3>Case Summary</h3>
+                <p>Issue → Rule → Application → Conclusion</p>
+              </>
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
