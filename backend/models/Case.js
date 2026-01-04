@@ -1,47 +1,43 @@
 import mongoose from "mongoose";
 
 const EvidenceSchema = new mongoose.Schema({
-  type: { type: String, required: true },
-  summary: { type: String, required: true },
-  content: { type: String }, // full detail (optional)
+  type: String,
+  summary: String,
+  detail: String
 }, { _id: false });
 
-const WitnessSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  role: { type: String },
-  personality: { type: String }, // for AI
-  statement: { type: String }, 
+const SuspectSchema = new mongoose.Schema({
+  name: String,
+  role: String,
+  personality: String,
+  notes: String
+}, { _id: false });
+
+const JudgeEvaluationSchema = new mongoose.Schema({
+  correctVerdict: String,
+  keyPoints: [String],
+  redFlags: [String],
+  reasoningHint: String,
+  modelAnswer: String
 }, { _id: false });
 
 const CaseSchema = new mongoose.Schema({
   title: { type: String, required: true },
-  domain: { type: String, required: true }, // "contracts", "criminal", etc
-  difficulty: { type: String, enum: ["easy", "medium", "hard"], required: true },
+  domain: { type: String, required: true },       // criminal
+  difficulty: { type: String, required: true },   // easy / medium / hard
 
-  description: { type: String, required: true },
-  facts: { type: String },
+  description: String,
+  facts: String,
 
   evidence: [EvidenceSchema],
-  witnesses: [WitnessSchema],
+  suspects: [SuspectSchema],
 
-  tags: [String],
+  judgeEvaluation: JudgeEvaluationSchema,
 
-  judgeEvaluation: {
-    keyPoints: {
-      type: [String], 
-      default: []
-    },
-    redFlags: {
-      type: [String],
-      default: []
-    },
-    modelAnswer: {
-      type: String 
-    }
-  },
-
-
-  createdAt: { type: Date, default: Date.now },
+  createdAt: {
+    type: Date,
+    default: Date.now
+  }
 });
 
 export default mongoose.model("Case", CaseSchema);
