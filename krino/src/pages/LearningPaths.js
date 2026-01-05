@@ -15,7 +15,6 @@ export default function LearningPaths() {
 
   return (
     <div className="lp-container">
-
       <h1 className="lp-title">Learning Paths & Legal Skill Hub</h1>
       <p className="lp-subtitle">
         Master legal reasoning, build your fundamentals, and practice real-world case skills.
@@ -23,10 +22,14 @@ export default function LearningPaths() {
 
       <div className="lp-grid">
 
-        {/* AI TOOLS */}
+        {/* =========================
+            AI TOOLS
+        ========================= */}
         <div className="lp-card">
           <h2>⚖️ AI Tools</h2>
-          <p>Strengthen your reasoning with advanced AI-powered legal tools.</p>
+          <p>
+            Strengthen your reasoning with advanced AI-powered legal tools.
+          </p>
 
           <ul className="lp-list">
             <li>• Forensic Legal Reasoner</li>
@@ -35,29 +38,43 @@ export default function LearningPaths() {
             <li>• Counterfactual Scenario Generator</li>
           </ul>
 
-          <Link to="/ai-tools" className="lp-btn">Open Tools</Link>
+          {/* MAIN AI HUB */}
+          <Link to="/ai" className="lp-btn">
+            Open Tools
+          </Link>
         </div>
 
-        {/* FLASHCARDS */}
+        {/* =========================
+            FLASHCARDS
+        ========================= */}
         <div className="lp-card">
           <h2>📚 Flashcards</h2>
-          <p>Quick legal flashcards for fast revision and concept mastery.</p>
+          <p>
+            Quick legal flashcards for fast revision and concept mastery.
+          </p>
 
           <ul className="lp-list">
             <li>• IRAC Basics</li>
-            <li>• Contract Law</li>
             <li>• Criminal Law</li>
             <li>• Evidence Law</li>
+            <li>• Contract Law</li>
             <li>• Torts</li>
           </ul>
 
-          <Link to="/flashcards" className="lp-btn">Start Flashcards</Link>
+          {/* SAFE PLACEHOLDER ROUTE */}
+          <Link to="/flashcards" className="lp-btn">
+            Start Flashcards
+          </Link>
         </div>
 
-        {/* CASE BRIEFS */}
+        {/* =========================
+            CASE BRIEFS
+        ========================= */}
         <div className="lp-card">
           <h2>📄 Case Briefs</h2>
-          <p>Read simplified case briefs with Issue–Rule–Application–Conclusion.</p>
+          <p>
+            Read simplified case briefs using the IRAC framework.
+          </p>
 
           <ul className="lp-list">
             <li>• Real Judgments Simplified</li>
@@ -65,16 +82,23 @@ export default function LearningPaths() {
             <li>• Legal Principles Highlighted</li>
           </ul>
 
-          <Link to="/case-briefs" className="lp-btn">View Briefs</Link>
+          {/* CAN POINT TO FUTURE PAGE */}
+          <Link to="/case-briefs" className="lp-btn">
+            View Briefs
+          </Link>
         </div>
 
       </div>
 
+      {/* =========================
+          COMING SOON
+      ========================= */}
       <div className="lp-footer">
-        <h3>New modules coming soon:</h3>
-        <p>Instructor Track • Courtroom Simulations • Legal Writing Drills</p>
+        <h3>Coming Soon</h3>
+        <p>
+          Instructor Track • Courtroom Simulations • Legal Writing Drills
+        </p>
       </div>
-
     </div>
   );
 }
