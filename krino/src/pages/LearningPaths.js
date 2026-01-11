@@ -22,9 +22,7 @@ export default function LearningPaths() {
 
       <div className="lp-grid">
 
-        {/* =========================
-            AI TOOLS
-        ========================= */}
+
         <div className="lp-card">
           <h2>⚖️ AI Tools</h2>
           <p>
@@ -43,9 +41,6 @@ export default function LearningPaths() {
           </Link>
         </div>
 
-        {/* =========================
-            FLASHCARDS
-        ========================= */}
         <div className="lp-card">
           <h2>⚖️ Flashcards</h2>
           <p>
@@ -65,9 +60,6 @@ export default function LearningPaths() {
           </Link>
         </div>
 
-        {/* =========================
-            CASE BRIEFS
-        ========================= */}
         <div className="lp-card">
           <h2>⚖️ Case Briefs</h2>
           <p>
