@@ -38,7 +38,6 @@ export default function LearningPaths() {
             <li>• Counterfactual Scenario Generator</li>
           </ul>
 
-          {/* MAIN AI HUB */}
           <Link to="/ai" className="lp-btn">
             Open Tools
           </Link>
@@ -48,9 +47,10 @@ export default function LearningPaths() {
             FLASHCARDS
         ========================= */}
         <div className="lp-card">
-          <Link to="/law-flashcards/ipc" className="lp-btn">
-            Indian Law Flashcards
-          </Link>
+          <h2>⚖️ Flashcards</h2>
+          <p>
+            Quick legal flashcards for fast revision and concept mastery.
+          </p>
 
           <ul className="lp-list">
             <li>• IRAC Basics</li>
@@ -60,9 +60,8 @@ export default function LearningPaths() {
             <li>• Torts</li>
           </ul>
 
-          {/* SAFE PLACEHOLDER ROUTE */}
-          <Link to="/flashcards" className="lp-btn">
-            Start Flashcards
+          <Link to="/law-flashcards/ipc" className="lp-btn">
+            Indian Law Flashcards
           </Link>
         </div>
 
@@ -70,7 +69,7 @@ export default function LearningPaths() {
             CASE BRIEFS
         ========================= */}
         <div className="lp-card">
-          <h2>📄 Case Briefs</h2>
+          <h2>⚖️ Case Briefs</h2>
           <p>
             Read simplified case briefs using the IRAC framework.
           </p>
@@ -81,7 +80,6 @@ export default function LearningPaths() {
             <li>• Legal Principles Highlighted</li>
           </ul>
 
-          {/* CAN POINT TO FUTURE PAGE */}
           <Link to="/case-briefs" className="lp-btn">
             View Briefs
           </Link>
