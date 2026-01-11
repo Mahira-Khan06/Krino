@@ -19,9 +19,6 @@ export default function CaseViewer() {
   const [judgeResponse, setJudgeResponse] = useState(null);
   const [activeModal, setActiveModal] = useState(null);
 
-  /* =========================
-     FETCH CASE
-  ========================= */
   useEffect(() => {
     async function fetchCase() {
       try {

@@ -3,7 +3,6 @@ import UserAnalytics from "../models/UserAnalytics.js";
 
 const router = express.Router();
 
-// GET analytics for one user
 router.get("/:userId", async (req, res) => {
   try {
     const data = await UserAnalytics.findOne({ userId: req.params.userId });
