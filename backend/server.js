@@ -9,6 +9,7 @@ import aiRoutes from "./routes/aiRoutes.js";
 import aiEvidenceRoutes from "./routes/aiEvidenceRoutes.js";
 import aiCaseBriefRoutes from "./routes/aiCaseBrief.js";
 import progressRoutes from "./routes/progressRoutes.js";
+import lawCardRoutes from "./routes/lawCardRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -22,6 +23,7 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/ai", aiEvidenceRoutes);
 app.use("/api/ai", aiCaseBriefRoutes);
 app.use("/api/progress", progressRoutes);
+app.use("/api/law-cards", lawCardRoutes);
 
 
 // MONGODB CONNECTION
