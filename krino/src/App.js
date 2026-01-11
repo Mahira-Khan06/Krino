@@ -26,6 +26,8 @@ import Counterfactual from "./features/ai/Counterfactual";
 import Summarizer from "./features/ai/Summarizer";
 import Timeline from "./features/ai/Timeline";
 
+import LawFlashcards from "./pages/LawFlashcards";
+
 function App() {
   return (
     <Router>
@@ -59,6 +61,7 @@ function App() {
         <Route path="/instructor" element={<Instructor />} />
 
         {/* AI TOOL SUITE */}
+        <Route path="/law-flashcards/:category?" element={<LawFlashcards />} />
         <Route path="/ai" element={<AIHub />} />
         <Route path="/ai/forensic" element={<Forensic />} />
         <Route path="/ai/counterfactual" element={<Counterfactual />} />

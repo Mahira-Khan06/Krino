@@ -48,10 +48,9 @@ export default function LearningPaths() {
             FLASHCARDS
         ========================= */}
         <div className="lp-card">
-          <h2>📚 Flashcards</h2>
-          <p>
-            Quick legal flashcards for fast revision and concept mastery.
-          </p>
+          <Link to="/law-flashcards/ipc" className="lp-btn">
+            Indian Law Flashcards
+          </Link>
 
           <ul className="lp-list">
             <li>• IRAC Basics</li>
