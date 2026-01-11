@@ -1,33 +1,146 @@
+/* =========================================
+   FORENSIC REASONER – KRINO
+========================================= */
+
 .forensic-container {
-  padding: 40px;
-  color: white;
+  min-height: 100vh;
+  padding: 140px 80px 80px;
+  background: radial-gradient(circle at top, #111 0%, #000 70%);
+  color: #f5f5f5;
+  font-family: "Inter", sans-serif;
 }
+
+/* ---------------------------
+   HEADER
+--------------------------- */
+
+.forensic-header h1 {
+  font-size: 40px;
+  color: #f2c94c;
+  margin-bottom: 10px;
+}
+
+.forensic-header p {
+  font-size: 17px;
+  opacity: 0.85;
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+/* ---------------------------
+   THEORY
+--------------------------- */
+
+.forensic-theory {
+  margin-top: 50px;
+  background: #0d0d0d;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+.forensic-theory h2 {
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.forensic-theory ul {
+  padding-left: 20px;
+}
+
+.forensic-theory li {
+  margin-bottom: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ---------------------------
+   INPUT
+--------------------------- */
 
 .forensic-input {
+  margin-top: 50px;
+}
+
+.forensic-input h3 {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.forensic-input textarea {
   width: 100%;
-  height: 180px;
-  background: #111;
+  min-height: 140px;
+  background: #000;
   border: 1px solid #333;
-  border-radius: 8px;
-  margin-top: 20px;
-  padding: 15px;
-  color: white;
-}
-
-.forensic-btn {
-  margin-top: 20px;
-  padding: 12px 25px;
-  background: gold;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.forensic-output {
-  margin-top: 35px;
-  padding: 20px;
-  background: #0c0c0c;
-  border: 1px solid #444;
   border-radius: 10px;
+  padding: 14px;
+  color: #fff;
+  font-size: 15px;
+  margin-bottom: 14px;
+  resize: vertical;
+}
+
+.forensic-input button {
+  background: #f2c94c;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forensic-input button:hover {
+  opacity: 0.9;
+}
+
+/* ---------------------------
+   RESULT
+--------------------------- */
+
+.forensic-result {
+  margin-top: 60px;
+}
+
+.forensic-result h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.analysis-box {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.analysis-box strong {
+  display: block;
+  color: #f2c94c;
+  margin-bottom: 6px;
+}
+
+.analysis-insight {
+  margin-top: 20px;
+  background: rgba(242, 201, 76, 0.1);
+  border-left: 4px solid #f2c94c;
+  padding: 16px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* ---------------------------
+   RESPONSIVE
+--------------------------- */
+
+@media (max-width: 768px) {
+  .forensic-container {
+    padding: 120px 24px 60px;
+  }
+
+  .forensic-header h1 {
+    font-size: 32px;
+  }
 }
