@@ -1,6 +1,3 @@
-/* =========================================
-   COUNTERFACTUAL GENERATOR – KRINO
-========================================= */
 
 .counter-container {
   min-height: 100vh;
@@ -10,9 +7,6 @@
   font-family: "Inter", sans-serif;
 }
 
-/* ---------------------------
-   HEADER
---------------------------- */
 
 .counter-header h1 {
   font-size: 40px;
@@ -26,10 +20,6 @@
   max-width: 760px;
   line-height: 1.6;
 }
-
-/* ---------------------------
-   THEORY
---------------------------- */
 
 .counter-theory {
   margin-top: 50px;
@@ -52,10 +42,6 @@
   margin-bottom: 12px;
   opacity: 0.9;
 }
-
-/* ---------------------------
-   EXAMPLES
---------------------------- */
 
 .counter-examples {
   margin-top: 50px;
@@ -91,10 +77,6 @@
   font-weight: 500;
 }
 
-/* ---------------------------
-   INPUT
---------------------------- */
-
 .counter-input {
   margin-top: 50px;
 }
@@ -129,10 +111,6 @@
 .counter-input button:hover {
   opacity: 0.9;
 }
-
-/* ---------------------------
-   RESULT
---------------------------- */
 
 .counter-result {
   margin-top: 60px;
