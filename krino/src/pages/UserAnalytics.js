@@ -4,54 +4,49 @@ import { Radar, Line, Bar } from "react-chartjs-2";
 import {
   Chart as ChartJS,
   RadialLinearScale,
-  LineElement,
   PointElement,
+  LineElement,
   Tooltip,
   Legend,
   CategoryScale,
   LinearScale,
-  BarElement,
-  Filler
+  BarElement
 } from "chart.js";
 
 import "./UserAnalytics.css";
 
-/* ✅ REQUIRED REGISTRATION (THIS FIXES THE CRASH) */
 ChartJS.register(
   RadialLinearScale,
   PointElement,
   LineElement,
-  BarElement,
-  CategoryScale,
-  LinearScale,
   Tooltip,
   Legend,
-  Filler
+  CategoryScale,
+  LinearScale,
+  BarElement
 );
 
 export default function UserAnalytics() {
   const [authChecked, setAuthChecked] = useState(false);
   const [allowed, setAllowed] = useState(false);
 
-  /* ---------------------------
-     AUTH CHECK
-  --------------------------- */
+
   useEffect(() => {
     const token = localStorage.getItem("tt_token");
 
     if (token) {
       setAllowed(true);
-      setAuthChecked(true);
     } else {
       setAllowed(false);
-      setAuthChecked(true);
       window.location.href = "/login";
     }
+
+    setAuthChecked(true);
   }, []);
 
   if (!authChecked) {
     return (
-      <div style={{ color: "white", padding: "40px", textAlign: "center" }}>
+      <div className="analytics-loading">
         Checking access…
       </div>
     );
@@ -59,9 +54,6 @@ export default function UserAnalytics() {
 
   if (!allowed) return null;
 
-  /* ---------------------------
-     DATA
-  --------------------------- */
 
   const skillLabels = [
     "Legal Reasoning",
@@ -72,39 +64,33 @@ export default function UserAnalytics() {
     "Ethical Compliance"
   ];
 
+  const skillScores = [62, 70, 54, 66, 49, 88];
+
   const radarData = {
     labels: skillLabels,
     datasets: [
       {
-        label: "Your Current Skill Level",
-        data: [62, 70, 54, 66, 49, 88],
-        backgroundColor: "rgba(245, 196, 81, 0.2)",
-        borderColor: "#f5c451",
-        pointBackgroundColor: "#f5c451",
+        label: "Current Skill Level",
+        data: skillScores,
         borderWidth: 2,
-        fill: true
+        backgroundColor: "rgba(255, 215, 0, 0.2)",
+        borderColor: "gold",
+        pointBackgroundColor: "gold"
       }
     ]
   };
 
   const radarOptions = {
-    responsive: true,
     scales: {
       r: {
-        angleLines: { color: "#333" },
-        grid: { color: "#222" },
-        pointLabels: {
-          color: "#ddd",
-          font: { size: 12 }
-        },
-        ticks: {
-          backdropColor: "transparent",
-          color: "#aaa"
-        }
+        angleLines: { color: "#444" },
+        grid: { color: "#333" },
+        pointLabels: { color: "#fff" },
+        ticks: { display: false }
       }
     },
     plugins: {
-      legend: { labels: { color: "#fff" } }
+      legend: { display: false }
     }
   };
 
@@ -112,24 +98,23 @@ export default function UserAnalytics() {
     labels: ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5"],
     datasets: [
       {
-        label: "Performance Score",
+        label: "Performance Growth",
         data: [61, 64, 72, 75, 80],
-        borderColor: "#f5c451",
-        backgroundColor: "rgba(245, 196, 81, 0.15)",
-        tension: 0.4,
-        fill: true
+        borderWidth: 2,
+        borderColor: "gold",
+        backgroundColor: "rgba(255, 215, 0, 0.2)",
+        tension: 0.4
       }
     ]
   };
 
   const lineOptions = {
-    responsive: true,
+    plugins: {
+      legend: { display: false }
+    },
     scales: {
       x: { ticks: { color: "#ccc" }, grid: { color: "#222" } },
       y: { ticks: { color: "#ccc" }, grid: { color: "#222" } }
-    },
-    plugins: {
-      legend: { labels: { color: "#fff" } }
     }
   };
 
@@ -137,15 +122,15 @@ export default function UserAnalytics() {
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     datasets: [
       {
-        label: "Cases Solved",
+        label: "Cases Practiced",
         data: [0, 2, 3, 1, 0, 4, 2],
         backgroundColor: [
-          "#2a2a2a",
+          "#1a1a1a",
           "#665191",
-          "#2f4b7c",
+          "#665191",
           "#a05195",
-          "#2a2a2a",
-          "#003f5c",
+          "#1a1a1a",
+          "#d45087",
           "#665191"
         ]
       }
@@ -153,65 +138,72 @@ export default function UserAnalytics() {
   };
 
   const barOptions = {
-    responsive: true,
+    plugins: {
+      legend: { display: false }
+    },
     scales: {
       x: { ticks: { color: "#ccc" }, grid: { color: "#222" } },
       y: { ticks: { color: "#ccc" }, grid: { color: "#222" } }
-    },
-    plugins: {
-      legend: { labels: { color: "#fff" } }
     }
   };
 
-  const predictedScore = Math.floor(
-    (62 + 70 + 54 + 66 + 49 + 88) / 6 + 10
+
+  const predictedScore = Math.min(
+    100,
+    Math.floor(skillScores.reduce((a, b) => a + b, 0) / skillScores.length + 10)
   );
 
   const skillTier =
-    predictedScore > 85
-      ? "Pro Level"
-      : predictedScore > 65
+    predictedScore >= 85
+      ? "Pro Level Advocate"
+      : predictedScore >= 65
       ? "Intermediate Practitioner"
-      : "Beginner Analyst";
+      : "Beginner Legal Analyst";
 
-  /* ---------------------------
-     UI
-  --------------------------- */
 
   return (
     <div className="analytics-container">
       <h1 className="page-title">Personal Progress Dashboard</h1>
       <p className="subtitle">
-        AI-driven learning analytics & progress tracking.
+        AI-driven learning analytics & skill diagnostics
       </p>
 
+      {/* SCORE */}
       <div className="score-box">
         <h2>
-          AI Predicted Competency Score:{" "}
+          Predicted Competency Score:{" "}
           <span className="highlight">{predictedScore}%</span>
         </h2>
         <p className="tier">{skillTier}</p>
       </div>
 
+      {/* RADAR */}
       <section className="chart-box">
-        <h2>Skill Breakdown</h2>
-        <Radar data={radarData} options={radarOptions} />
+        <h3>Skill Breakdown</h3>
+        <div className="chart-wrapper">
+          <Radar data={radarData} options={radarOptions} />
+        </div>
       </section>
 
+      {/* LINE */}
       <section className="chart-box">
-        <h2>Growth Over Time</h2>
-        <Line data={lineData} options={lineOptions} />
+        <h3>Growth Over Time</h3>
+        <div className="chart-wrapper">
+          <Line data={lineData} options={lineOptions} />
+        </div>
       </section>
 
+      {/* BAR */}
       <section className="chart-box">
-        <h2>Case Activity Heatmap</h2>
-        <Bar data={heatmapData} options={barOptions} />
+        <h3>Weekly Practice Heatmap</h3>
+        <div className="chart-wrapper">
+          <Bar data={heatmapData} options={barOptions} />
+        </div>
       </section>
 
-      <section className="ai-info">
-        ⚠️ Backend metrics, real-case insights & ML scoring will activate after
-        integration.
-      </section>
+      <div className="ai-info">
+        ⚠️ Real-time analytics will activate once backend tracking is connected.
+      </div>
     </div>
   );
 }
