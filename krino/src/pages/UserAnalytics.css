@@ -1,6 +1,3 @@
-/* ============================
-   USER ANALYTICS – KRINO
-============================ */
 
 .analytics-container {
   min-height: 100vh;
@@ -10,9 +7,6 @@
   font-family: "Inter", "Segoe UI", sans-serif;
 }
 
-/* ----------------------------
-   HEADER
----------------------------- */
 
 .page-title {
   text-align: center;
@@ -29,10 +23,6 @@
   opacity: 0.85;
   margin-bottom: 50px;
 }
-
-/* ----------------------------
-   SCORE CARD
----------------------------- */
 
 .score-box {
   max-width: 900px;
@@ -64,10 +54,6 @@
   margin-top: 6px;
 }
 
-/* ----------------------------
-   CHART SECTIONS
----------------------------- */
-
 .chart-box {
   max-width: 900px;
   margin: 0 auto 70px;
@@ -92,10 +78,6 @@
   max-height: 420px;
 }
 
-/* ----------------------------
-   INFO / DISCLAIMER
----------------------------- */
-
 .ai-info {
   max-width: 900px;
   margin: 0 auto;
@@ -107,10 +89,6 @@
   color: #cfcfcf;
   opacity: 0.85;
 }
-
-/* ----------------------------
-   RESPONSIVE
----------------------------- */
 
 @media (max-width: 900px) {
   .analytics-container {
