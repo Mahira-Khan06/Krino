@@ -1,92 +1,96 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
-import { Link, useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const [authChecked, setAuthChecked] = useState(false);
 
+  // 🔐 Protect route
   useEffect(() => {
     const token = localStorage.getItem("tt_token");
-
-    if (!token) {
-      navigate("/login");
-    } else {
-      setAuthChecked(true);
-    }
+    if (!token) navigate("/login");
   }, [navigate]);
 
-  // Prevent flashing UI before redirect check
-  if (!authChecked) {
-    return (
-      <div style={{ color: "white", padding: "40px", textAlign: "center" }}>
-        Checking authentication...
-      </div>
-    );
-  }
-
-  const recentCases = [
-    { title: "The Missing Heirloom", difficulty: "Easy", status: "Completed" },
-    { title: "Cyber Vault Breach", difficulty: "Medium", status: "In Progress" },
-    { title: "Museum Art Theft", difficulty: "Hard", status: "Locked" }
-  ];
+  // ⚠️ TEMP DATA (replace later with backend)
+  const stats = {
+    casesAttempted: 6,
+    acceptedVerdicts: 3,
+    flashcardsOpened: 42,
+    actsLearned: 12,
+    aiToolsUsed: 5
+  };
 
   return (
     <div className="dashboard-container">
-
-      {/* Greeting */}
-      <h1 className="dash-title">Welcome Back, Detective</h1>
-      <p className="dash-subtitle">Your investigation hub awaits.</p>
-
-      {/* Quick Actions */}
-      <div className="quick-actions">
-        <Link className="action-card" to="/cases">
-          <h3>Solve a New Case</h3>
-          <p>Pick your difficulty and begin the investigation.</p>
-        </Link>
-
-        <Link className="action-card" to="/continue">
-          <h3>Continue Investigation</h3>
-          <p>Resume where you left off.</p>
-        </Link>
-
-        <Link className="action-card" to="/ai-detective">
-          <h3>AI Detective</h3>
-          <p>Ask questions, analyze evidence, get hints.</p>
-        </Link>
+      {/* HEADER */}
+      <div className="dashboard-header">
+        <h1>Welcome back</h1>
+        <p>Your legal learning overview</p>
       </div>
 
-      {/* Stats */}
-      <h2 className="section-title">Your Detective Stats</h2>
+      {/* STATS GRID */}
+      <div className="dashboard-stats">
+        <div className="stat-card">
+          <h3>{stats.casesAttempted}</h3>
+          <p>Cases Attempted</p>
+        </div>
 
-      <div className="stats-grid">
-        <div className="stat-box">
-          <h3>12</h3>
-          <p>Cases Solved</p>
+        <div className="stat-card">
+          <h3>{stats.acceptedVerdicts}</h3>
+          <p>Verdicts Accepted</p>
         </div>
-        <div className="stat-box">
-          <h3>78%</h3>
-          <p>Accuracy</p>
+
+        <div className="stat-card">
+          <h3>{stats.flashcardsOpened}</h3>
+          <p>Flashcards Viewed</p>
         </div>
-        <div className="stat-box">
-          <h3>5 Days</h3>
-          <p>Streak</p>
+
+        <div className="stat-card">
+          <h3>{stats.actsLearned}</h3>
+          <p>Acts / Laws Learned</p>
+        </div>
+
+        <div className="stat-card">
+          <h3>{stats.aiToolsUsed}</h3>
+          <p>AI Tools Used</p>
         </div>
       </div>
 
-      {/* Recent Cases */}
-      <h2 className="section-title">Recent Cases</h2>
+      {/* ACTIONS */}
+      <div className="dashboard-actions">
+        <div className="action-card">
+          <h2>Review Knowledge</h2>
+          <p>Revisit flashcards and legal principles you’ve studied.</p>
+          <button onClick={() => navigate("/flashcards")}>
+            Review Flashcards
+          </button>
+        </div>
 
-      <div className="recent-cases">
-        {recentCases.map((c, i) => (
-          <div key={i} className="case-item">
-            <h3>{c.title}</h3>
-            <p>Difficulty: <span className="tag">{c.difficulty}</span></p>
-            <p>Status: <span className="tag">{c.status}</span></p>
-          </div>
-        ))}
+        <div className="action-card">
+          <h2> Test Yourself</h2>
+          <p>Apply concepts through cases and legal reasoning tools.</p>
+          <button onClick={() => navigate("/cases/criminal")}>
+            Practice Cases
+          </button>
+        </div>
+
+        <div className="action-card">
+          <h2> Sharpen Skills</h2>
+          <p>Use AI-powered tools to improve reasoning.</p>
+          <button onClick={() => navigate("/ai")}>
+            Open AI Tools
+          </button>
+        </div>
       </div>
 
+      {/* INSIGHT */}
+      <div className="dashboard-insight">
+        <h3>Legal Insight</h3>
+        <p>
+          Strong arguments focus on <strong>consistency, intent, and
+          evidentiary gaps</strong> — not emotion.
+        </p>
+      </div>
     </div>
   );
 }
