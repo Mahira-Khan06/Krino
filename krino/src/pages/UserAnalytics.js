@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Radar,
-  Line,
-  Bar
-} from "react-chartjs-2";
+import { Radar, Line, Bar } from "react-chartjs-2";
 
 import {
   Chart as ChartJS,
@@ -14,27 +10,32 @@ import {
   Legend,
   CategoryScale,
   LinearScale,
-  BarElement
+  BarElement,
+  Filler
 } from "chart.js";
 
 import "./UserAnalytics.css";
 
+/* ✅ REQUIRED REGISTRATION (THIS FIXES THE CRASH) */
 ChartJS.register(
   RadialLinearScale,
   PointElement,
   LineElement,
-  Tooltip,
-  Legend,
+  BarElement,
   CategoryScale,
   LinearScale,
-  BarElement
+  Tooltip,
+  Legend,
+  Filler
 );
 
 export default function UserAnalytics() {
-
   const [authChecked, setAuthChecked] = useState(false);
   const [allowed, setAllowed] = useState(false);
 
+  /* ---------------------------
+     AUTH CHECK
+  --------------------------- */
   useEffect(() => {
     const token = localStorage.getItem("tt_token");
 
@@ -48,7 +49,6 @@ export default function UserAnalytics() {
     }
   }, []);
 
-
   if (!authChecked) {
     return (
       <div style={{ color: "white", padding: "40px", textAlign: "center" }}>
@@ -59,6 +59,9 @@ export default function UserAnalytics() {
 
   if (!allowed) return null;
 
+  /* ---------------------------
+     DATA
+  --------------------------- */
 
   const skillLabels = [
     "Legal Reasoning",
@@ -75,11 +78,35 @@ export default function UserAnalytics() {
       {
         label: "Your Current Skill Level",
         data: [62, 70, 54, 66, 49, 88],
-        borderWidth: 2
+        backgroundColor: "rgba(245, 196, 81, 0.2)",
+        borderColor: "#f5c451",
+        pointBackgroundColor: "#f5c451",
+        borderWidth: 2,
+        fill: true
       }
     ]
   };
 
+  const radarOptions = {
+    responsive: true,
+    scales: {
+      r: {
+        angleLines: { color: "#333" },
+        grid: { color: "#222" },
+        pointLabels: {
+          color: "#ddd",
+          font: { size: 12 }
+        },
+        ticks: {
+          backdropColor: "transparent",
+          color: "#aaa"
+        }
+      }
+    },
+    plugins: {
+      legend: { labels: { color: "#fff" } }
+    }
+  };
 
   const lineData = {
     labels: ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5"],
@@ -87,10 +114,23 @@ export default function UserAnalytics() {
       {
         label: "Performance Score",
         data: [61, 64, 72, 75, 80],
-        borderWidth: 2,
-        tension: 0.4
+        borderColor: "#f5c451",
+        backgroundColor: "rgba(245, 196, 81, 0.15)",
+        tension: 0.4,
+        fill: true
       }
     ]
+  };
+
+  const lineOptions = {
+    responsive: true,
+    scales: {
+      x: { ticks: { color: "#ccc" }, grid: { color: "#222" } },
+      y: { ticks: { color: "#ccc" }, grid: { color: "#222" } }
+    },
+    plugins: {
+      legend: { labels: { color: "#fff" } }
+    }
   };
 
   const heatmapData = {
@@ -99,60 +139,78 @@ export default function UserAnalytics() {
       {
         label: "Cases Solved",
         data: [0, 2, 3, 1, 0, 4, 2],
-        backgroundColor: (context) => {
-          const value = context.raw;
-          if (value >= 4) return "#003f5c";
-          if (value >= 3) return "#2f4b7c";
-          if (value >= 2) return "#665191";
-          if (value >= 1) return "#a05195";
-          return "#d45087";
-        }
+        backgroundColor: [
+          "#2a2a2a",
+          "#665191",
+          "#2f4b7c",
+          "#a05195",
+          "#2a2a2a",
+          "#003f5c",
+          "#665191"
+        ]
       }
     ]
   };
 
+  const barOptions = {
+    responsive: true,
+    scales: {
+      x: { ticks: { color: "#ccc" }, grid: { color: "#222" } },
+      y: { ticks: { color: "#ccc" }, grid: { color: "#222" } }
+    },
+    plugins: {
+      legend: { labels: { color: "#fff" } }
+    }
+  };
 
   const predictedScore = Math.floor(
     (62 + 70 + 54 + 66 + 49 + 88) / 6 + 10
   );
 
-  const skillTier = predictedScore > 85
-    ? "Pro Level"
-    : predictedScore > 65
+  const skillTier =
+    predictedScore > 85
+      ? "Pro Level"
+      : predictedScore > 65
       ? "Intermediate Practitioner"
       : "Beginner Analyst";
 
+  /* ---------------------------
+     UI
+  --------------------------- */
+
   return (
     <div className="analytics-container">
-      <h1 className="page-title"> Personal Progress Dashboard</h1>
-      <p className="subtitle">AI-driven learning analytics & progress tracking.</p>
+      <h1 className="page-title">Personal Progress Dashboard</h1>
+      <p className="subtitle">
+        AI-driven learning analytics & progress tracking.
+      </p>
 
-      {/* SCORE CARD */}
       <div className="score-box">
-        <h2>AI Predicted Competency Score: <span className="highlight">{predictedScore}%</span></h2>
+        <h2>
+          AI Predicted Competency Score:{" "}
+          <span className="highlight">{predictedScore}%</span>
+        </h2>
         <p className="tier">{skillTier}</p>
       </div>
 
-      {/* RADAR */}
       <section className="chart-box">
-        <h2> Skill Breakdown</h2>
-        <Radar data={radarData} />
+        <h2>Skill Breakdown</h2>
+        <Radar data={radarData} options={radarOptions} />
       </section>
 
-      {/* LINE */}
       <section className="chart-box">
-        <h2> Growth Over Time</h2>
-        <Line data={lineData} />
+        <h2>Growth Over Time</h2>
+        <Line data={lineData} options={lineOptions} />
       </section>
 
-      {/* HEATMAP */}
       <section className="chart-box">
-        <h2> Case Activity Heatmap</h2>
-        <Bar data={heatmapData} />
+        <h2>Case Activity Heatmap</h2>
+        <Bar data={heatmapData} options={barOptions} />
       </section>
 
       <section className="ai-info">
-        ⚠️ Backend metrics, real-case insights & ML scoring will activate after integration.
+        ⚠️ Backend metrics, real-case insights & ML scoring will activate after
+        integration.
       </section>
     </div>
   );
