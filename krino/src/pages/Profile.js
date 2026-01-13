@@ -4,39 +4,61 @@ import "./Profile.css";
 
 export default function Profile() {
   const navigate = useNavigate();
+
   const [authChecked, setAuthChecked] = useState(false);
   const [user, setUser] = useState(null);
 
+  /* =========================
+     AUTH + USER LOAD
+  ========================= */
   useEffect(() => {
     const token = localStorage.getItem("tt_token");
-    const userData = localStorage.getItem("tt_user");
+    const rawUser = localStorage.getItem("tt_user");
 
-    if (!token || !userData) {
+    if (!token || !rawUser) {
       navigate("/login");
-    } else {
-      setUser(JSON.parse(userData));
-      setAuthChecked(true);
+      return;
     }
+
+    try {
+      const parsedUser = JSON.parse(rawUser);
+      setUser(parsedUser);
+    } catch (err) {
+      console.error("Invalid user data in storage");
+      localStorage.removeItem("tt_user");
+      navigate("/login");
+      return;
+    }
+
+    setAuthChecked(true);
   }, [navigate]);
 
   if (!authChecked) {
     return (
-      <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
-        Checking authentication...
-      </h2>
+      <div className="profile-loading">
+        Checking authentication…
+      </div>
     );
   }
 
   if (!user) {
     return (
-      <h2 style={{ color: "white", padding: "40px", textAlign: "center" }}>
-        Loading profile...
-      </h2>
+      <div className="profile-loading">
+        Loading profile…
+      </div>
     );
   }
 
+  /* =========================
+     DERIVED DATA
+  ========================= */
+
   const initials = user.name
-    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase()
+    ? user.name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
     : "U";
 
   const joinDate = new Date(
@@ -53,22 +75,30 @@ export default function Profile() {
     navigate("/login");
   };
 
+  /* =========================
+     UI
+  ========================= */
+
   return (
     <div className="profile-page">
       <h1 className="profile-title">Your Profile</h1>
 
       <div className="profile-wrapper">
-
-        {/* LEFT PROFILE CARD */}
+        {/* LEFT CARD */}
         <div className="profile-card">
           <div className="profile-avatar">{initials}</div>
 
-          <h2 className="profile-name">{user.name}</h2>
-          <p className="profile-email">{user.email}</p>
+          <h2 className="profile-name">{user.name || "User"}</h2>
+          <p className="profile-email">{user.email || "—"}</p>
 
           <div className="profile-meta">
-            <p><strong>Role:</strong> {user.role || "Student"}</p>
-            <p><strong>Joined:</strong> {joinDate}</p>
+            <p>
+              <strong>Role:</strong>{" "}
+              {user.role ? user.role : "Law Student"}
+            </p>
+            <p>
+              <strong>Joined:</strong> {joinDate}
+            </p>
           </div>
 
           <button className="logout-btn" onClick={handleLogout}>
@@ -76,29 +106,29 @@ export default function Profile() {
           </button>
         </div>
 
-        {/* RIGHT STATS (Fake for now) */}
-        <div className="profile-stats">
-          <h2 className="section-header">Summary</h2>
+        {/* RIGHT INFO */}
+        <div className="profile-info">
+          <h2 className="section-header">Learning Summary</h2>
 
           <div className="stats-grid">
             <div className="stat-box">
-              <h3>Cases Completed</h3>
-              <p className="stat-number">14</p>
+              <h3>Cases Attempted</h3>
+              <p className="stat-number">—</p>
             </div>
 
             <div className="stat-box">
-              <h3>Avg IRAC Score</h3>
-              <p className="stat-number">82%</p>
+              <h3>Flashcards Opened</h3>
+              <p className="stat-number">—</p>
             </div>
 
             <div className="stat-box">
-              <h3>Best Domain</h3>
-              <p className="stat-number">Contract Law</p>
+              <h3>Acts Studied</h3>
+              <p className="stat-number">—</p>
             </div>
 
             <div className="stat-box">
-              <h3>Rank</h3>
-              <p className="stat-number">Top 12%</p>
+              <h3>Primary Focus</h3>
+              <p className="stat-number">Criminal Law</p>
             </div>
           </div>
 
@@ -106,21 +136,20 @@ export default function Profile() {
 
           <div className="activity-list">
             <div className="activity-item">
-              <span>📄 Completed case:</span>
-              <p>Contract Breach – Vendor vs Client</p>
+              <span>⚖️ Practiced reasoning</span>
+              <p>Evidence Timeline Builder</p>
             </div>
 
             <div className="activity-item">
-              <span>📊 Score improved:</span>
-              <p>IRAC Analysis +5%</p>
+              <span>📚 Studied law</span>
+              <p>IPC – General Exceptions</p>
             </div>
 
             <div className="activity-item">
-              <span>⚖️ Practiced domain:</span>
-              <p>Civil Litigation — Evidence Handling</p>
+              <span>🧠 Used AI tool</span>
+              <p>Counterfactual Generator</p>
             </div>
           </div>
-
         </div>
       </div>
     </div>
