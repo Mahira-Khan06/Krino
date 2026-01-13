@@ -6,29 +6,17 @@
   font-family: "Inter", sans-serif;
 }
 
-/* ----------------------------
-   TITLE
----------------------------- */
-
 .profile-title {
   font-size: 42px;
   color: #f5c451;
   margin-bottom: 50px;
 }
 
-/* ----------------------------
-   LAYOUT
----------------------------- */
-
 .profile-wrapper {
   display: grid;
   grid-template-columns: 340px 1fr;
   gap: 50px;
 }
-
-/* ----------------------------
-   LEFT CARD
----------------------------- */
 
 .profile-card {
   background: linear-gradient(180deg, #111, #0a0a0a);
@@ -83,10 +71,6 @@
   color: #000;
 }
 
-/* ----------------------------
-   RIGHT INFO
----------------------------- */
-
 .profile-info {
   background: linear-gradient(180deg, #0f0f0f, #080808);
   border: 1px solid #2a2a2a;
@@ -99,10 +83,6 @@
   color: #f5c451;
   margin-bottom: 20px;
 }
-
-/* ----------------------------
-   STATS
----------------------------- */
 
 .stats-grid {
   display: grid;
@@ -129,10 +109,6 @@
   color: #f5c451;
 }
 
-/* ----------------------------
-   ACTIVITY
----------------------------- */
-
 .activity-list {
   display: flex;
   flex-direction: column;
@@ -156,20 +132,12 @@
   font-size: 14px;
 }
 
-/* ----------------------------
-   LOADING
----------------------------- */
-
 .profile-loading {
   color: #fff;
   padding: 60px;
   text-align: center;
   opacity: 0.8;
 }
-
-/* ----------------------------
-   RESPONSIVE
----------------------------- */
 
 @media (max-width: 900px) {
   .profile-wrapper {
