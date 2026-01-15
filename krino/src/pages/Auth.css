@@ -1,91 +1,181 @@
+/* ============================
+   AUTH PAGES – KRINO
+============================ */
+
 .auth-container {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0b0b0b;
+  background:
+    radial-gradient(circle at top, rgba(255, 204, 0, 0.06), transparent 55%),
+    #0b0b0b;
   padding: 20px;
   color: white;
   font-family: "Inter", sans-serif;
 }
 
+/* ----------------------------
+   CARD
+---------------------------- */
+
 .auth-card {
   width: 380px;
-  background: #111;
-  border: 1px solid #343434;
-  border-radius: 12px;
-  padding: 32px;
-  box-shadow: 0 0 20px rgba(255, 204, 0, 0.12);
-  transition: all 0.3s ease;
+  background: linear-gradient(180deg, #121212, #0b0b0b);
+  border: 1px solid #2e2e2e;
+  border-radius: 14px;
+  padding: 34px 32px 36px;
+  box-shadow:
+    0 0 18px rgba(255, 204, 0, 0.12),
+    inset 0 0 10px rgba(255, 255, 255, 0.02);
+  transition: all 0.35s ease;
 }
 
 .auth-card:hover {
-  box-shadow: 0 0 40px rgba(255, 204, 0, 0.2);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 35px rgba(255, 204, 0, 0.22),
+    inset 0 0 12px rgba(255, 255, 255, 0.03);
 }
 
+/* ----------------------------
+   TITLE
+---------------------------- */
+
 .auth-title {
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 6px;
   color: #ffcc00;
+  letter-spacing: 0.4px;
 }
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.75;
+  margin-bottom: 26px;
+}
+
+/* ----------------------------
+   INPUTS
+---------------------------- */
 
 .auth-input {
   width: 100%;
-  padding: 12px;
+  padding: 13px 14px;
   margin-bottom: 18px;
-  background: #1a1a1a;
+  background: #161616;
   border: 1px solid #333;
-  border-radius: 8px;
+  border-radius: 9px;
   color: white;
   font-size: 15px;
   outline: none;
-  transition: border 0.25s ease;
+  transition: all 0.25s ease;
+}
+
+.auth-input::placeholder {
+  color: #888;
 }
 
 .auth-input:focus {
   border-color: #ffcc00;
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.12);
+  background: #181818;
 }
+
+/* ----------------------------
+   BUTTON
+---------------------------- */
 
 .auth-btn {
   width: 100%;
-  padding: 12px;
-  background: #ffcc00;
+  padding: 13px;
+  background: linear-gradient(135deg, #ffcc00, #d4aa00);
   border: none;
-  border-radius: 8px;
-  color: black;
+  border-radius: 9px;
+  color: #000;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
-  margin-top: 4px;
+  margin-top: 6px;
   transition: all 0.25s ease;
 }
 
 .auth-btn:hover {
-  background: #e6b800;
-  transform: scale(1.02);
+  background: linear-gradient(135deg, #ffd633, #e6b800);
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(255, 204, 0, 0.45);
 }
+
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ----------------------------
+   ERROR / INFO
+---------------------------- */
 
 .auth-error {
-  margin-top: 10px;
-  color: #ff4d4d;
+  margin-top: 12px;
+  color: #ff5c5c;
   font-size: 14px;
   text-align: center;
 }
 
+.auth-info {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* ----------------------------
+   SWITCH
+---------------------------- */
+
 .auth-switch {
-  margin-top: 18px;
+  margin-top: 22px;
   font-size: 14px;
   text-align: center;
-  color: #c7c7c7;
+  color: #bdbdbd;
 }
 
 .auth-switch a {
   color: #ffcc00;
   text-decoration: none;
+  font-weight: 600;
 }
 
 .auth-switch a:hover {
   text-decoration: underline;
+}
+
+/* ----------------------------
+   LOADING STATE (OPTIONAL)
+---------------------------- */
+
+.auth-loading {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* ----------------------------
+   RESPONSIVE
+---------------------------- */
+
+@media (max-width: 420px) {
+  .auth-card {
+    width: 100%;
+    padding: 28px 24px 32px;
+  }
+
+  .auth-title {
+    font-size: 26px;
+  }
 }
