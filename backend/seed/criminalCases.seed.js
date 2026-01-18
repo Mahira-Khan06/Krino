@@ -89,7 +89,7 @@ const criminalCases = [
 
     witnesses: [
       {
-        name: "Taylor Brooks",
+        name: "Taylor Brook",
         role: "Student",
         personality: "Observant",
         statement:
@@ -98,7 +98,7 @@ const criminalCases = [
     ],
 
     twist:
-      "Diary later found misplaced inside a different desk drawer, suggesting no theft occurred.",
+      "Diary later found misplaced inside a different desk drawer, comclusion : no theft occurred.",
 
     judgeEvaluation: {
       correctVerdict: "Accepted",
