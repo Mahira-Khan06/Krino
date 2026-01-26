@@ -74,7 +74,7 @@ router.post(
   }
 );
 
-// GET /api/auth/me  (protected)
+
 router.get("/me", requireAuth, async (req, res) => {
   // req.user is set by middleware and already excludes passwordHash
   res.json({ success: true, user: req.user });
