@@ -8,7 +8,7 @@ export default function AIHub() {
     <div className="aihub-container">
       <h1 className="aihub-title">AI Legal Training Tools</h1>
       <p className="aihub-subtitle">
-        Learn how lawyers think, analyze, and structure arguments using guided AI tools.
+        Learn how lawyers think, analyze, and structure arguments using AI tools.
       </p>
 
       <div className="aihub-grid">
@@ -22,7 +22,7 @@ export default function AIHub() {
         </div>
 
         <div className="aihub-card" onClick={() => navigate("/ai/counterfactual")}>
-          <h3>🔁 Counterfactual Generator</h3>
+          <h3> Counterfactual Generator</h3>
           <p>
             Understand how changing a single fact can completely alter
             liability, intent, or outcome.
@@ -30,7 +30,7 @@ export default function AIHub() {
         </div>
 
         <div className="aihub-card" onClick={() => navigate("/ai/summarizer")}>
-          <h3>📝 Auto-Summarizer</h3>
+          <h3>  Auto-Summarizer</h3>
           <p>
             Practice converting long legal text into crisp,
             court-usable summaries.
