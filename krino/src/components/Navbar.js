@@ -32,18 +32,15 @@ export default function Navbar() {
   return (
     <nav className="tt-nav">
 
-      {/* LEFT — LOGO */}
       <div className="tt-left">
         <img src={logo} className="tt-logo-img" alt="logo" />
         <Link to="/" className="tt-logo-text">KRINO</Link>
       </div>
 
-      {/* MOBILE MENU ICON */}
       <div className="tt-menu-icon" onClick={() => setMenuOpen(!menuOpen)}>
         ☰
       </div>
 
-      {/* CENTER LINKS */}
       <div className={`tt-links ${menuOpen ? "open" : ""}`}>
 
         <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
@@ -52,7 +49,6 @@ export default function Navbar() {
           Dashboard
         </Link>
 
-        {/* LEARNING PATHS (SWAPPED) */}
         <Link to="/learning-paths" onClick={() => setMenuOpen(false)}>
           Learning Paths
         </Link>
@@ -61,7 +57,6 @@ export default function Navbar() {
           Analytics
         </Link>
 
-        {/* TOOLS DROPDOWN (ALREADY RIGHT SIDE) */}
         <div className="dropdown">
           <span className="drop-btn">Tools ▾</span>
           <div className="dropdown-content">
@@ -75,7 +70,6 @@ export default function Navbar() {
 
       </div>
 
-      {/* RIGHT — AUTH */}
       <div className="tt-auth-area">
 
         {!loggedIn && (
