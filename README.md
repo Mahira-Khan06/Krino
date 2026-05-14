@@ -1,91 +1,184 @@
-⚖️ Krino
-An AI-powered legal investigation platform that trains your mind to think like a detective and reason like a lawyer.
+<div align="center">
 
-What is Krino?
-Most legal education is passive — read a judgment, memorize a doctrine, move on. Krino makes it active.
-It's a case-solving platform where you investigate real-world-inspired legal cases, interrogate AI witnesses, analyze evidence, and submit a reasoned verdict — then get graded on your legal thinking by an AI judge using a structured rubric.
-Built for law students, CS students interested in legal tech, and anyone who thinks like a detective.
+<img src="https://img.shields.io/badge/STATUS-In%20Active%20Development-gold?style=for-the-badge&labelColor=0a0a0a" />
 
-Krino (Greek: κρίνω) — to judge, to decide, to distinguish.
+# ⚖️ KRINO
 
+### *An AI-assisted legal training platform — practice IRAC, analyze exhibits, and receive rubric-driven feedback.*
 
-Core Features
-🕵️ AI Detective — Four Modes
-ModeWhat it doesQuestioning ModeFree-form chat with AI playing witness or suspect — they can lie, avoid, or give partial truthsSocratic ModeAI flips it — asks YOU probing questions to test your assumptionsForensic ReasonerFeed it a contract clause or phone log — returns key facts, contradictions, probative weight, and suggested follow-upsCounterfactual Generator"If this evidence were altered, what alternate scenarios are plausible?" — tests burden-of-proof thinking
-📊 Skill Analytics Dashboard
-Tracks your growth across 8 dimensions:
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com/)
 
-🔎 Evidence Analysis
-🧩 Logical Reasoning
-💬 Interrogation Quality
-⚖️ Legal Understanding
-🧠 Critical Thinking
-⏱ Time Efficiency
-🔗 Precedent Matching
-🔍 Attention to Detail
+</div>
 
-Visualized as radar charts + line graphs showing improvement over time.
-🗂️ Evidence Timeline Builder
-Drag & drop timeline editor that auto-links evidence to timestamps and highlights conflicts — e.g. CCTV footage vs. alibi statements.
-📰 Auto-Summarize & Plain-Language Converter
-Upload a judgment, police report, or news article → get a 3–5 bullet case brief and a plain-language paragraph summary instantly.
-🔍 Precedent Finder
-After submission, the system surfaces similar real-world cases and the relevant legal principle (proximate cause, mens rea, etc.) with short explanations.
-📈 Interrogation Analysis Score
-AI evaluates your questioning style — directness, follow-up quality, lie detection, red herring resistance. Gives you efficiency % and specific feedback.
-🧑‍🏫 Instructor Mode
-Teachers can create private classes, push cases to students, set deadlines, and view detailed analytics — common mistakes, time per evidence item, rubric breakdown, exportable grades.
-👥 Peer Review & Collaborative Solving
-Join teams, share notes, vote on best theory. Peer-reviewed analyses earn reputation points and increase accuracy score.
-🎯 Adaptive Difficulty
-Cases come in Easy / Intermediate / Advanced. AI adds red herrings and increases evidence complexity at higher levels.
+---
 
-Tech Stack
-LayerTechnologyFrontendReact.js, Modular CSSBackendNode.js, Express.jsDatabaseMongoDBAI / NLPOpenAI APIEvidence PipelinePDF parser → name/date/claim extractorAuthJWT, Role-based (student / instructor / admin)AuditFull audit trail + versioning on all case interactions
+## What is Krino?
 
-Project Structure
+Legal education has three fundamental problems: **passive memorization, zero simulation, and no personalized feedback.**
+
+Krino solves all three.
+
+It's a full-stack legal training platform where you analyze real-world-inspired cases, apply IRAC reasoning, interrogate AI witnesses, and receive rubric-graded feedback on your legal thinking — broken down by Issue, Rule, Application, and Conclusion.
+
+Built for law students, CS students exploring legal-tech, and anyone who thinks in systems and arguments.
+
+> *Krino (Greek: κρίνω) — to judge, to decide, to distinguish.*
+
+---
+
+## Core Features
+
+### 🏛️ Courtroom Simulation Engine
+Each case includes a detailed factual background, evidence files, witness statements, suspect profiles, contradictions, and legal reasoning prompts. You act as legal analyst or defence counsel — evaluate evidence, identify reasonable doubt, build arguments, and submit a conclusion.
+
+Cases span three difficulty tiers:
+- **Easy** — clear facts, direct application of legal principles
+- **Medium** — contradictory testimony, circumstantial reasoning
+- **Hard** — unreliable witnesses, manipulated evidence, ambiguous timelines, psychological pressure
+
+### 📚 Case Library — Six Legal Domains
+Browse and solve cases organized by domain:
+
+| Domain | Focus Areas |
+|---|---|
+| Criminal Law | Evidence, Burden of Proof, Mens Rea |
+| Contracts | Breach, Remedies, NDA disputes |
+| Torts | Negligence, Liability, Damages |
+| Cyber & Data | Data breaches, Privacy, IP |
+| Corporate & Finance | Fraud, Fiduciary duty, Insider trading |
+| Intellectual Property | Copyright, Patent, Trade Secrets |
+
+### 🧠 AI Legal Tools
+
+**Forensic Legal Reasoner** — Parse contracts, extract issues, detect contradictions, understand burden of proof. Returns key facts, probative weight, and suggested follow-ups.
+
+**Rubric-Based Feedback** — Submit an IRAC answer, receive a scored breakdown across Issue, Rule, Application, and Conclusion with explainable AI commentary on where you excelled or missed.
+
+**Socratic Questioning Mode** — Instead of giving answers, the AI challenges your reasoning. Why did you reach that conclusion? Are your assumptions justified? Does the evidence actually support that inference?
+
+**Counterfactual Generator** — Modify case facts and observe how legal outcomes shift. Change intent, remove evidence, alter witness credibility. Teaches how small factual differences change everything legally.
+
+**AI Case Brief Generator** — Converts dense judgments, police reports, or filings into structured IRAC briefs and plain-language summaries.
+
+**Precedent Finder** — Search AI-linked case precedents to strengthen arguments. Surfaces similar real-world cases and the relevant legal principle.
+
+### 📊 Analytics Dashboard
+Track legal reasoning growth across multiple skill dimensions — visualized as radar charts, progress graphs, heatmaps, and overall skill trajectory over time.
+
+### 🧑‍🏫 Instructor Mode
+Manage classrooms, create and assign cases, set deadlines, track student submissions, and view detailed performance analytics. Built for law schools, moot court trainers, and legal bootcamps.
+
+### 📖 Learning Paths & Indian Law Flashcard System
+Structured legal education hub with micro-lessons, IRAC training, and a MongoDB-backed flashcard system covering IPC provisions, Evidence Act sections, Constitutional principles, and CrPC concepts — each with simplified explanations and real-world relevance.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js, React Router, Framer Motion, Chart.js |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | Token-based auth, protected routes, role-aware structure |
+| AI Layer | OpenAI API — reasoning, feedback, summarization |
+| Styling | Custom CSS modules, ornate courtroom design system |
+
+---
+
+## Project Structure
+
+```
 krino/
-├── /client                         # React frontend
+├── /client                              # React frontend
 │   └── /src
 │       ├── /components
-│       │   ├── AIChatModule.js     # Questioning + Socratic modes
+│       │   ├── AIChatModule.js          # Socratic + Forensic Reasoner modes
 │       │   ├── EvidenceTimelineEditor.js
-│       │   ├── SkillRadarChart.js
-│       │   └── HeatmapEvidenceUsage.js
+│       │   ├── SkillRadarChart.js       # Analytics visualization
+│       │   ├── HeatmapEvidenceUsage.js
+│       │   └── CaseSummaryBox.js        # Auto-summarizer UI
+│       │
 │       └── /pages
-│           ├── Dashboard.js        # Analytics + skill graphs
-│           ├── /Cases              # Easy / Medium / Hard case flow
-│           ├── /Learning           # Flashcards, micro-lessons
+│           ├── Home.js
+│           ├── Dashboard.js             # Skill graphs, analytics, heatmaps
+│           ├── Analytics.js
+│           ├── /Cases
+│           │   ├── CaseCategories.js    # Domain browser
+│           │   ├── EasyCases.js
+│           │   ├── MediumCases.js
+│           │   ├── HardCases.js
+│           │   └── CaseDetail.js        # Evidence + AI chat + timeline
+│           ├── /Learning
+│           │   ├── Flashcards.js        # Indian law — IPC, Evidence Act, CrPC
+│           │   ├── MicroLessons.js
+│           │   └── PrecedentFinder.js
 │           ├── InstructorDashboard.js
-│           └── PeerReview.js
+│           └── Classrooms.js
 │
-└── /server                         # Express + MongoDB
-    ├── /models                     # User, Case, Evidence, Submission, SkillScores
-    ├── /routes                     # Auth, cases, submissions, analytics, AI tools
-    ├── /middleware                 # Auth, role protection, audit logger
+└── /server                              # Express + MongoDB
+    ├── /models
+    │   ├── User.js
+    │   ├── Case.js
+    │   ├── Evidence.js
+    │   ├── Submission.js
+    │   ├── SkillScores.js
+    │   ├── Classroom.js
+    │   └── AuditTrail.js
+    ├── /routes
+    │   ├── authRoutes.js
+    │   ├── caseRoutes.js
+    │   ├── submissionRoutes.js
+    │   ├── analyticsRoutes.js
+    │   ├── instructorRoutes.js
+    │   └── aiToolsRoutes.js
+    ├── /middleware
+    │   ├── authMiddleware.js
+    │   ├── roleProtection.js            # Student / Instructor / Admin
+    │   └── auditLogger.js              # Full audit trail on all interactions
     └── /services
-        ├── aiInvestigationService.js
-        ├── aiEvidenceService.js
-        ├── skillAnalysisService.js
-        └── precedentSearchService.js
+        ├── aiInvestigationService.js    # Witness/suspect chat + Socratic mode
+        ├── aiEvidenceService.js         # Summarize, extract facts, IRAC grading
+        ├── skillAnalysisService.js      # Radar chart metrics
+        └── precedentSearchService.js    # Case law lookup
+```
 
-Roadmap
+---
 
- Project architecture & data models
- Core case structure + evidence schema
- AI questioning mode (Witness/Suspect chat)
- Evidence timeline builder UI
- Skill radar chart + analytics dashboard
- Rubric-based AI grading engine
- Instructor mode + classroom tools
- Precedent finder integration
- Peer review system
- Adaptive difficulty engine
+## Roadmap
 
+- [x] Full UI — landing, case library, tools, dashboard, learning paths
+- [x] Navigation — Home, Dashboard, Cases, Analytics, Learning Paths, Tools
+- [x] Case domain system — 6 legal domains with difficulty tiers
+- [x] Auth system — login/signup, protected routes
+- [x] MongoDB schema — Users, Cases, Evidence, Submissions, SkillScores
+- [x] Indian law flashcard system
+- [x] Modular backend — AI tools routes, analytics routes, instructor routes
+- [ ] OpenAI integration — live Forensic Reasoner + Rubric grading
+- [ ] Socratic questioning mode (live AI)
+- [ ] Analytics dashboard — live Chart.js radar + heatmaps wired to real data
+- [ ] Precedent Finder — AI-linked case law search
+- [ ] Instructor mode — classroom management + student analytics
+- [ ] Counterfactual Generator
+- [ ] Peer review + collaborative case solving
 
-Why I'm Building This
-Legal reasoning is one of the hardest cognitive skills to teach — and almost no tool makes it interactive at this level. Krino sits at the intersection of AI, education, and systems design. The backend architecture alone (role-based access, audit trails, evidence pipelines, multi-mode AI services) is a serious engineering challenge worth solving.
+---
+
+## Why I Built This
+
+Legal reasoning is one of the hardest cognitive skills to train — and no platform does it interactively at this level. Krino sits at the intersection of AI, education, and systems design. The engineering alone — role-based access, full audit trails, multi-mode AI services, evidence pipelines, IRAC rubric grading — is a serious problem worth solving. The product vision is equally serious: make legal thinking measurable, teachable, and interactive.
+
+---
 
 <div align="center">
-Built solo. Designed to be the platform I wish existed for legal-tech learning.
+
+*Built solo. Designed to be the platform that didn't exist for legal-tech education.*
+
+**KRINO — Judge. Decide. Distinguish.**
+
 </div>
