@@ -1,0 +1,91 @@
+.case-category-container {
+  min-height: 100vh;padding: 140px 80px 100px;
+  background: radial-gradient(circle at top, #111 0%, #000 70%);
+  color: #f5f5f5;
+  font-family: "Playfair Display", serif;
+}
+.category-title {
+  text-align: center;font-size: 42px;letter-spacing: 2px;
+  margin-bottom: 50px;color: #ffffff;
+}
+.case-category-container .difficulty-tabs {
+  display: flex;
+  justify-content: center;gap: 36px;margin: 40px 0 80px;
+}
+.case-category-container .diff-btn {
+  position: relative;
+  padding: 12px 42px;font-size: 14px;
+  letter-spacing: 2px;text-transform: uppercase;
+  background: linear-gradient(135deg, #1c1405, #000);
+  color: #e8c872;border: 1px solid #b08a3c;cursor: pointer;transition: all 0.35s ease;
+}
+.case-category-container .diff-btn::before {
+  content: "";
+  position: absolute;inset: -4px;
+  border: 1px solid rgba(214, 183, 108, 0.35);
+}
+.case-category-container .diff-btn:hover {
+  box-shadow: 0 0 18px rgba(214, 183, 108, 0.5);
+}
+.case-category-container .diff-btn.active {
+  background: linear-gradient(135deg, #e5c978, #8b6b2e);
+  color: #000;
+  box-shadow:
+    0 0 28px rgba(214, 183, 108, 0.7),
+    inset 0 0 18px rgba(255, 255, 255, 0.25);
+}
+.case-category-container .case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 70px;max-width: 1200px;margin: 0 auto;
+}
+.case-category-container .case-card {
+  position: relative;width: 240px;
+  aspect-ratio: 1 / 1;margin: 0 auto;
+  background: #000;display: flex;align-items: center;justify-content: center;
+  text-align: center;text-decoration: none;color: #f0d88a;transition: all 0.4s ease;
+}
+.case-category-container .case-card::before {
+  content: "";
+  position: absolute;inset: -18px;
+  background: url("../../assets/border3.png") no-repeat center;background-size: contain;pointer-events: none;
+}
+/* HOVER EFFECT */
+.case-category-container .case-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow:
+    0 0 30px rgba(214, 183, 108, 0.6),
+    inset 0 0 25px rgba(214, 183, 108, 0.15);
+}
+.case-category-container .case-card h2,
+.case-category-container .case-card h3 {
+  font-size: 16px;
+  letter-spacing: 1.5px;text-transform: uppercase;
+  line-height: 1.4;padding: 0 14px;z-index: 2;
+}
+.case-category-container .summary,
+.case-category-container .case-info,
+.case-category-container .tags {
+  display: none;
+}
+.case-category-container .empty-text {
+  grid-column: 1 / -1;text-align: center;
+  color: #888;font-size: 16px;
+}
+.case-category-container .error-text {
+  text-align: center;
+  color: #c46a6a;margin-bottom: 40px;
+}
+.case-category-container .case-card-diff {
+  display: block;
+  margin-top: 8px;font-size: 12px;letter-spacing: 1px;text-transform: uppercase;color: #b08a3c;
+}
+.case-category-container .domain-tabs {
+  display: flex;flex-wrap: wrap;justify-content: center;gap: 14px;margin-bottom: 30px;
+}
+.case-category-container .domain-chip {
+  padding: 8px 20px;font-size: 13px;letter-spacing: 1px;text-transform: capitalize;color: #ccc;background: #111;border: 1px solid #333;border-radius: 20px;cursor: pointer;
+}
+.case-category-container .domain-chip.active {
+  color: #000;background: #e5c978;border-color: #e5c978;
+}
