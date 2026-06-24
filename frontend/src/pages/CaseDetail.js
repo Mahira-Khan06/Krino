@@ -41,8 +41,8 @@ export default function CaseDetail() {
 
     api
       .get(`/cases/${id}`)
-      .then((data) => {
-        if (!cancelled) setCaseData(data);
+      .then((res) => {
+        if (!cancelled) setCaseData(res.data);
       })
       .catch((err) => {
         if (!cancelled) setError(err.message || "Case not found");
@@ -90,13 +90,13 @@ export default function CaseDetail() {
     const activeMode = MODES.find((m) => m.key === mode);
 
     try {
-      const data = await api.post(activeMode.endpoint, {
+      const res = await api.post(activeMode.endpoint, {
         question,
         userStatement: question,
         text: question,
         caseData,
       });
-      const next = [...updated, { sender: "ai", text: data.reply || "No response." }];
+      const next = [...updated, { sender: "ai", text: res.data?.reply || "No response." }];
       setMessages(next);
       saveProgress({ chat: next });
     } catch (err) {
@@ -110,8 +110,8 @@ export default function CaseDetail() {
     setBriefOpen(true);
     setBriefLoading(true);
     try {
-      const data = await api.post("/ai/case-brief", { caseData });
-      setBrief(data);
+      const res = await api.post("/ai/case-brief", { caseData });
+      setBrief(res.data);
     } catch (err) {
       setBrief({ error: err.message });
     } finally {
@@ -124,9 +124,9 @@ export default function CaseDetail() {
     setJudging(true);
     setVerdictError("");
     try {
-      const data = await api.post("/cases/evaluate", { caseId: id, userAnswer: answer });
-      setVerdict(data);
-      saveProgress({ finalAnswer: answer, score: data.score });
+      const res = await api.post("/cases/evaluate", { caseId: id, userAnswer: answer });
+      setVerdict(res.data);
+      saveProgress({ finalAnswer: answer, score: res.data.score });
     } catch (err) {
       setVerdictError(err.message || "Judging failed");
     } finally {

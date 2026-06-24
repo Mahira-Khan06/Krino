@@ -22,7 +22,7 @@ async function request(path, { method = "GET", body, auth = false } = {}) {
   try {
     data = await res.json();
   } catch {
-    // some error responses don't have a JSON body
+    // some error responses won't have a JSON body
   }
 
   if (!res.ok) {

@@ -11,18 +11,13 @@ import CaseDetail from "./pages/CaseDetail";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Analytics from "./pages/Analytics";
-
-function ComingSoon({ label }) {
-  return (
-    <div style={{ padding: "160px 40px 100px", textAlign: "center", color: "#f5f5f5" }}>
-      <h2>{label}</h2>
-      <p style={{ color: "#999" }}>This page is being rebuilt — coming in the next part.</p>
-    </div>
-  );
-}
+import Precedents from "./pages/Precedents";
+import LawFlashcards from "./pages/LawFlashcards";
+import AIHub from "./features/ai/AIHub";
 
 function NotFound() {
-
+  // Old project had no catch-all route at all — an unmatched URL just
+  // rendered a blank page with the navbar on top. This gives a real 404.
   return (
     <div style={{ padding: "160px 40px 100px", textAlign: "center", color: "#f5f5f5" }}>
       <h2>404 — Page not found</h2>
@@ -59,10 +54,10 @@ function App() {
           }
         />
 
-        {/* Placeholders until part 3 lands */}
-        <Route path="/precedents" element={<ComingSoon label="Precedents" />} />
-        <Route path="/law-flashcards" element={<ComingSoon label="Flashcards" />} />
-        <Route path="/ai" element={<ComingSoon label="AI Hub" />} />
+        <Route path="/precedents" element={<Precedents />} />
+        <Route path="/law-flashcards" element={<LawFlashcards />} />
+        <Route path="/law-flashcards/:category" element={<LawFlashcards />} />
+        <Route path="/ai" element={<AIHub />} />
 
         <Route
           path="/analytics"
