@@ -48,7 +48,7 @@
 .case-category-container .case-card::before {
   content: "";
   position: absolute;inset: -18px;
-  background: url("../../assets/border3.png") no-repeat center;background-size: contain;pointer-events: none;
+  background: url("../assets/border3.png") no-repeat center;background-size: contain;pointer-events: none;
 }
 /* HOVER EFFECT */
 .case-category-container .case-card:hover {
