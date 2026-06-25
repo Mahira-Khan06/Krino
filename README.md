@@ -148,24 +148,6 @@ krino/
         └── precedentSearchService.js    # Case law lookup
 ```
 
----
-
-## Roadmap
-
-- [x] Full UI — landing, case library, tools, dashboard, learning paths
-- [x] Navigation — Home, Dashboard, Cases, Analytics, Learning Paths, Tools
-- [x] Case domain system — 6 legal domains with difficulty tiers
-- [x] Auth system — login/signup, protected routes
-- [x] MongoDB schema — Users, Cases, Evidence, Submissions, SkillScores
-- [x] Indian law flashcard system
-- [x] Modular backend — AI tools routes, analytics routes, instructor routes
-- [ ] OpenAI integration — live Forensic Reasoner + Rubric grading
-- [ ] Socratic questioning mode (live AI)
-- [ ] Analytics dashboard — live Chart.js radar + heatmaps wired to real data
-- [ ] Precedent Finder — AI-linked case law search
-- [ ] Instructor mode — classroom management + student analytics
-- [ ] Counterfactual Generator
-- [ ] Peer review + collaborative case solving
 
 ---
 
