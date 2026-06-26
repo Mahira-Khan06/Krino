@@ -1,12 +1,10 @@
 import mongoose from "mongoose";
 
-/* ---------- sub-schemas ---------- */
-
 const EvidenceSchema = new mongoose.Schema(
   {
     type: { type: String, required: true },
     summary: { type: String, required: true },
-    content: { type: String }, // revealed once the user "opens" this evidence in the UI
+    content: { type: String }, 
   },
   { _id: false }
 );
@@ -49,7 +47,7 @@ const PaperworkSchema = new mongoose.Schema(
 );
 
 // Used as the rubric fed to the AI judge in /cases/evaluate — not for
-// client-side keyword matching anymore (that was the old approach).
+
 const JudgeEvaluationSchema = new mongoose.Schema(
   {
     correctVerdict: { type: String, enum: ["Accepted", "Rejected"] },
@@ -60,8 +58,6 @@ const JudgeEvaluationSchema = new mongoose.Schema(
   },
   { _id: false }
 );
-
-/* ---------- main schema ---------- */
 
 const CaseSchema = new mongoose.Schema(
   {
