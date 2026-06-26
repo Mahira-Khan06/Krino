@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const UserAnalyticsSchema = new mongoose.Schema({
-  userId: { type: String, required: true },
+  userId: { type: String, required: true, unique: true },
 
   skills: {
     legalReasoning: Number,
@@ -9,13 +9,13 @@ const UserAnalyticsSchema = new mongoose.Schema({
     argumentStructure: Number,
     lawInterpretation: Number,
     witnessAnalysis: Number,
-    ethics: Number
+    ethics: Number,
   },
 
   weeklyProgress: [Number],
   heatmap: [Number],
 
-  updatedAt: { type: Date, default: Date.now }
+  updatedAt: { type: Date, default: Date.now },
 });
 
 export default mongoose.model("UserAnalytics", UserAnalyticsSchema);
