@@ -77,7 +77,6 @@
   text-align: center;
 }
 
-
 .flash-card.flipped .flash-front {
   transform: rotateY(180deg);
 }

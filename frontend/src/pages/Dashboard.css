@@ -1,16 +1,19 @@
 .dashboard-container {
   min-height: 100vh;
   padding: 120px 60px 80px;
-  background: radial-gradient(circle at top, #111 0%, #000 70%);color: #f5f5f5;
+  background: radial-gradient(circle at top, #111 0%, #000 70%);
+  color: #f5f5f5;
   font-family: "Playfair Display", serif;
 }
 
 .dashboard-header h1 {
-  font-size: 34px;margin-bottom: 4px;
+  font-size: 34px;
+  margin-bottom: 4px;
 }
 
 .dashboard-header p {
-  color: #999;margin-bottom: 40px;
+  color: #999;
+  margin-bottom: 40px;
 }
 
 .dashboard-stats {
@@ -54,8 +57,10 @@
 }
 
 .action-card {
-  background: #0c0c0c;border: 1px solid #2a2a2a;
-  border-radius: 10px;padding: 24px;
+  background: #0c0c0c;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 24px;
 }
 
 .action-card h2 {
@@ -73,14 +78,18 @@
 .action-card button {
   background: linear-gradient(135deg, #e5c978, #8b6b2e);
   color: #000;
-  border: none;padding: 10px 18px;
-  border-radius: 6px;font-weight: 700;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .dashboard-insight {
-  background: rgba(229, 201, 120, 0.06);border: 1px solid #b08a3c;
-  border-radius: 10px;padding: 20px;
+  background: rgba(229, 201, 120, 0.06);
+  border: 1px solid #b08a3c;
+  border-radius: 10px;
+  padding: 20px;
 }
 
 .dashboard-insight h3 {
