@@ -1,11 +1,9 @@
 import express from "express";
 import CaseProgress from "../models/CaseProgress.js";
-import { requireAuth } from "../../krino-v2-backend-part2/backend/middleware/auth.js";
+import { requireAuth } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// Old version only had this POST /save — there was no way to ever read
-// progress back, which the CaseDetail page needs to resume where you left off.
 router.post("/save", requireAuth, async (req, res) => {
   try {
     const { caseId, evidenceOpened, chat, finalAnswer, score } = req.body;
@@ -31,7 +29,6 @@ router.post("/save", requireAuth, async (req, res) => {
   }
 });
 
-// NEW — resume a specific case.
 router.get("/:caseId", requireAuth, async (req, res) => {
   try {
     const progress = await CaseProgress.findOne({ user: req.user._id, caseId: req.params.caseId });
@@ -41,9 +38,6 @@ router.get("/:caseId", requireAuth, async (req, res) => {
   }
 });
 
-// NEW — list everything for the logged-in user. Not consumed by the
-// frontend yet, but Dashboard/Profile will want it for a real "recent
-// activity" feed instead of the hardcoded list the old Profile.js had.
 router.get("/", requireAuth, async (req, res) => {
   try {
     const all = await CaseProgress.find({ user: req.user._id }).sort({ updatedAt: -1 });

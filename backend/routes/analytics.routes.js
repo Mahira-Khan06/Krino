@@ -4,11 +4,6 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// Old version: no auth on either route. Anyone could read or overwrite
-// anyone else's analytics just by knowing/guessing a userId. Both routes
-// below are now auth-gated, and the userId is taken from the verified
-// token instead of trusted from the URL/body.
-
 router.get("/:userId", requireAuth, async (req, res) => {
   if (req.params.userId !== req.user._id.toString()) {
     return res.status(403).json({ success: false, message: "Not authorized to view this data" });
@@ -24,8 +19,7 @@ router.get("/:userId", requireAuth, async (req, res) => {
 
 router.post("/update", requireAuth, async (req, res) => {
   try {
-    // userId is never read from req.body — it's always the authenticated
-    // user, so there's no way to write to someone else's record.
+
     const userId = req.user._id.toString();
     const { skills, weeklyProgress, heatmap } = req.body;
 

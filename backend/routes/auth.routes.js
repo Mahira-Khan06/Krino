@@ -77,8 +77,6 @@ router.post(
   }
 );
 
-// Wasn't used by the frontend before, kept for completeness — useful later
-// for validating a stored token against the server on app load.
 router.get("/me", requireAuth, (req, res) => {
   res.json({ success: true, data: publicUser(req.user) });
 });

@@ -46,8 +46,6 @@ const PaperworkSchema = new mongoose.Schema(
   { _id: false }
 );
 
-// Used as the rubric fed to the AI judge in /cases/evaluate — not for
-
 const JudgeEvaluationSchema = new mongoose.Schema(
   {
     correctVerdict: { type: String, enum: ["Accepted", "Rejected"] },
@@ -58,6 +56,7 @@ const JudgeEvaluationSchema = new mongoose.Schema(
   },
   { _id: false }
 );
+
 
 const CaseSchema = new mongoose.Schema(
   {

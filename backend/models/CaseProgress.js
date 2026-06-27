@@ -20,6 +20,7 @@ const CaseProgressSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now },
 });
 
+// One progress record per user per case — needed for the GET /progress/:caseId
 CaseProgressSchema.index({ user: 1, caseId: 1 }, { unique: true });
 
 export default mongoose.model("CaseProgress", CaseProgressSchema);

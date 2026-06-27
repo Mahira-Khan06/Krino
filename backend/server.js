@@ -1,45 +1,44 @@
+import "dotenv/config"; 
 import express from "express";
-import mongoose from "mongoose";
 import cors from "cors";
-import dotenv from "dotenv";
-import analyticsRoutes from "./routes/analyticsRoutes.js";
-import authRoutes from "./routes/authRoutes.js";
-import caseRoutes from "./routes/caseRoutes.js";
-import aiRoutes from "./routes/aiRoutes.js";
-import aiEvidenceRoutes from "./routes/aiEvidenceRoutes.js";
-import aiCaseBriefRoutes from "./routes/aiCaseBrief.js";
-import progressRoutes from "./routes/progressRoutes.js";
-import lawCardRoutes from "./routes/lawCardRoutes.js";
 
-dotenv.config();
+import { connectDB } from "./config/db.js";
+
+import authRoutes from "./routes/auth.routes.js";
+import caseRoutes from "./routes/case.routes.js";
+import progressRoutes from "./routes/progress.routes.js";
+import analyticsRoutes from "./routes/analytics.routes.js";
+import lawCardRoutes from "./routes/lawcard.routes.js";
+import aiRoutes from "./routes/ai.routes.js";
+
 const app = express();
 
-// MIDDLEWARE
-app.use(cors());
+app.use(cors({ origin: process.env.FRONTEND_URL || "*" }));
 app.use(express.json());
+
 app.use("/api/auth", authRoutes);
 app.use("/api/cases", caseRoutes);
-app.use("/api/ai", aiRoutes);
-app.use("/api/ai", aiEvidenceRoutes);
-app.use("/api/ai", aiCaseBriefRoutes);
 app.use("/api/progress", progressRoutes);
-app.use("/api/law-cards", lawCardRoutes);
-
-
-// MONGODB CONNECTION
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log("DB Error:", err));
-
-// ROUTES
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/law-cards", lawCardRoutes);
+app.use("/api/ai", aiRoutes);
 
-// DEFAULT ROUTE
-app.get("/", (req, res) => {
-  res.send("🚀 Truth Trial Backend is Running!");
+app.use("/api", (req, res) => {
+  res.status(404).json({ success: false, message: `No route: ${req.method} ${req.originalUrl}` });
 });
 
-// START SERVER
+app.use((err, req, res, next) => {
+  console.error("Unhandled error:", err);
+  res.status(500).json({ success: false, message: "Something went wrong on the server" });
+});
+
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Backend running on port ${PORT}`));
+
+connectDB()
+  .then(() => {
+    app.listen(PORT, () => console.log(` Krino backend running on port ${PORT}`));
+  })
+  .catch((err) => {
+    console.error(" Failed to connect to MongoDB:", err.message);
+    process.exit(1);
+  });
