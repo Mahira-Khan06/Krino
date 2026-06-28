@@ -7,39 +7,26 @@
 }
 
 .category-title {
-  text-align: center;
-  font-size: 42px;
-  letter-spacing: 2px;
-  margin-bottom: 50px;
-  color: #ffffff;
+  text-align: center;font-size: 42px;letter-spacing: 2px;
+  margin-bottom: 50px;color: #ffffff;
 }
 
 .case-category-container .difficulty-tabs {
   display: flex;
-  justify-content: center;
-  gap: 36px;
+  justify-content: center;gap: 36px;
   margin: 40px 0 80px;
 }
 
 .case-category-container .diff-btn {
   position: relative;
-  padding: 12px 42px;
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-
-  background: linear-gradient(135deg, #1c1405, #000);
-  color: #e8c872;
-
-  border: 1px solid #b08a3c;
-  cursor: pointer;
-  transition: all 0.35s ease;
+  padding: 12px 42px;font-size: 14px;
+  letter-spacing: 2px;text-transform: uppercase;background: linear-gradient(135deg, #1c1405, #000);color: #e8c872;
+  border: 1px solid #b08a3c;cursor: pointer;transition: all 0.35s ease;
 }
 
 .case-category-container .diff-btn::before {
   content: "";
-  position: absolute;
-  inset: -4px;
+  position: absolute;inset: -4px;
   border: 1px solid rgba(214, 183, 108, 0.35);
 }
 
@@ -98,12 +85,9 @@
 
 .case-category-container .case-card h2,
 .case-category-container .case-card h3 {
-  font-size: 16px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  line-height: 1.4;
-  padding: 0 14px;
-  z-index: 2;
+  font-size: 16px;letter-spacing: 1.5px;
+  text-transform: uppercase;line-height: 1.4;
+  padding: 0 14px;z-index: 2;
 }
 
 .case-category-container .summary,
@@ -121,41 +105,135 @@
 
 .case-category-container .error-text {
   text-align: center;
-  color: #c46a6a;
-  margin-bottom: 40px;
+  color: #c46a6a;margin-bottom: 40px;
 }
 
 .case-category-container .case-card-diff {
-  display: block;
-  margin-top: 8px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #b08a3c;
+  display: block;margin-top: 8px;
+  font-size: 12px;letter-spacing: 1px;
+  text-transform: uppercase;color: #b08a3c;
 }
 
 .case-category-container .domain-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 30px;
+  display: flex;flex-wrap: wrap;
+  justify-content: center;gap: 14px;margin-bottom: 30px;
 }
 
 .case-category-container .domain-chip {
-  padding: 8px 20px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: capitalize;
-  color: #ccc;
-  background: #111;
-  border: 1px solid #333;
-  border-radius: 20px;
-  cursor: pointer;
+  padding: 8px 20px;font-size: 13px;
+  letter-spacing: 1px;text-transform: capitalize;
+  color: #ccc;background: #111;border: 1px solid #333;border-radius: 20px;cursor: pointer;
 }
 
 .case-category-container .domain-chip.active {
   color: #000;
-  background: #e5c978;
-  border-color: #e5c978;
+  background: #e5c978;border-color: #e5c978;
+}
+
+@media (max-width: 480px) {
+  .case-category-container {
+    padding: 100px 20px 60px;
+  }
+
+  .category-title {
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+
+  .case-category-container .difficulty-tabs {
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 24px 0 40px;
+  }
+
+  .case-category-container .diff-btn {
+    padding: 10px 24px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .case-category-container .case-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 40px;
+    row-gap: 50px;
+  }
+
+  .case-category-container .case-card {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .case-category-container .case-card::before {
+    inset: -12px;
+  }
+
+  .case-category-container .case-card h2,
+  .case-category-container .case-card h3 {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  .case-category-container .domain-tabs {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .case-category-container .domain-chip {
+    padding: 6px 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .case-category-container {
+    padding: 90px 14px 50px;
+  }
+
+  .category-title {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+
+  .case-category-container .difficulty-tabs {
+    gap: 10px;
+    margin: 20px 0 32px;
+  }
+
+  .case-category-container .diff-btn {
+    padding: 9px 18px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .case-category-container .case-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 28px;
+    row-gap: 40px;
+  }
+
+  .case-category-container .case-card {
+    max-width: 165px;
+  }
+
+  .case-category-container .case-card::before {
+    inset: -10px;
+  }
+
+  .case-category-container .case-card h2,
+  .case-category-container .case-card h3 {
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    padding: 0 8px;
+  }
+
+  .case-category-container .case-card-diff {
+    font-size: 10.5px;
+  }
+
+  .case-category-container .domain-chip {
+    padding: 6px 14px;
+    font-size: 11px;
+  }
 }
