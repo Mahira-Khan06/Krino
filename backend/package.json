@@ -4,6 +4,9 @@
   "description": "Krino backend - AI-assisted legal training platform",
   "main": "server.js",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
