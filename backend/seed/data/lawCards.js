@@ -1,7 +1,7 @@
 const lawCards = [
   // CONSTITUTION
   {
-    actName: "Constitution of India",
+    actName: "Constitution",
     category: "constitution",
     sectionOrArticle: "Article 14",
     brief:
@@ -9,7 +9,7 @@ const lawCards = [
     keywords: ["equality", "rule of law", "equal protection"],
   },
   {
-    actName: "Constitution of India",
+    actName: "Constitution",
     category: "constitution",
     sectionOrArticle: "Article 19",
     brief:
@@ -17,7 +17,7 @@ const lawCards = [
     keywords: ["freedom", "speech", "movement"],
   },
   {
-    actName: "Constitution of India",
+    actName: "Constitution",
     category: "constitution",
     sectionOrArticle: "Article 20",
     brief:
@@ -25,7 +25,7 @@ const lawCards = [
     keywords: ["double jeopardy", "self incrimination", "criminal law"],
   },
   {
-    actName: "Constitution of India",
+    actName: "Constitution",
     category: "constitution",
     sectionOrArticle: "Article 21",
     brief:
@@ -33,7 +33,7 @@ const lawCards = [
     keywords: ["life", "personal liberty", "fundamental right"],
   },
   {
-    actName: "Constitution of India",
+    actName: "Constitution",
     category: "constitution",
     sectionOrArticle: "Article 32",
     brief:
