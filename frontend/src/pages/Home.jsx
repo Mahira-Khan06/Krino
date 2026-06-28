@@ -144,17 +144,17 @@ export default function Home() {
         <h2 className="section-title">Tools & Dashboards</h2>
 
         <div className="tools-grid">
-          <Link to="/analytics" className="tool-card tool-link">
+          <Link to="/analytics" className="tool-card-tool-link">
             <h3>Analytics Dashboard</h3>
             <p>Radar charts, progress graphs, heatmaps and your legal trajectory.</p>
           </Link>
 
-          <Link to="/precedents" className="tool-card tool-link">
+          <Link to="/precedents" className="tool-card-tool-link">
             <h3>Precedent Finder</h3>
             <p>Search AI-linked case precedents.</p>
           </Link>
 
-          <Link to="/ai" className="tool-card tool-link">
+          <Link to="/ai" className="tool-card-tool-link">
             <h3>AI Hub</h3>
             <p>Forensic reasoning, counterfactuals, summarizing, timelines.</p>
           </Link>

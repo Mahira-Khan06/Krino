@@ -5,5 +5,5 @@ export async function connectDB() {
     throw new Error("MONGO_URI is not set — copy .env.example to .env first");
   }
   await mongoose.connect(process.env.MONGO_URI);
-  console.log("✅ MongoDB connected");
+  console.log(" MongoDB connected");
 }

@@ -199,6 +199,23 @@
   max-width: 350px;
   border: 1px solid #d4af37;
 }
+
+
+.tool-card-tool-link {
+  color: #e2c05b;
+  text-decoration: underline;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: 1px solid goldenrod;
+  padding: 55px;
+  border-radius: 30px;
+}
+.tool-card-tool-link:hover {
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+
 /* =====================================================
     REWORKED FOOTER WITH HEADINGS ONLY
 ===================================================== */
