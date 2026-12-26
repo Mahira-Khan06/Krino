@@ -65,13 +65,16 @@ export default function CaseLibrary() {
       </h1>
 
       <div className="domain-tabs">
-        {["all", ...DOMAINS].map((d) => (
+        {[
+          "all",
+          ...DOMAINS.filter((d) => cases.some((c) => c.domain === d)),
+        ].map((d) => (
           <button
             key={d}
             className={`domain-chip ${domain === d ? "active" : ""}`}
             onClick={() => setDomain(d)}
           >
-            {d}
+            {d === "ip" ? "IP" : d}
           </button>
         ))}
       </div>
@@ -90,7 +93,12 @@ export default function CaseLibrary() {
 
       <div className="case-grid">
         {loading && <p className="empty-text">Loading cases…</p>}
-        {!loading && error && <p className="error-text">{error}</p>}
+        {!loading && error && (
+          <p className="error-text">
+            {error}{" "}
+            <button onClick={() => window.location.reload()}>Retry</button>
+          </p>
+        )}
         {!loading && !error && filtered.length === 0 && (
           <p className="empty-text">No cases match these filters yet.</p>
         )}

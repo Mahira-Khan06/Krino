@@ -1,367 +1,494 @@
 import React, { useState } from "react";
-import "./AIHub.css";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
+import "./AIHub.css";
 
-const TOOLS = [
-  { key: "forensic", icon: "🔍", title: "Forensic Reasoner", blurb: "Test evidence for contradictions, reliability, relevance, and probative value." },
-  { key: "counterfactual", icon: "🔁", title: "Counterfactual Generator", blurb: "See how changing one fact can flip liability, intent, or outcome." },
-  { key: "summarizer", icon: "📝", title: "Auto-Summarizer", blurb: "Turn long legal text into a crisp, court-usable summary." },
-  { key: "timeline", icon: "⏱", title: "Evidence Timeline Builder", blurb: "Sequence events to expose contradictions and gaps." },
+const tools = [
+  [
+    "forensic",
+    "Check evidence",
+    "Find a conflict",
+    "M4 4h15v8M4 4v19h8M8 9h7M8 13h3 M21 19a5 5 0 1 1-10 0 5 5 0 1 1 10 0M20 23l5 5",
+  ],
+  [
+    "counterfactual",
+    "Change one fact",
+    "Compare outcomes",
+    "M5 26v-5q0-6 6-6h4q7 0 7-7V4m-5 5 5-5 5 5M5 26V4M1 8l4-4 4 4",
+  ],
+  [
+    "summarizer",
+    "Summarize",
+    "Get the key points",
+    "M5 3h13l6 6v18H5zM18 3v7h6M10 14h9M10 18h9M10 22h5",
+  ],
+  [
+    "timeline",
+    "Build a timeline",
+    "Spot time gaps",
+    "M6 4h6v6H6zM6 20h6v6H6zM9 10v10M17 6h9M17 10h5M17 22h9M17 26h5",
+  ],
 ];
-
+const formats = { bullet: "Key facts", irac: "IRAC", court: "Court note" };
+const facts =
+  "At 15:10, Mira left her diary on a desk. A witness says the hall was empty from 15:20 to 15:40. At 15:32, the hall camera shows a green blazer. The face is blurred. At 16:00, Mira noticed the diary was missing.";
+const samples = {
+  forensic: {
+    evidenceText:
+      "Witness — The hall was empty from 15:20 to 15:40.\nCamera — Someone passed at 15:32. Their face was blurred.",
+  },
+  counterfactual: {
+    originalFacts: facts,
+    changedFact: "The camera clearly shows Taylor’s face.",
+  },
+  summarizer: { text: facts, style: "bullet" },
+  timeline: {
+    events: [
+      { time: "15:10", text: "Diary seen on the desk" },
+      { time: "16:00", text: "Diary reported missing" },
+    ],
+  },
+};
+const labels = {
+  evidenceText: ["What do the two sources say?", 6000],
+  originalFacts: ["What happened?", 4000],
+  changedFact: ["Change one detail", 1200],
+  text: ["Paste a fictional report", 9000],
+};
+const output = {
+  reliability: "Can we trust the source?",
+  relevance: "Why it matters",
+  contradictions: "Conflicts",
+  probative: "What it supports",
+  legalInsight: "Next step",
+  intent: "Intent",
+  liability: "Responsibility",
+  outcome: "Possible outcome",
+  insight: "What changed",
+  analysis: "Timeline findings",
+  tip: "Next step",
+};
+function Icon({ path }) {
+  return (
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 30 30"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+function Switch({ options, value, choose }) {
+  return (
+    <div className="kit-switch">
+      {Object.entries(options).map(([k, label]) => (
+        <button
+          key={k}
+          type="button"
+          aria-pressed={value === k}
+          onClick={() => choose(k)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 export default function AIHub() {
-  const [active, setActive] = useState(null);
-  const { isLoggedIn } = useAuth();
-
+  const [params, set] = useSearchParams();
+  const active = tools.find((t) => t[0] === params.get("tool")) || tools[0];
+  const [key, title] = active;
+  const custom = params.get("mode") === "own";
+  const [drafts, save] = useState(samples);
   return (
-    <div className="aihub-container">
-      {!active && (
-        <>
-          <h1 className="aihub-title">AI Legal Training Tools</h1>
-          <p className="aihub-subtitle">
-            Learn how lawyers think, analyze, and structure arguments using AI tools.
-          </p>
-          {!isLoggedIn && (
-            <p className="aihub-subtitle" style={{ color: "#e8c872", fontSize: 14 }}>
-              Log in to actually run these tools — browsing the cards is fine as a guest.
-            </p>
+    <main className="kit">
+      <h1>Investigation tools</h1>
+      <nav aria-label="Choose a tool">
+        {tools.map(([id, name, desc, path]) => (
+          <button
+            key={id}
+            aria-pressed={id === key}
+            onClick={() =>
+              set({ tool: id, ...(custom ? { mode: "own" } : {}) })
+            }
+          >
+            <Icon path={path} />
+            <span>
+              {name}
+              <small>{desc}</small>
+            </span>
+          </button>
+        ))}
+      </nav>
+      <section>
+        <div className="kit-top">
+          <strong>{custom ? title : "The Missing Diary"}</strong>
+          <Switch
+            value={custom ? "own" : "demo"}
+            options={{ demo: "Try example", own: "Use my facts" }}
+            choose={(mode) => set({ tool: key, mode })}
+          />
+        </div>
+        {custom ? (
+          <Editor
+            key={key}
+            id={key}
+            data={drafts[key]}
+            save={(v) => save({ ...drafts, [key]: v })}
+          />
+        ) : (
+          <Example key={key} id={key} />
+        )}
+      </section>
+    </main>
+  );
+}
+function Note({ title, children }) {
+  return (
+    <div className="kit-note" role="status">
+      <b>{title}</b> {children}
+    </div>
+  );
+}
+function Example({ id }) {
+  const [shown, reveal] = useState(false),
+    [clear, change] = useState("blur"),
+    [format, select] = useState("bullet");
+  if (id === "timeline")
+    return <Timeline demo events={samples.timeline.events} />;
+  if (id === "summarizer")
+    return (
+      <div className="kit-pair">
+        <article>
+          <small>Incident report</small>
+          <p>{facts}</p>
+        </article>
+        <article>
+          <Switch options={formats} value={format} choose={select} />
+          <div aria-live="polite">
+            {format === "bullet" ? (
+              <ul>
+                <li>Diary last seen at 15:10.</li>
+                <li>Camera contradicts the empty hall claim.</li>
+                <li>Identity still unknown.</li>
+              </ul>
+            ) : format === "court" ? (
+              <p>
+                The footage challenges the witness’s account of an empty hall.
+                It does not show who took the diary.
+              </p>
+            ) : (
+              <dl>
+                {[
+                  ["Issue", "Can we identify the person?"],
+                  [
+                    "Rule",
+                    "Test identification against what the camera captured.",
+                  ],
+                  [
+                    "Application",
+                    "The blazer is visible. The face is blurred.",
+                  ],
+                  ["Conclusion", "Identity remains open."],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </article>
+      </div>
+    );
+  const compare = id === "forensic";
+  return (
+    <>
+      <h2>
+        {compare
+          ? "Does the footage match the witness?"
+          : "What if the camera caught a face?"}
+      </h2>
+      <div className="kit-pair">
+        <article>
+          {compare ? (
+            <>
+              <small>Witness statement</small>
+              <blockquote>
+                “The hall was empty from{" "}
+                <mark className={shown ? "found" : ""}>15:20 to 15:40</mark>.”
+              </blockquote>
+            </>
+          ) : (
+            <>
+              <small>Choose the camera quality</small>
+              <Switch
+                options={{ blur: "Blurred", clear: "Clear" }}
+                value={clear}
+                choose={change}
+              />
+              <p>
+                {clear === "blur"
+                  ? "Only a green blazer is visible."
+                  : "Taylor’s face is visible."}
+              </p>
+            </>
           )}
-          <div className="aihub-grid">
-            {TOOLS.map((t) => (
-              <div key={t.key} className="aihub-card" onClick={() => setActive(t.key)}>
-                <h3>{t.icon} {t.title}</h3>
-                <p>{t.blurb}</p>
-              </div>
-            ))}
-          </div>
+        </article>
+        <div className="kit-film">
+          <div
+            className={"kit-person " + (clear === "blur" ? "obscure" : "")}
+          />
+          <span>CAM 03 • HALL</span>
+          <time className={shown ? "found" : ""}>15:32</time>
+          <div>{clear === "blur" ? "Unknown person" : "Taylor"}</div>
+        </div>
+      </div>
+      {compare ? (
+        <>
+          <button className="kit-go" onClick={() => reveal(!shown)}>
+            {shown ? "Hide conflict" : "Highlight the conflict"}
+          </button>
+          {shown && (
+            <Note title="The hall was occupied.">
+              15:32 falls inside the witness’s time window. Check that both
+              clocks agree before drawing conclusions.
+            </Note>
+          )}
         </>
+      ) : (
+        <Note
+          title={
+            clear === "blur" ? "Identity uncertain." : "Presence supported."
+          }
+        >
+          {clear === "blur"
+            ? "Several students wear green. Who else had access?"
+            : "Taylor passed the door. The camera still doesn’t show who took the diary."}
+        </Note>
       )}
-
-      {active === "forensic" && <Forensic onBack={() => setActive(null)} />}
-      {active === "counterfactual" && <Counterfactual onBack={() => setActive(null)} />}
-      {active === "summarizer" && <Summarizer onBack={() => setActive(null)} />}
-      {active === "timeline" && <Timeline onBack={() => setActive(null)} />}
-    </div>
+    </>
   );
 }
-
-function BackLink({ onBack }) {
-  return <div className="aihub-back" onClick={onBack}>← Back to AI Hub</div>;
-}
-
-function ResultBox({ label, text }) {
+function Timeline({ events, save, demo = false }) {
+  const [local, set] = useState(events),
+    [time, t] = useState(""),
+    [text, x] = useState("");
+  const list = demo ? local : events,
+    update = demo ? set : save;
+  const minutes = (s) => +s.slice(0, 2) * 60 + +s.slice(3);
+  const add = (e) =>
+    update([...list, e].sort((a, b) => a.time.localeCompare(b.time)));
   return (
-    <div className="tool-result-box">
-      <strong>{label}</strong>
-      <p>{text}</p>
-    </div>
-  );
-}
-
-function Forensic({ onBack }) {
-  const [evidenceText, setEvidenceText] = useState("");
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const analyze = async () => {
-    if (!evidenceText.trim()) return;
-    setLoading(true);
-    setError("");
-    try {
-      const res = await api.post("/ai/tools", { tool: "forensic", evidenceText }, { auth: true });
-      setResult(res.data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div>
-      <BackLink onBack={onBack} />
-      <div className="tool-header">
-        <h1>🔍 Forensic Reasoner</h1>
-        <p>Learn how lawyers evaluate evidence by testing credibility, relevance, contradictions, and probative value — exactly how courts do.</p>
-      </div>
-
-      <div className="tool-panel">
-        <h2>How Lawyers Think About Evidence</h2>
-        <ul>
-          <li><strong>Reliability:</strong> Is the source trustworthy, unbiased, and capable of accurate observation?</li>
-          <li><strong>Relevance:</strong> Does this evidence actually relate to a fact in dispute?</li>
-          <li><strong>Contradictions:</strong> Does this conflict with other evidence or internal statements?</li>
-          <li><strong>Probative Value:</strong> How strongly does it prove or disprove a legal issue?</li>
-        </ul>
-      </div>
-
-      <div className="tool-panel tool-input">
-        <h3>Practice Evidence Analysis</h3>
-        <textarea
-          placeholder="Paste any statement, testimony, or piece of evidence here…"
-          value={evidenceText}
-          onChange={(e) => setEvidenceText(e.target.value)}
-        />
-        <button className="tool-run-btn" onClick={analyze} disabled={loading || !evidenceText.trim()}>
-          {loading ? "Analyzing…" : "Analyze Evidence"}
-        </button>
-
-        {error && <div className="tool-error">{error}</div>}
-
-        {result && (
-          <div className="tool-result">
-            <ResultBox label="Reliability" text={result.reliability} />
-            <ResultBox label="Relevance" text={result.relevance} />
-            <ResultBox label="Contradictions" text={result.contradictions} />
-            <ResultBox label="Probative Value" text={result.probative} />
-            <ResultBox label="Legal Insight" text={result.legalInsight} />
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ---------------- COUNTERFACTUAL ---------------- 
-function Counterfactual({ onBack }) {
-  const [originalFacts, setOriginalFacts] = useState("");
-  const [changedFact, setChangedFact] = useState("");
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const generate = async () => {
-    if (!originalFacts.trim() || !changedFact.trim()) return;
-    setLoading(true);
-    setError("");
-    try {
-      const res = await api.post("/ai/tools", { tool: "counterfactual", originalFacts, changedFact }, { auth: true });
-      setResult(res.data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div>
-      <BackLink onBack={onBack} />
-      <div className="tool-header">
-        <h1>🔁 Counterfactual Generator</h1>
-        <p>Learn how lawyers test cases by changing one fact at a time to see how liability, intent, or outcome may completely change.</p>
-      </div>
-
-      <div className="tool-panel">
-        <h2>What is Counterfactual Legal Reasoning?</h2>
-        <p style={{ color: "#ccc" }}>Counterfactual reasoning asks: <em>"What if this single fact were different?"</em></p>
-        <ul>
-          <li>Lawyers use it to test <strong>mens rea</strong> (intent, knowledge, recklessness).</li>
-          <li>Judges use it to evaluate <strong>causation</strong> and foreseeability.</li>
-          <li>Examiners expect it in <strong>problem questions</strong>.</li>
-        </ul>
-      </div>
-
-      <div className="tool-panel tool-input">
-        <h3>Try It Yourself</h3>
-        <textarea
-          placeholder="Write the original facts of a scenario…"
-          value={originalFacts}
-          onChange={(e) => setOriginalFacts(e.target.value)}
-        />
-        <textarea
-          placeholder="Change ONE fact only (this is crucial)…"
-          value={changedFact}
-          onChange={(e) => setChangedFact(e.target.value)}
-        />
-        <button className="tool-run-btn" onClick={generate} disabled={loading || !originalFacts.trim() || !changedFact.trim()}>
-          {loading ? "Generating…" : "Generate Legal Impact"}
-        </button>
-
-        {error && <div className="tool-error">{error}</div>}
-
-        {result && (
-          <div className="tool-result">
-            <ResultBox label="Intent (Mens Rea)" text={result.intent} />
-            <ResultBox label="Liability" text={result.liability} />
-            <ResultBox label="Outcome" text={result.outcome} />
-            <ResultBox label="Key Insight" text={result.insight} />
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ---------------- SUMMARIZER ---------------- 
-function Summarizer({ onBack }) {
-  const [inputText, setInputText] = useState("");
-  const [style, setStyle] = useState("irac");
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const generate = async () => {
-    if (!inputText.trim()) return;
-    setLoading(true);
-    setError("");
-    try {
-      const res = await api.post("/ai/tools", { tool: "summarizer", text: inputText, style }, { auth: true });
-      setResult(res.data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div>
-      <BackLink onBack={onBack} />
-      <div className="tool-header">
-        <h1>📝 Auto-Summarizer</h1>
-        <p>Learn how lawyers convert long, messy legal text into crisp, court-usable summaries.</p>
-      </div>
-
-      <div className="tool-panel">
-        <h2>Why Legal Summarization Matters</h2>
-        <ul>
-          <li>Judges do not read everything — they scan.</li>
-          <li>Good summaries control how a case is understood.</li>
-          <li>Bad summaries lose cases, even with good facts.</li>
-        </ul>
-      </div>
-
-      <div className="tool-panel tool-input">
-        <h3>Select Summary Style</h3>
-        <div className="tool-style-buttons">
-          {[["irac", "IRAC"], ["bullet", "Bullet"], ["court", "Court Note"]].map(([k, label]) => (
-            <button key={k} className={style === k ? "active" : ""} onClick={() => setStyle(k)}>
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <textarea
-          placeholder="Paste long legal text, judgment excerpt, witness statement, or problem question…"
-          value={inputText}
-          onChange={(e) => setInputText(e.target.value)}
-        />
-        <button className="tool-run-btn" onClick={generate} disabled={loading || !inputText.trim()}>
-          {loading ? "Summarizing…" : "Generate Summary"}
-        </button>
-
-        {error && <div className="tool-error">{error}</div>}
-
-        {result && (
-          <div className="tool-result">
-            <h3 style={{ color: "#f2c94c" }}>{result.title}</h3>
-            <ul>{(result.content || []).map((line, i) => <li key={i} style={{ color: "#ddd", marginBottom: 6 }}>{line}</li>)}</ul>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ---------------- TIMELINE ----------------
-function Timeline({ onBack }) {
-  const [events, setEvents] = useState([
-    { time: "15:10", text: "Accused enters the building" },
-    { time: "15:25", text: "Witness claims accused was elsewhere" },
-    { time: "15:40", text: "CCTV records movement near crime scene" },
-    { time: "16:00", text: "Incident discovered" },
-  ]);
-  const [newTime, setNewTime] = useState("");
-  const [newText, setNewText] = useState("");
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const addEvent = () => {
-    if (!newTime.trim() || !newText.trim()) return;
-    setEvents([...events, { time: newTime, text: newText }]);
-    setNewTime("");
-    setNewText("");
-  };
-
-  const analyze = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const sorted = [...events].sort((a, b) => a.time.localeCompare(b.time));
-      setEvents(sorted);
-      const res = await api.post("/ai/tools", { tool: "timeline", events: sorted }, { auth: true });
-      setResult(res.data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div>
-      <BackLink onBack={onBack} />
-      <div className="tool-header">
-        <h1>⏱ Evidence Timeline Builder</h1>
-        <p>Learn how chronological sequencing exposes lies, contradictions, and weak prosecution narratives.</p>
-      </div>
-
-      <div className="tool-panel">
-        <h2>Why Timelines Matter in Law</h2>
-        <ul>
-          <li>Facts alone don't win cases — order does.</li>
-          <li>Contradictions appear only when events are sequenced.</li>
-          <li>Judges trust timelines more than narratives.</li>
-          <li>A broken timeline = reasonable doubt.</li>
-        </ul>
-      </div>
-
-      <div className="tool-panel tool-input">
-        <h3>Build Your Timeline</h3>
-
-        <div className="timeline-list">
-          {events.map((e, i) => (
-            <div key={i} className="timeline-item">
-              <span className="time">{e.time}</span>
-              <span className="event">{e.text}</span>
+    <>
+      <h2>
+        {demo
+          ? "Where does the camera sighting fit?"
+          : "Add events from one day"}
+      </h2>
+      <div className="kit-line">
+        {list.map((e, j) => (
+          <React.Fragment key={j}>
+            {j > 0 && (
+              <small>
+                {minutes(e.time) - minutes(list[j - 1].time)} min gap
+              </small>
+            )}
+            <div>
+              <time>{e.time}</time>
+              {e.text}
+              {!demo && (
+                <button
+                  type="button"
+                  aria-label={"Remove " + e.text}
+                  onClick={() => update(list.filter((_, k) => k !== j))}
+                >
+                  Remove
+                </button>
+              )}
             </div>
-          ))}
-        </div>
-
-        <div className="timeline-add-row">
-          <input
-            className="time-input"
-            placeholder="HH:MM"
-            value={newTime}
-            onChange={(e) => setNewTime(e.target.value)}
-          />
-          <input
-            className="text-input"
-            placeholder="Event description"
-            value={newText}
-            onChange={(e) => setNewText(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && addEvent()}
-          />
-          <button className="tool-run-btn" onClick={addEvent}>Add</button>
-        </div>
-
-        <button className="tool-run-btn" onClick={analyze} disabled={loading || events.length < 2}>
-          {loading ? "Analyzing…" : "Sort & Analyze Timeline"}
-        </button>
-
-        {error && <div className="tool-error">{error}</div>}
-
-        {result && (
-          <div className="tool-result">
-            <ResultBox label="Legal Insight" text={result.analysis} />
-            <ResultBox label="Lawyer Tip" text={result.tip} />
-          </div>
-        )}
+          </React.Fragment>
+        ))}
       </div>
-    </div>
+      {demo ? (
+        <>
+          {list.length === 2 ? (
+            <button
+              className="kit-go"
+              onClick={() =>
+                add({ time: "15:32", text: "Green blazer passes the door" })
+              }
+            >
+              Insert 15:32 footage
+            </button>
+          ) : (
+            <>
+              <Note title="Two gaps remain.">
+                The camera places someone in the hall, but neither gap tells us
+                when the diary disappeared.
+              </Note>
+              <button onClick={() => set(events)}>Reset example</button>
+            </>
+          )}
+        </>
+      ) : (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (time && text.trim() && list.length < 25) {
+              add({ time, text: text.trim() });
+              t("");
+              x("");
+            }
+          }}
+        >
+          <input
+            aria-label="Event time"
+            required
+            type="time"
+            value={time}
+            onChange={(e) => t(e.target.value)}
+          />
+          <input
+            required
+            aria-label="Event"
+            placeholder="What happened?"
+            maxLength={300}
+            value={text}
+            onChange={(e) => x(e.target.value)}
+          />
+          <button disabled={list.length >= 25 || !text.trim() || !time}>
+            Add
+          </button>
+        </form>
+      )}
+    </>
+  );
+}
+function Editor({ id, data, save }) {
+  const { isLoggedIn } = useAuth();
+  const [busy, working] = useState(false),
+    [result, show] = useState(null),
+    [error, fail] = useState("");
+  function edit(v) {
+    save(v);
+    show(null);
+    fail("");
+  }
+  async function run() {
+    working(true);
+    fail("");
+    show(null);
+    try {
+      show(
+        (await api.post("/ai/tools", { tool: id, ...data }, { auth: true }))
+          .data,
+      );
+    } catch (e) {
+      fail(e.message);
+    } finally {
+      working(false);
+    }
+  }
+  const valid =
+    id === "timeline"
+      ? data.events.length >= 2
+      : Object.values(data).every((v) => v.trim());
+  return (
+    <>
+      <fieldset disabled={busy}>
+        <button
+          onClick={() =>
+            edit(
+              id === "timeline"
+                ? { events: [] }
+                : Object.fromEntries(
+                    Object.keys(data).map((k) => [
+                      k,
+                      k === "style" ? data.style : "",
+                    ]),
+                  ),
+            )
+          }
+        >
+          Clear
+        </button>{" "}
+        <button onClick={() => edit(samples[id])}>Load sample</button>
+        {id === "timeline" ? (
+          <Timeline events={data.events} save={(events) => edit({ events })} />
+        ) : (
+          Object.keys(data).map((k) =>
+            k === "style" ? (
+              <Switch
+                key={k}
+                options={formats}
+                value={data.style}
+                choose={(style) => edit({ ...data, style })}
+              />
+            ) : (
+              <label key={k}>
+                {labels[k][0]}
+                <textarea
+                  rows={k === "changedFact" ? 2 : 4}
+                  value={data[k]}
+                  maxLength={labels[k][1]}
+                  onChange={(e) => edit({ ...data, [k]: e.target.value })}
+                />
+              </label>
+            ),
+          )
+        )}
+      </fieldset>
+      <p className="kit-info">
+        Use fictional details only. AI requests go to OpenAI and can contain
+        errors.
+      </p>
+      {isLoggedIn ? (
+        <button className="kit-go" disabled={!valid || busy} onClick={run}>
+          {busy
+            ? "Working…"
+            : id === "timeline" && !valid
+              ? "Add at least two events"
+              : "Analyze with AI"}
+        </button>
+      ) : (
+        <Link
+          className="kit-go"
+          to="/login"
+          state={{ next: "/ai?tool=" + id + "&mode=own" }}
+        >
+          Log in for AI analysis
+        </Link>
+      )}
+      {error && <p role="alert">{error}</p>}
+      {result && (
+        <div aria-live="polite">
+          {id === "summarizer" ? (
+            <Note title={result.title}>
+              <ul>
+                {result.content.map((s, j) => (
+                  <li key={j}>{s}</li>
+                ))}
+              </ul>
+            </Note>
+          ) : (
+            Object.entries(result).map(([k, v]) => (
+              <Note key={k} title={output[k]}>
+                {v}
+              </Note>
+            ))
+          )}
+        </div>
+      )}
+    </>
   );
 }

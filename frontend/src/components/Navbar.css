@@ -181,3 +181,4 @@
     padding-left: 10px;
   }
 }
+.dropdown:focus-within .dropdown-content {display:block}.drop-btn{background:transparent;border:none;color:inherit;font:inherit}

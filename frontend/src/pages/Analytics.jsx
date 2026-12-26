@@ -1,3 +1,4 @@
+import History from "./History";
 import React, { useEffect, useState } from "react";
 import { Radar, Line, Bar } from "react-chartjs-2";
 import {
@@ -23,7 +24,7 @@ ChartJS.register(
   Legend,
   CategoryScale,
   LinearScale,
-  BarElement
+  BarElement,
 );
 
 const SKILL_LABELS = [
@@ -58,17 +59,33 @@ export default function Analytics() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [tries, retry] = useState(0);
   useEffect(() => {
+    let live = true;
+
     if (!user?.id) return;
+    setError("");
+    setLoading(true);
     api
       .get(`/analytics/${user.id}`, { auth: true })
-      .then((res) => setAnalytics(res.data))
-      .catch((err) => setError(err.message || "Couldn't load analytics"))
-      .finally(() => setLoading(false));
-  }, [user]);
+      .then((res) => live && setAnalytics(res.data))
+      .catch(
+        (err) => live && setError(err.message || "Couldn't load analytics"),
+      )
+      .finally(() => live && setLoading(false));
+    return () => {
+      live = false;
+    };
+  }, [user, tries]);
 
-  if (loading) return <div className="analytics-loading">Loading analytics…</div>;
-  if (error) return <div className="analytics-loading">{error}</div>;
+  if (loading)
+    return <div className="analytics-loading">Loading analytics…</div>;
+  if (error)
+    return (
+      <div className="analytics-loading">
+        {error} <button onClick={() => retry(tries + 1)}>Retry</button>
+      </div>
+    );
 
   // New users won't have an UserAnalytics document yet — old version
   // never handled this case, it just hardcoded numbers for everyone.
@@ -76,7 +93,10 @@ export default function Analytics() {
     return (
       <div className="analytics-container">
         <h1 className="page-title">Personal Progress Dashboard</h1>
-        <p className="subtitle">No analytics yet — work through a few cases first.</p>
+        <p className="subtitle">
+          Submit a written IRAC argument to create your first skill chart.
+        </p>
+        <History />
       </div>
     );
   }
@@ -85,18 +105,20 @@ export default function Analytics() {
   const weeklyProgress = analytics.weeklyProgress?.length
     ? analytics.weeklyProgress
     : [0, 0, 0, 0, 0];
-  const heatmap = analytics.heatmap?.length ? analytics.heatmap : [0, 0, 0, 0, 0, 0, 0];
+  const heatmap = analytics.heatmap?.length
+    ? analytics.heatmap
+    : [0, 0, 0, 0, 0, 0, 0];
 
   const predictedScore = Math.min(
     100,
-    Math.round(skillScores.reduce((a, b) => a + b, 0) / skillScores.length)
+    Math.round(skillScores.reduce((a, b) => a + b, 0) / skillScores.length),
   );
   const skillTier =
     predictedScore >= 85
       ? "Pro Level Advocate"
       : predictedScore >= 65
-      ? "Intermediate Practitioner"
-      : "Beginner Legal Analyst";
+        ? "Intermediate Practitioner"
+        : "Beginner Legal Analyst";
 
   const radarData = {
     labels: SKILL_LABELS,
@@ -140,17 +162,22 @@ export default function Analytics() {
 
   const heatmapData = {
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    datasets: [{ label: "Cases Practiced", data: heatmap, backgroundColor: "#665191" }],
+    datasets: [
+      { label: "Cases Practiced", data: heatmap, backgroundColor: "#665191" },
+    ],
   };
 
   return (
     <div className="analytics-container">
       <h1 className="page-title">Personal Progress Dashboard</h1>
-      <p className="subtitle">AI-driven learning analytics & skill diagnostics</p>
+      <p className="subtitle">
+        AI-driven learning analytics & skill diagnostics
+      </p>
 
       <div className="score-box">
         <h2>
-          Predicted Competency Score: <span className="highlight">{predictedScore}%</span>
+          Average skill score:{" "}
+          <span className="highlight">{predictedScore}%</span>
         </h2>
         <p className="tier">{skillTier}</p>
       </div>
@@ -163,14 +190,14 @@ export default function Analytics() {
       </section>
 
       <section className="chart-box">
-        <h3>Growth Over Time</h3>
+        <h3>Latest grades • past five weeks</h3>
         <div className="chart-wrapper">
           <Line data={lineData} options={chartTextOptions} />
         </div>
       </section>
 
       <section className="chart-box">
-        <h3>Weekly Practice Heatmap</h3>
+        <h3>Latest grades by weekday (UTC)</h3>
         <div className="chart-wrapper">
           <Bar data={heatmapData} options={chartTextOptions} />
         </div>

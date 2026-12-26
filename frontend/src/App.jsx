@@ -1,75 +1,77 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
+import Classroom from "./pages/Classroom";
+import Precedents from "./pages/Precedents";
+import Recover from "./pages/Recover";
+import React, { useEffect } from "react";
+import {
+  BrowserRouter,
+  HashRouter,
+  Routes,
+  Route,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 import Navbar from "./components/Navbar";
-import ProtectedRoute from "./components/ProtectedRoute";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import { Library, Workshop } from "./pages/School";
+import Brief from "./pages/Brief";
+import CaseDetail from "./pages/CaseDetail";
+import AIHub from "./features/ai/AIHub";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import CaseLibrary from "./pages/CaseLibrary";
-import CaseDetail from "./pages/CaseDetail";
-import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
+import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
-import Precedents from "./pages/Precedents";
 import LawFlashcards from "./pages/LawFlashcards";
-import AIHub from "./features/ai/AIHub";
-
-function NotFound() {
+import { useAuth } from "./context/AuthContext";
+import "./academy.css";
+const Router =
+  location.protocol === "file:" ||
+  location.hostname === "appassets.androidplatform.net"
+    ? HashRouter
+    : BrowserRouter;
+function Shell() {
+  const where = useLocation(),
+    { user } = useAuth();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [where.pathname, where.search]);
+  function protect(page) {
+    return user ? (
+      page
+    ) : (
+      <Navigate replace to="/login" state={{ next: where.pathname }} />
+    );
+  }
   return (
-    <div style={{ padding: "160px 40px 100px", textAlign: "center", color: "#f5f5f5" }}>
-      <h2>404 — Page not found</h2>
-    </div>
-  );
-}
-
-function App() {
-  return (
-    <Router>
+    <div className={where.pathname === "/" ? "shell ingame" : "shell"}>
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/classroom" element={protect(<Classroom />)} />
+        <Route path="/precedents" element={<Precedents />} />
+        <Route path="/library" element={<Library />} />
+        <Route path="/learn" element={<Workshop />} />
+        <Route path="/recover" element={<Recover />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-
-        <Route path="/cases" element={<CaseLibrary />} />
-        <Route path="/cases/:id" element={<CaseDetail />} />
-
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route path="/precedents" element={<Precedents />} />
-        <Route path="/law-flashcards" element={<LawFlashcards />} />
-        <Route path="/law-flashcards/:category" element={<LawFlashcards />} />
+        <Route path="/cases" element={<Brief />} />
+        <Route path="/cases/:id" element={protect(<CaseDetail />)} />
         <Route path="/ai" element={<AIHub />} />
-
-        <Route
-          path="/analytics"
-          element={
-            <ProtectedRoute>
-              <Analytics />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route path="*" element={<NotFound />} />
+        <Route path="/law-flashcards/:category?" element={<LawFlashcards />} />
+        <Route path="/dashboard" element={protect(<Dashboard />)} />
+        <Route path="/profile" element={protect(<Profile />)} />
+        <Route path="/analytics" element={protect(<Analytics />)} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Footer />
+    </div>
+  );
+}
+export default function App() {
+  return (
+    <Router>
+      <Shell />
     </Router>
   );
 }
-
-export default App;

@@ -4,9 +4,9 @@ const EvidenceSchema = new mongoose.Schema(
   {
     type: { type: String, required: true },
     summary: { type: String, required: true },
-    content: { type: String }, 
+    content: { type: String },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const WitnessSchema = new mongoose.Schema(
@@ -16,7 +16,7 @@ const WitnessSchema = new mongoose.Schema(
     personality: { type: String },
     statement: { type: String },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const SuspectSchema = new mongoose.Schema(
@@ -26,7 +26,7 @@ const SuspectSchema = new mongoose.Schema(
     personality: { type: String },
     notes: { type: String },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const TimelineSchema = new mongoose.Schema(
@@ -34,7 +34,7 @@ const TimelineSchema = new mongoose.Schema(
     time: { type: String, required: true },
     event: { type: String, required: true },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const PaperworkSchema = new mongoose.Schema(
@@ -43,7 +43,7 @@ const PaperworkSchema = new mongoose.Schema(
     issuedBy: { type: String },
     notes: { type: String },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const JudgeEvaluationSchema = new mongoose.Schema(
@@ -54,15 +54,18 @@ const JudgeEvaluationSchema = new mongoose.Schema(
     reasoningHint: { type: String },
     modelAnswer: { type: String },
   },
-  { _id: false }
+  { _id: false },
 );
-
 
 const CaseSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     domain: { type: String, required: true, lowercase: true },
-    difficulty: { type: String, enum: ["easy", "medium", "hard"], required: true },
+    difficulty: {
+      type: String,
+      enum: ["easy", "medium", "hard"],
+      required: true,
+    },
 
     description: { type: String, required: true },
     facts: { type: String, required: true },
@@ -78,7 +81,7 @@ const CaseSchema = new mongoose.Schema(
 
     tags: [{ type: String }],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export default mongoose.model("Case", CaseSchema);

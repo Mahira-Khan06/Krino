@@ -70,7 +70,7 @@
   content: "";
   position: absolute;
   inset: -18px;
-  background: url("../assets/border3.png") no-repeat center;
+  background: linear-gradient(135deg,#271d1a,#0d1623); border: 1px solid #996637;
   background-size: contain;
   pointer-events: none;
 }

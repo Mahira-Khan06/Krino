@@ -1,76 +1,90 @@
+import { revision, updateProgress } from "../services/revisions.js";
 import express from "express";
+import { z } from "zod";
 import Case from "../models/Case.js";
+import Progress from "../models/CaseProgress.js";
 import { requireAuth } from "../middleware/auth.js";
+import { id, text, check, budget } from "../middleware/guards.js";
 import { runJSON } from "../services/openai.js";
 import { buildEvaluatePrompt } from "../prompts/ai.prompts.js";
-
 const router = express.Router();
-
-router.get("/", async (req, res) => {
-  try {
-    const cases = await Case.find().sort({ createdAt: -1 });
-    res.json({ success: true, data: cases });
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Failed to fetch cases", error: err.message });
-  }
+const list = (query) =>
+  Case.find(query)
+    .select("title domain difficulty description tags")
+    .sort({ createdAt: -1 })
+    .limit(100);
+router.get("/", async (req, res) => res.json({ data: await list({}) }));
+router.get("/difficulty/:level", async (req, res) =>
+  res.json({ data: await list({ difficulty: req.params.level }) }),
+);
+router.get("/domain/:name", async (req, res) =>
+  res.json({ data: await list({ domain: req.params.name }) }),
+);
+const points = z.number().int().min(0).max(100);
+const assessment = z.object({
+  judgeComment: text(1500),
+  missedPoints: z.array(text(500)).max(20),
+  skills: z.object({
+    legalReasoning: points,
+    evidenceEvaluation: points,
+    argumentStructure: points,
+    lawInterpretation: points,
+    witnessAnalysis: points,
+    ethics: points,
+  }),
+  irac: z.object({
+    issue: points,
+    rule: points,
+    application: points,
+    conclusion: points,
+  }),
 });
-
-router.get("/difficulty/:level", async (req, res) => {
-  try {
-    const cases = await Case.find({ difficulty: req.params.level });
-    res.json({ success: true, data: cases });
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Failed to fetch cases", error: err.message });
-  }
-});
-
-router.get("/domain/:name", async (req, res) => {
-  try {
-    const cases = await Case.find({ domain: req.params.name });
-    res.json({ success: true, data: cases });
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Failed to fetch cases", error: err.message });
-  }
-});
-
-router.post("/evaluate", requireAuth, async (req, res) => {
-  try {
+router.post(
+  "/evaluate",
+  requireAuth,
+  check(z.strictObject({ revision, caseId: id, userAnswer: text(5000) })),
+  budget,
+  async (req, res) => {
     const { caseId, userAnswer } = req.body;
-    if (!caseId || !userAnswer?.trim()) {
-      return res.status(400).json({ success: false, message: "caseId and userAnswer are required" });
-    }
-
-    const currentCase = await Case.findById(caseId);
-    if (!currentCase) {
-      return res.status(404).json({ success: false, message: "Case not found" });
-    }
-
-    if (!currentCase.judgeEvaluation?.keyPoints?.length) {
-      return res.status(400).json({
-        success: false,
-        message: "Judgment isn't available for this case yet",
-      });
-    }
-
-    const { system, user } = buildEvaluatePrompt(currentCase, userAnswer);
-    const verdict = await runJSON(system, user);
-
-    res.json({ success: true, data: verdict });
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Evaluation failed", error: err.message });
-  }
+    const c = await Case.findById(caseId);
+    if (!c) return res.sendStatus(404);
+    if (!c.judgeEvaluation?.keyPoints?.length)
+      return res
+        .status(409)
+        .json({ message: "Missing rubric. Contact the course owner." });
+    const { system, user } = buildEvaluatePrompt(c, userAnswer);
+    const result = assessment.parse(await runJSON(system, user));
+    const score = Math.round(
+      Object.values(result.irac).reduce((a, b) => a + b) / 4,
+    );
+    if (
+      !(await updateProgress(req, res, "gradeVersion", {
+        $set: {
+          finalAnswer: userAnswer,
+          score,
+          skills: result.skills,
+          gradedAt: new Date(),
+          updatedAt: new Date(),
+        },
+      }))
+    )
+      return;
+    res.json({
+      data: {
+        ...result,
+        score,
+        verdict: score >= 60 ? "Accepted" : "Rejected",
+        modelAnswer: c.judgeEvaluation.modelAnswer,
+      },
+    });
+  },
+);
+router.get("/:id", requireAuth, async (req, res) => {
+  if (!id.safeParse(req.params.id).success) return res.sendStatus(400);
+  const data = await Case.findById(req.params.id).select(
+    "title domain difficulty description facts evidence timeline witnesses.name witnesses.role paperwork",
+  );
+  if (!data) return res.sendStatus(404);
+  res.json({ data });
 });
-
-router.get("/:id", async (req, res) => {
-  try {
-    const found = await Case.findById(req.params.id);
-    if (!found) {
-      return res.status(404).json({ success: false, message: "Case not found" });
-    }
-    res.json({ success: true, data: found });
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Failed to fetch case", error: err.message });
-  }
-});
-
 export default router;

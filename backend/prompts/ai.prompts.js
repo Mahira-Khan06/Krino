@@ -1,5 +1,3 @@
-// All AI prompt templates live here instead of being inlined across
-
 function summarizeCase(caseData) {
   const lines = [
     `Title: ${caseData.title}`,
@@ -8,13 +6,28 @@ function summarizeCase(caseData) {
     `Facts: ${caseData.facts}`,
   ];
   if (caseData.witnesses?.length) {
-    lines.push("Witnesses: " + caseData.witnesses.map((w) => `${w.name} (${w.role || "witness"})`).join(", "));
+    lines.push(
+      "Witnesses: " +
+        caseData.witnesses
+          .map((w) => `${w.name} (${w.role || "witness"})`)
+          .join(", "),
+    );
   }
   if (caseData.suspects?.length) {
-    lines.push("Suspects: " + caseData.suspects.map((s) => `${s.name} (${s.role || "suspect"})`).join(", "));
+    lines.push(
+      "Suspects: " +
+        caseData.suspects
+          .map((s) => `${s.name} (${s.role || "suspect"})`)
+          .join(", "),
+    );
   }
   if (caseData.evidence?.length) {
-    lines.push("Evidence: " + caseData.evidence.map((e) => `${e.type} - ${e.summary}`).join("; "));
+    lines.push(
+      "Evidence: " +
+        caseData.evidence
+          .map((e) => `${e.type} - ${e.content || e.summary}`)
+          .join("; "),
+    );
   }
   return lines.join("\n");
 }
@@ -22,7 +35,7 @@ function summarizeCase(caseData) {
 export function buildWitnessPrompt(caseData, question) {
   const witness = caseData.witnesses?.[0];
   const system = `You are roleplaying as ${witness?.name || "a witness"} in a legal training simulation.
-Witness role: ${witness?.role || "unknown"}. Personality: ${witness?.personality || "neutral, cooperative"}.
+Statement: ${witness?.statement || "No statement"}\nWitness role: ${witness?.role || "unknown"}. Personality: ${witness?.personality || "neutral, cooperative"}.
 Stay strictly in character. Answer only based on what this witness would plausibly know from the case facts below.
 If asked something the witness wouldn't know, say so in character rather than inventing facts.
 Keep answers to 2-4 sentences.
@@ -75,17 +88,15 @@ export function buildEvaluatePrompt(caseData, userAnswer) {
   const system = `You are a strict but fair law professor grading a student's final argument against a rubric.
 Respond with ONLY a JSON object shaped exactly like this, no extra commentary:
 {
-  "verdict": "Accepted" or "Rejected",
-  "score": <number 0-100>,
-  "totalPoints": ${rubric.keyPoints.length},
+  "skills":{"legalReasoning":0,"evidenceEvaluation":0,"argumentStructure":0,"lawInterpretation":0,"witnessAnalysis":0,"ethics":0},
+  "irac":{"issue":0,"rule":0,"application":0,"conclusion":0},
   "missedPoints": ["rubric point the student missed", "..."],
-  "redFlagHits": ["red flag the student's reasoning fell into", "..."],
-  "judgeComment": "2-3 sentence verdict explanation in a judge's voice",
-  "modelAnswer": "the ideal model answer for this case"
+  "judgeComment":"Concise constructive feedback"
 }
-
+Grade each numeric field independently from 0 to 100. Reward defensible conclusions grounded in evidence. Never assume the learner must agree with the prosecution.
+Case record: ${summarizeCase(caseData)}
 Grading rubric:
-- Correct verdict should be: ${rubric.correctVerdict || "use your judgment based on the facts"}
+- Reference position on the underlying case, distinct from student quality: ${rubric.correctVerdict || "use your judgment based on the facts"}
 - Key points the student's answer should hit: ${rubric.keyPoints.join("; ")}
 - Red flags / common mistakes to penalize: ${(rubric.redFlags || []).join("; ") || "none specified"}
 - Reasoning hint: ${rubric.reasoningHint || "none"}
@@ -114,11 +125,14 @@ Explain how changing the one fact shifts intent (mens rea), liability, and likel
       };
 
     case "summarizer": {
-      const styleGuide = {
-        irac: "Structure as IRAC (Issue, Rule, Application, Conclusion), one bullet per part.",
-        bullet: "Structure as 4-6 short, scannable bullet points covering the key facts and holding.",
-        court: "Structure as a formal court note: 3-4 sentences in a neutral, judicial tone.",
-      }[payload.style] || "Structure as 4-6 short bullet points.";
+      const styleGuide =
+        {
+          irac: "Structure as IRAC (Issue, Rule, Application, Conclusion), one bullet per part.",
+          bullet:
+            "Structure as 4-6 short, scannable bullet points covering the key facts and holding.",
+          court:
+            "Structure as a formal court note: 3-4 sentences in a neutral, judicial tone.",
+        }[payload.style] || "Structure as 4-6 short bullet points.";
 
       return {
         system: `You summarize legal text for law students. Respond with ONLY JSON shaped exactly like:

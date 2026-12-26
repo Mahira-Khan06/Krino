@@ -9,7 +9,7 @@ const LawCardSchema = new mongoose.Schema(
     brief: { type: String, required: true },
     keywords: [String],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export default mongoose.model("LawCard", LawCardSchema);

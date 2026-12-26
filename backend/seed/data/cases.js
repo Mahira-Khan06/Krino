@@ -436,3 +436,14 @@ const cases = [
 ];
 
 export default cases;
+
+// Complete the two originally abbreviated files. These are fictional teaching records.
+const partner=cases[3], note=cases[4];
+partner.evidence[0].content='The transfer went to a regulated escrow account, not a personal account.';
+partner.evidence.push({type:'Board minute',summary:'Funding conditions',content:'Two directors approved the escrow amount.'},{type:'Travel receipt',summary:'Ticket date',content:'The ticket predates the disagreement by six weeks.'});
+partner.judgeEvaluation={keyPoints:['distinguish timing from intent','test approval and destination','consider prior travel plans'],redFlags:['treating disappearance as proof'],modelAnswer:'The board minute and escrow destination give an alternative explanation. Check the release instructions before alleging diversion.'};
+note.witnesses=[{name:'Dev Rao',role:'Archivist',statement:'I published a photograph of the first note before the second appeared.'}];
+note.evidence[0].content='Both notes share the same visible border and lettering.';
+note.evidence.push({type:'Press clipping',summary:'Publication date',content:'The first note appeared in print before the second incident.'},{type:'Paper report',summary:'Source comparison',content:'Different paper batches. No individual source identified.'});
+note.judgeEvaluation={keyPoints:['distinguish planning from identity','test the copycat explanation','seek independent corroboration'],redFlags:['assuming a shared author'],modelAnswer:'Repetition suggests planning, but publication enables imitation. No independent evidence establishes common authorship.'};
+import {briefs} from "./extra.js"; cases.push(...briefs);

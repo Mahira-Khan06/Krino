@@ -1,3 +1,4 @@
+import History from "./History";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
@@ -10,14 +11,23 @@ export default function Dashboard() {
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const [tries, retry] = useState(0),
+    [failure, failLoad] = useState("");
   useEffect(() => {
+    let live = true;
+    failLoad("");
+
     if (!user?.id) return;
+    setLoading(true);
     api
       .get(`/analytics/${user.id}`, { auth: true })
-      .then((res) => setAnalytics(res.data))
-      .catch(() => setAnalytics(null))
-      .finally(() => setLoading(false));
-  }, [user]);
+      .then((res) => live && setAnalytics(res.data))
+      .catch((e) => live && failLoad(e.message))
+      .finally(() => live && setLoading(false));
+    return () => {
+      live = false;
+    };
+  }, [user, tries]);
 
   const skills = analytics?.skills;
   const hasStats = skills && Object.values(skills).some((v) => v != null);
@@ -42,12 +52,25 @@ export default function Dashboard() {
         </div>
       )}
 
-      {!loading && !hasStats && (
+      {failure && (
+        <p role="alert">
+          Grades unavailable. {failure}{" "}
+          <button onClick={() => retry(tries + 1)}>Retry</button>
+        </p>
+      )}
+      {!loading && !failure && !hasStats && (
         <p className="stats-empty">
-          No stats yet — work through a case and they'll show up here.
+          No written grades yet. Submit an IRAC brief for AI feedback.
         </p>
       )}
 
+      <div className="course">
+        <button onClick={() => navigate("/classroom")}>Classroom</button>{" "}
+        <button onClick={() => navigate("/precedents")}>
+          Precedent finder
+        </button>
+      </div>
+      <History />
       <div className="dashboard-actions">
         <div className="action-card">
           <h2>Review Knowledge</h2>
@@ -60,9 +83,7 @@ export default function Dashboard() {
         <div className="action-card">
           <h2>Test Yourself</h2>
           <p>Apply concepts through cases and legal reasoning tools.</p>
-          <button onClick={() => navigate("/cases?domain=criminal")}>
-            Practice Cases
-          </button>
+          <button onClick={() => navigate("/library")}>Practice Cases</button>
         </div>
 
         <div className="action-card">
@@ -75,8 +96,9 @@ export default function Dashboard() {
       <div className="dashboard-insight">
         <h3>Legal Insight</h3>
         <p>
-          Strong arguments focus on <strong>consistency, intent, and
-          evidentiary gaps</strong> — not emotion.
+          Strong arguments focus on{" "}
+          <strong>consistency, intent, and evidentiary gaps</strong> — not
+          emotion.
         </p>
       </div>
     </div>

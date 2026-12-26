@@ -1,30 +1,47 @@
 import "dotenv/config";
 import mongoose from "mongoose";
+import { connectDB } from "../config/db.js";
 import Case from "../models/Case.js";
 import LawCard from "../models/LawCard.js";
 import cases from "./data/cases.js";
-import lawCards from "./data/lawCards.js";
-
-async function seed() {
-  await mongoose.connect(process.env.MONGO_URI);
-  console.log(" MongoDB connected");
-
-  await Case.deleteMany({});
-  console.log(" Cleared existing cases");
-  await Case.insertMany(cases);
-  console.log(` Seeded ${cases.length} cases`);
-
-  await LawCard.deleteMany({});
-  console.log("Cleared existing law cards");
-  await LawCard.insertMany(lawCards);
-  console.log(` Seeded ${lawCards.length} law cards`);
-
+import cards from "./data/lawCards.js";
+try {
+  await connectDB();
+  for (const c of cases) {
+    const found = await Case.findOne({ title: c.title });
+    if (!found) await Case.create(c);
+    else if (
+      [cases[3], cases[4]].includes(c) &&
+      found.evidence.length <= 1 &&
+      process.argv.includes("--complete-stubs")
+    ) {
+      await Case.updateOne(
+        { _id: found._id },
+        {
+          $set: {
+            evidence: c.evidence,
+            witnesses: c.witnesses,
+            judgeEvaluation: c.judgeEvaluation,
+          },
+        },
+        { runValidators: true },
+      );
+    }
+  }
+  for (const c of cards) {
+    const { category, actName, sectionOrArticle } = c;
+    await LawCard.updateOne(
+      { category, actName, sectionOrArticle },
+      { $setOnInsert: c },
+      { upsert: true, runValidators: true },
+    );
+  }
+  console.log("Seed complete");
+} catch {
+  console.error(
+    "Seed failed. Review database configuration and record validation.",
+  );
+  process.exitCode = 1;
+} finally {
   await mongoose.disconnect();
-  console.log(" Done");
-  process.exit(0);
 }
-
-seed().catch((err) => {
-  console.error(" Seed failed:", err);
-  process.exit(1);
-});

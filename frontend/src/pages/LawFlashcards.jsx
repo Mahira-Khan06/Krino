@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./Flashcards.css";
+import deck from "../game/deck.js";
+import { preview } from "../api/client";
 import { api } from "../api/client";
 
 const CATEGORIES = [
@@ -28,11 +30,29 @@ export default function LawFlashcards() {
     setIndex(0);
     setFlipped(false);
 
+    let live = true;
+    const local = () => {
+      if (!live) return;
+      setCards(deck.filter((c) => c.category === category));
+      setLoading(false);
+    };
+    local();
+    if (preview) {
+      local();
+      return;
+    }
     api
       .get(`/law-cards/${category}`)
-      .then((res) => setCards(res.data || []))
-      .catch((err) => setError(err.message || "Failed to load cards"))
-      .finally(() => setLoading(false));
+      .then((res) => {
+        if (live) res.data?.length ? setCards(res.data) : local();
+      })
+      .catch(local)
+      .finally(() => {
+        if (live) setLoading(false);
+      });
+    return () => {
+      live = false;
+    };
   }, [category]);
 
   const card = cards[index];
@@ -40,6 +60,10 @@ export default function LawFlashcards() {
   return (
     <div className="flash-container">
       <h1 className="flash-title">{category.toUpperCase()} — INDIAN LAW</h1>
+      <p>
+        Tap the card to flip. Historical study material. Verify current law
+        before relying on these cards.
+      </p>
 
       <div className="flash-categories">
         {CATEGORIES.map(([slug, label]) => (
@@ -63,6 +87,15 @@ export default function LawFlashcards() {
         <>
           <div
             className={`flash-card ${flipped ? "flipped" : ""}`}
+            tabIndex={0}
+            role="button"
+            aria-label="Flip card"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setFlipped(!flipped);
+              }
+            }}
             onClick={() => setFlipped(!flipped)}
           >
             <div className="flash-front">
@@ -83,7 +116,9 @@ export default function LawFlashcards() {
             >
               ◀ Prev
             </button>
-            <span>{index + 1} / {cards.length}</span>
+            <span>
+              {index + 1} / {cards.length}
+            </span>
             <button
               onClick={() => {
                 setIndex(Math.min(index + 1, cards.length - 1));

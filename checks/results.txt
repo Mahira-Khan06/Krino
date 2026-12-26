@@ -1,0 +1,10 @@
+Request failed 413
+✔ isolated course and authentication flows (3548.930208ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+Member flows passed []
+Synthetic backup restored and compared
+Startup retry, grades error, reload and two-tab conflict passed
+{"ready":true}Production web build, 14 mobile puzzles, login restore and navigation passed
+Email signup, link consumption, password reset and re-login passed with a mock inbox

@@ -85,3 +85,14 @@ test-results/
 
 # Local History
 .history/
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.apk
+*.aab
+*.apks
+local.properties
+!.env.production.example

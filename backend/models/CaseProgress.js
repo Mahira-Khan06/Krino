@@ -6,6 +6,8 @@ const CaseProgressSchema = new mongoose.Schema({
 
   evidenceOpened: { type: [String], default: [] },
 
+  draftVersion: { type: Number, default: 0 },
+  gradeVersion: { type: Number, default: 0 },
   chat: [
     {
       sender: { type: String },
@@ -16,6 +18,8 @@ const CaseProgressSchema = new mongoose.Schema({
 
   finalAnswer: { type: String, default: "" },
   score: { type: Number, default: null },
+  gradedAt: Date,
+  skills: { type: Map, of: Number },
 
   updatedAt: { type: Date, default: Date.now },
 });

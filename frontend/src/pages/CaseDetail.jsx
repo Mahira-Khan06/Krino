@@ -1,5 +1,6 @@
+import { take } from "../drafts";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
 import "./CaseDetail.css";
 import { api } from "../api/client";
 import { useAuth } from "../context/AuthContext";
@@ -12,13 +13,15 @@ const MODES = [
 
 export default function CaseDetail() {
   const { id } = useParams();
-  const { isLoggedIn } = useAuth();
+  const { state } = useLocation();
+  const { user, isLoggedIn } = useAuth();
 
   const [caseData, setCaseData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [mode, setMode] = useState(MODES[0].key);
+  const versions = React.useRef(null);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
@@ -29,6 +32,7 @@ export default function CaseDetail() {
   const [briefLoading, setBriefLoading] = useState(false);
   const [brief, setBrief] = useState(null);
 
+  const answerKey = "draft." + user?.id + "." + id;
   const [answer, setAnswer] = useState("");
   const [judging, setJudging] = useState(false);
   const [verdict, setVerdict] = useState(null);
@@ -39,10 +43,39 @@ export default function CaseDetail() {
     setLoading(true);
     setError("");
 
-    api
-      .get(`/cases/${id}`)
-      .then((res) => {
-        if (!cancelled) setCaseData(res.data);
+    setAnswer("");
+    setMessages([]);
+    setOpenedEvidence([]);
+    setVerdict(null);
+    setBriefOpen(false);
+    setCaseData(null);
+    Promise.all([
+      api.get(`/cases/${id}`, { auth: true }),
+      user ? api.get(`/progress/${id}`, { auth: true }) : null,
+    ])
+      .then(([res, saved]) => {
+        if (cancelled) return;
+        setCaseData(res.data);
+        versions.current = {
+          draft: saved?.data?.draftVersion || 0,
+          grade: saved?.data?.gradeVersion || 0,
+          queue: Promise.resolve(),
+        };
+        if (saved?.data) {
+          setOpenedEvidence(saved.data.evidenceOpened || []);
+          setMessages(
+            (saved.data.chat || []).map(({ sender, text }) => ({
+              sender,
+              text,
+            })),
+          );
+          setAnswer(saved.data.finalAnswer || "");
+        }
+        if (take(res.data.title)) setAnswer(take(res.data.title));
+        try {
+          const unsaved = sessionStorage.getItem(answerKey);
+          if (unsaved) setAnswer(unsaved);
+        } catch {}
       })
       .catch((err) => {
         if (!cancelled) setError(err.message || "Case not found");
@@ -54,18 +87,35 @@ export default function CaseDetail() {
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, user, state]);
 
   const saveProgress = async (extra = {}) => {
     if (!isLoggedIn) return;
     try {
-      await api.post(
-        "/progress/save",
-        { caseId: id, evidenceOpened: openedEvidence, chat: messages, ...extra },
-        { auth: true }
-      );
+      const v = versions.current;
+      await (v.queue = v.queue
+        .catch(() => {})
+        .then(() =>
+          api.post(
+            "/progress/save",
+            {
+              revision: v.draft,
+              caseId: id,
+              evidenceOpened: openedEvidence,
+              ...extra,
+              chat: (extra.chat || messages)
+                .slice(-10)
+                .map(({ sender, text }) => ({
+                  sender,
+                  text: text.slice(0, 1500),
+                })),
+            },
+            { auth: true },
+          ),
+        )
+        .then(() => v.draft++));
     } catch (err) {
-      console.error("Save progress failed:", err.message);
+      setVerdictError("Progress could not be saved. " + err.message);
     }
   };
 
@@ -77,7 +127,7 @@ export default function CaseDetail() {
   };
 
   const handleSend = async () => {
-    if (!input.trim() || !caseData) return;
+    if (!isLoggedIn || sending || !input.trim() || !caseData) return;
 
     const updated = [...messages, { sender: "user", text: input }];
     setMessages(updated);
@@ -88,17 +138,25 @@ export default function CaseDetail() {
     const activeMode = MODES.find((m) => m.key === mode);
 
     try {
-      const res = await api.post(activeMode.endpoint, {
-        question,
-        userStatement: question,
-        text: question,
-        caseData,
-      }, { auth: true });
-      const next = [...updated, { sender: "ai", text: res.data?.reply || "No response." }];
+      const res = await api.post(
+        activeMode.endpoint,
+        {
+          question,
+          caseId: id,
+        },
+        { auth: true },
+      );
+      const next = [
+        ...updated,
+        { sender: "ai", text: res.data?.reply || "No response." },
+      ];
       setMessages(next);
       saveProgress({ chat: next });
     } catch (err) {
-      setMessages((prev) => [...prev, { sender: "ai", text: `⚠️ ${err.message}` }]);
+      setMessages((prev) => [
+        ...prev,
+        { sender: "ai", text: `⚠️ ${err.message}` },
+      ]);
     } finally {
       setSending(false);
     }
@@ -108,7 +166,11 @@ export default function CaseDetail() {
     setBriefOpen(true);
     setBriefLoading(true);
     try {
-      const res = await api.post("/ai/case-brief", { caseData }, { auth: true });
+      const res = await api.post(
+        "/ai/case-brief",
+        { caseId: id },
+        { auth: true },
+      );
       setBrief(res.data);
     } catch (err) {
       setBrief({ error: err.message });
@@ -122,9 +184,17 @@ export default function CaseDetail() {
     setJudging(true);
     setVerdictError("");
     try {
-      const res = await api.post("/cases/evaluate", { caseId: id, userAnswer: answer });
+      const v = versions.current;
+      const res = await api.post(
+        "/cases/evaluate",
+        { revision: v.grade, caseId: id, userAnswer: answer },
+        { auth: true },
+      );
+      v.grade++;
+      try {
+        sessionStorage.removeItem(answerKey);
+      } catch {}
       setVerdict(res.data);
-      saveProgress({ finalAnswer: answer, score: res.data.score });
     } catch (err) {
       setVerdictError(err.message || "Judging failed");
     } finally {
@@ -149,10 +219,15 @@ export default function CaseDetail() {
 
       {!isLoggedIn && (
         <div className="login-hint">
-          You're browsing as a guest — log in to use the AI assistant and save your progress.
+          You're browsing as a guest — log in to use AI, submit and save.
+          Refreshing signs you out.
         </div>
       )}
 
+      <p>
+        Fictional practice only. AI requests go to OpenAI. Chat and graded
+        answers are saved. Avoid confidential details.
+      </p>
       <div className="case-layout">
         {/* LEFT: facts + evidence */}
         <div className="panel">
@@ -163,18 +238,24 @@ export default function CaseDetail() {
           {(caseData.evidence || []).map((item, i) => {
             const opened = openedEvidence.includes(item.type);
             return (
-              <div
+              <button
+                type="button"
+                style={{ width: "100%", textAlign: "left", color: "inherit" }}
                 key={i}
                 className={`evidence-item ${opened ? "opened" : ""}`}
                 onClick={() => openEvidence(item)}
               >
                 <strong>{item.type}</strong>
                 <p>{opened && item.content ? item.content : item.summary}</p>
-              </div>
+              </button>
             );
           })}
 
-          <button className="brief-btn" onClick={generateBrief}>
+          <button
+            className="brief-btn"
+            disabled={!isLoggedIn || briefLoading}
+            onClick={generateBrief}
+          >
             ⚖️ Generate Case Brief (IRAC)
           </button>
         </div>
@@ -197,7 +278,9 @@ export default function CaseDetail() {
 
           <div className="chat-window">
             {messages.length === 0 && (
-              <p className="chat-empty">Ask a question to start the conversation.</p>
+              <p className="chat-empty">
+                Ask a question to start the conversation.
+              </p>
             )}
             {messages.map((m, i) => (
               <div key={i} className={`chat-bubble ${m.sender}`}>
@@ -209,27 +292,40 @@ export default function CaseDetail() {
 
           <div className="chat-input-row">
             <input
+              disabled={!isLoggedIn}
+              maxLength={1200}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSend()}
               placeholder="Ask a question…"
             />
-            <button onClick={handleSend} disabled={sending}>
+            <button onClick={handleSend} disabled={sending || !isLoggedIn}>
               Send
             </button>
           </div>
 
           <h3>Your Argument</h3>
+          <p>
+            State the issue and rule. Connect each fact to the rule, consider an
+            alternative and give a conclusion.
+          </p>
           <div className="final-answer">
             <textarea
+              maxLength={5000}
               value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
+              disabled={judging}
+              onChange={(e) => {
+                setAnswer(e.target.value);
+                try {
+                  sessionStorage.setItem(answerKey, e.target.value);
+                } catch {}
+              }}
               placeholder="Present your legal argument…"
             />
             <button
               className="submit-verdict-btn"
               onClick={submitVerdict}
-              disabled={judging || !answer.trim()}
+              disabled={!isLoggedIn || judging || !answer.trim()}
             >
               {judging ? "Reviewing…" : "Submit for Judgment"}
             </button>
@@ -239,8 +335,18 @@ export default function CaseDetail() {
 
           {verdict && (
             <div className={`verdict-banner ${verdict.verdict?.toLowerCase()}`}>
-              <strong>Verdict: {verdict.verdict}</strong>
+              <strong>AI practice result • {verdict.verdict}</strong>
+              <p>
+                Check this feedback against the exhibits. AI suggestions can be
+                wrong.
+              </p>
               <p>{verdict.judgeComment}</p>
+              <p>Score {verdict.score}/100</p>
+              {Object.entries(verdict.irac || {}).map(([k, v]) => (
+                <p key={k}>
+                  {k} · {v}/100
+                </p>
+              ))}
               {verdict.missedPoints?.length > 0 && (
                 <>
                   <strong>Missed points:</strong>
@@ -265,21 +371,41 @@ export default function CaseDetail() {
       {briefOpen && (
         <div className="modal-overlay" onClick={() => setBriefOpen(false)}>
           <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-            <button className="close-btn" onClick={() => setBriefOpen(false)}>✖</button>
+            <button className="close-btn" onClick={() => setBriefOpen(false)}>
+              ✖
+            </button>
             <h2>Case Brief</h2>
             {briefLoading && <p>Generating…</p>}
-            {!briefLoading && brief?.error && <p className="error-text">{brief.error}</p>}
+            {!briefLoading && brief?.error && (
+              <p className="error-text">{brief.error}</p>
+            )}
             {!briefLoading && brief && !brief.error && (
               <>
                 <h3>Key Points</h3>
-                <ul>{brief.bullets?.map((b, i) => <li key={i}>{b}</li>)}</ul>
+                <ul>
+                  {brief.bullets?.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
                 <h3>IRAC</h3>
-                <p><strong>Issue:</strong> {brief.irac?.issue}</p>
-                <p><strong>Rule:</strong> {brief.irac?.rule}</p>
-                <p><strong>Application:</strong> {brief.irac?.application}</p>
-                <p><strong>Conclusion:</strong> {brief.irac?.conclusion}</p>
+                <p>
+                  <strong>Issue:</strong> {brief.irac?.issue}
+                </p>
+                <p>
+                  <strong>Rule:</strong> {brief.irac?.rule}
+                </p>
+                <p>
+                  <strong>Application:</strong> {brief.irac?.application}
+                </p>
+                <p>
+                  <strong>Conclusion:</strong> {brief.irac?.conclusion}
+                </p>
                 <h3>Legal Principles</h3>
-                <ul>{brief.legalPrinciples?.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                <ul>
+                  {brief.legalPrinciples?.map((p, i) => (
+                    <li key={i}>{p}</li>
+                  ))}
+                </ul>
               </>
             )}
           </div>

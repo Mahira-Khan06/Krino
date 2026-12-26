@@ -1,32 +1,34 @@
+import { cookie } from "./ticket.js";
+import { verifyEmail } from "../services/email.js";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
-
-export const requireAuth = async (req, res, next) => {
+import { id } from "./guards.js";
+export const options = { issuer: "krino-api", audience: "krino-web" };
+export async function requireAuth(req, res, next) {
+  const deny = () => res.status(401).json({ message: "Please sign in again." });
+  const token = cookie(req);
+  if (!token) return deny();
+  let claims;
   try {
-    let token = null;
-    if (req.headers.authorization?.startsWith("Bearer ")) {
-      token = req.headers.authorization.split(" ")[1];
-    }
-
-    if (!token) {
-      return res.status(401).json({ success: false, message: "Authentication required" });
-    }
-
-    let decoded;
-    try {
-      decoded = jwt.verify(token, process.env.JWT_SECRET);
-    } catch {
-      return res.status(401).json({ success: false, message: "Invalid or expired token" });
-    }
-
-    const user = await User.findById(decoded.id).select("-passwordHash");
-    if (!user) {
-      return res.status(401).json({ success: false, message: "User no longer exists" });
-    }
-
-    req.user = user;
-    next();
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Auth middleware error", error: err.message });
+    claims = jwt.verify(token, process.env.JWT_SECRET, {
+      ...options,
+      algorithms: ["HS256"],
+      maxAge: "1h",
+    });
+  } catch {
+    return deny();
   }
-};
+  if (!id.safeParse(claims.sub).success) return deny();
+  const user = await User.findById(claims.sub).select("-passwordHash");
+  if (
+    !user ||
+    (verifyEmail() && !user.verifiedAt) ||
+    claims.v !== user.sessionVersion
+  )
+    return deny();
+  if (req.headers["x-krino-user"] && req.headers["x-krino-user"] !== user.id)
+    return deny();
+  req.user = user;
+  req.expires = claims.exp * 1000;
+  next();
+}
